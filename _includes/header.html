@@ -1,15 +1,27 @@
 <header>
   <!-- desktop logo -->
-  <a href="/" class="logo desktop">
-    <img class="logo desktop" src="/images/logo.svg" alt="Tresna Bali Logo" />
-  </a>
-  <!-- mobile logo -->
-  <a href="/" class="logo mobile">
-    <img
-      class="logo mobile"
-      src="/images/logo-icon-only.svg"
-      alt="Tresna Bali Logo"
-    />
+  <a class="logo" href="/" aria-label="Tresna Bali Cabins &amp; Cooking School, home"> <!-- CHANGED: the logo now links to the home page, and has a text name for screen readers and search engines -->
+  <svg width="300" viewBox="0 0 380 120" xmlns="http://www.w3.org/2000/svg" overflow="visible"> <!-- CHANGED: overflow visible so the outline is never clipped at the edge -->
+    <!-- TITLE -->
+    <text x="0" y="60"
+      font-family="Allison, cursive"
+      font-size="74"
+      fill="#000000"
+      stroke="#000000"
+      stroke-width="1.2"
+      stroke-linejoin="round"> <!-- CHANGED: black (was white) and a thin outline added so the thin script is stronger; x moved from 10 to 0 so the logo lines up with the words -->
+      Tresna Bali
+    </text>
+    <!-- SUBTITLE (bigger but constrained) -->
+    <text x="4" y="90"
+      font-family="Inter, sans-serif"
+      font-size="14"
+      font-weight="600"
+      letter-spacing="0.6"
+      fill="#000000"> <!-- CHANGED: black to match the title, semi-bold for strength; x moved from 14 to 4 (same 4-unit step in from the title as before) -->
+      CABINS &amp; COOKING SCHOOL
+    </text>
+  </svg>
   </a>
   {% include navigation.html %}
 </header>

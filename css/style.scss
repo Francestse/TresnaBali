@@ -3,289 +3,435 @@
 
 @import "variables";
 
-// General Styles
+/* =========================
+   TYPE SCALE: one set of sizes for the whole site
+   Every size below grows smoothly from a 360px phone up to a 1440px laptop, so the whole site steps down together on smaller devices.
+   Reference points: iOS body text is 17pt with an 11pt minimum (Apple Human Interface Guidelines); Material 3 body text is 16sp with an 11sp smallest label.
+   ========================= */
+:root {
+  --font-heading: 'DM Serif Display', serif; /* ADDED: headings, lead lines, big numbers */
+  --font-body: 'Lora', serif; /* ADDED: paragraphs */
+  --font-quote: 'Lora', serif; /* ADDED: quotes (regular-weight italic) */
+  --font-ui: 'DM Sans', sans-serif; /* ADDED: lists, buttons, menu links, labels, small captions, form fields */
+  --fs-label: 12px;   /* captions, tags, small print */ /* CHANGED: from your sheet (12 / 12 / 12.5 / 13px); buttons, menu links and stars now have their own sizes below */
+  --fs-button: 14px; /* ADDED: main buttons, from your sheet */
+  --fs-button-other: 13px; /* ADDED: other buttons and button-style links, from your sheet */
+  --fs-nav: 14px; /* ADDED: desktop menu links, from your sheet */
+  --fs-stars: 15px; /* ADDED: stars, from your sheet */
+}
+
+blockquote {
+  font-size: var(--fs-quote); /* CHANGED: every quote on the site: 14px on phones, 15px on tablets, 16px at 1024px, 18px on laptops (see the type scale below) */
+  line-height: 1.35; /* ADDED: tighter lines so a quote reads like a quote (was 1.6, the body text spacing) */
+}
+
+/* TYPE SCALE (CHANGED: new sizes from your table. Body: 16px phone, 17px tablet, 18px at 1024px, 21px laptop. Quotes: 14, 15, 16, 18px. Headings, lead lines and big numbers are scaled by the same proportion, so they match at every size; between the sizes everything changes smoothly) */
+:root {
+  --fs-body: 16px; /* all paragraphs, lists, form fields: up to 360px wide */
+  --fs-quote: 12.6px; /* every quote: up to 360px wide */ /* CHANGED: quotes 10% smaller, was 14px */
+  --fs-lead: 17px; /* larger intro lines: up to 360px wide */ /* CHANGED: from your sheet */
+  --fs-h3: 23px; /* small headings, prices, mantra: up to 360px wide */ /* CHANGED: from your sheet */
+  --fs-h2: 26px; /* section headings: up to 360px wide */ /* CHANGED: from your sheet */
+  --fs-number: 28px; /* big numbers: up to 360px wide */ /* CHANGED: from your sheet */
+  --fs-tresna: 23px; /* ADDED: the large green word Tresna in the lead line: up to 360px wide */
+  --fs-banner: 23px; /* ADDED: the line on the cooking photo: up to 360px wide */
+  --fs-quote-name: 10.5px; /* ADDED: size of the names under quotes, from your sheet */
+  --fs-eyebrow: 10px; /* ADDED: every eyebrow label (THE COOKING SCHOOL, THE CABINS, UBUD, BALI and so on): up to 360px wide */
+  --u: 0.7619px; /* ADDED: the spacing unit: every gap is a number times this, so gaps shrink with the text (1px on laptops, 0.76px on phones) */
+}
+@media (min-width: 360px) {
+  :root {
+    --fs-body: calc(16px + 1 * (100vw - 360px) / 408);
+    --fs-quote: calc(12.6px + 0.9 * (100vw - 360px) / 408); /* CHANGED: quotes 10% smaller, was 14px */
+    --fs-lead: calc(17px + 2 * (100vw - 360px) / 408); /* CHANGED: from your sheet */
+    --fs-h3: calc(23px + 3 * (100vw - 360px) / 408); /* CHANGED: from your sheet */
+    --fs-h2: calc(26px + 7 * (100vw - 360px) / 408); /* CHANGED: from your sheet */
+    --fs-number: calc(28px + 7 * (100vw - 360px) / 408); /* CHANGED: from your sheet */
+    --fs-tresna: calc(23px + 3 * (100vw - 360px) / 408); /* ADDED: from your sheet */
+    --fs-banner: calc(23px + 3 * (100vw - 360px) / 408); /* ADDED: from your sheet */
+    --fs-label: 12px; /* ADDED: from your sheet */
+    --fs-button: 14px; /* ADDED: from your sheet */
+    --fs-button-other: 13px; /* ADDED: from your sheet */
+    --fs-nav: 14px; /* ADDED: from your sheet */
+    --fs-stars: 15px; /* ADDED: from your sheet */
+    --fs-quote-name: calc(10.5px + 0.5 * (100vw - 360px) / 408); /* ADDED: size of the names under quotes, from your sheet */
+    --fs-eyebrow: calc(10px + 1 * (100vw - 360px) / 408);
+    --u: calc(0.7619px + 0.0476 * (100vw - 360px) / 408);
+  }
+}
+@media (min-width: 768px) {
+  :root {
+    --fs-body: calc(17px + 1 * (100vw - 768px) / 256);
+    --fs-quote: calc(13.5px + 0.9 * (100vw - 768px) / 256); /* CHANGED: quotes 10% smaller, was 15px */
+    --fs-lead: calc(19px + 1 * (100vw - 768px) / 256); /* CHANGED: from your sheet */
+    --fs-h3: calc(26px + 2 * (100vw - 768px) / 256); /* CHANGED: from your sheet */
+    --fs-h2: calc(33px + 7 * (100vw - 768px) / 256); /* CHANGED: from your sheet */
+    --fs-number: calc(35px + 7 * (100vw - 768px) / 256); /* CHANGED: from your sheet */
+    --fs-tresna: calc(26px + 2 * (100vw - 768px) / 256); /* ADDED: from your sheet */
+    --fs-banner: calc(26px + 2 * (100vw - 768px) / 256); /* ADDED: from your sheet */
+    --fs-label: calc(12px + 0.5 * (100vw - 768px) / 256); /* ADDED: from your sheet */
+    --fs-button: calc(14px + 1 * (100vw - 768px) / 256); /* ADDED: from your sheet */
+    --fs-button-other: calc(13px + 1 * (100vw - 768px) / 256); /* ADDED: from your sheet */
+    --fs-nav: calc(14px - 1 * (100vw - 768px) / 256); /* ADDED: from your sheet */
+    --fs-stars: calc(15px + 1 * (100vw - 768px) / 256); /* ADDED: from your sheet */
+    --fs-quote-name: calc(11px + 0.5 * (100vw - 768px) / 256); /* ADDED: size of the names under quotes, from your sheet */
+    --fs-eyebrow: calc(11px + 1 * (100vw - 768px) / 256);
+    --u: calc(0.8095px + 0.0476 * (100vw - 768px) / 256);
+  }
+}
+@media (min-width: 1024px) {
+  :root {
+    --fs-body: calc(18px + 3 * (100vw - 1024px) / 416);
+    --fs-quote: calc(14.4px + 1.8 * (100vw - 1024px) / 416); /* CHANGED: quotes 10% smaller, was 16px */
+    --fs-lead: calc(20px + 3 * (100vw - 1024px) / 416); /* CHANGED: from your sheet */
+    --fs-h3: calc(28px + 5 * (100vw - 1024px) / 416); /* CHANGED: from your sheet */
+    --fs-h2: calc(40px + 10 * (100vw - 1024px) / 416); /* CHANGED: from your sheet */
+    --fs-number: calc(42px + 10 * (100vw - 1024px) / 416); /* CHANGED: from your sheet */
+    --fs-tresna: calc(28px + 5 * (100vw - 1024px) / 416); /* ADDED: from your sheet */
+    --fs-banner: calc(28px + 5 * (100vw - 1024px) / 416); /* ADDED: from your sheet */
+    --fs-label: calc(12.5px + 0.5 * (100vw - 1024px) / 416); /* ADDED: from your sheet */
+    --fs-button: calc(15px + 0 * (100vw - 1024px) / 416); /* ADDED: from your sheet */
+    --fs-button-other: calc(14px + 0 * (100vw - 1024px) / 416); /* ADDED: from your sheet */
+    --fs-nav: calc(13px + 0 * (100vw - 1024px) / 416); /* ADDED: from your sheet */
+    --fs-stars: calc(16px + 0 * (100vw - 1024px) / 416); /* ADDED: from your sheet */
+    --fs-quote-name: calc(11.5px + 0.5 * (100vw - 1024px) / 416); /* ADDED: size of the names under quotes, from your sheet */
+    --fs-eyebrow: calc(12px + 1 * (100vw - 1024px) / 416);
+    --u: calc(0.8571px + 0.1429 * (100vw - 1024px) / 416);
+  }
+}
+@media (min-width: 1440px) {
+  :root {
+    --fs-body: 21px;
+    --fs-quote: 16.2px; /* CHANGED: quotes 10% smaller, was 18px */
+    --fs-lead: 23px; /* CHANGED: from your sheet */
+    --fs-h3: 33px; /* CHANGED: from your sheet */
+    --fs-h2: 50px; /* CHANGED: from your sheet */
+    --fs-number: 52px; /* CHANGED: from your sheet */
+    --fs-tresna: 33px; /* ADDED: from your sheet */
+    --fs-banner: 33px; /* ADDED: from your sheet */
+    --fs-label: 13px; /* ADDED: from your sheet */
+    --fs-button: 15px; /* ADDED: from your sheet */
+    --fs-button-other: 14px; /* ADDED: from your sheet */
+    --fs-nav: 13px; /* ADDED: from your sheet */
+    --fs-stars: 16px; /* ADDED: from your sheet */
+    --fs-quote-name: 12px; /* ADDED: size of the names under quotes, from your sheet */
+    --fs-eyebrow: 13px;
+    --u: 1px;
+  }
+}
+
+/* ROOT
+-------------------------------------------------- */
+
+:root {
+  --forest:      #3e5728;
+  --forest-dark: #24301b;
+  --forest-soft: #60774a;
+  --cream:       #f7f3eb;
+  --cream-deep:  #efe9de;
+  --text:        #2f352b;
+  --muted:       rgba(47,53,43,0.92); /* CHANGED: darker (was 72%) so paragraphs have stronger contrast */
+  --line:        rgba(47,53,43,0.09);
+  --gold:        #c8a86b;
+  --blush:       #e8d7bd;
+}
+
+
+/* BASE
+-------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
 body {
-  font-family: $bodyFont;
-  line-height: $bodyLineHeight;
-  color: $black;
-}
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: $headerFont;
-  // margin-top: 0;
-}
-
-h2 {
-  color: $mainColor;
-  font-size: 1.8rem;
-  line-height: 1.25;
-  margin-bottom: 0.7rem;
-}
-
-h2:first-child{
-  margin-top:0
-}
-
-.bold {
-  font-weight: bold;
-}
-
-a {
-  text-decoration: none;
-  &:hover {
-    text-decoration: underline;
-  }
-}
-
-.padded{
-  @media screen and (min-width: $desktop) {
-    padding: 50px;
-  }
-  @media screen and (min-width: $tablet) and (max-width: $desktop) {
-    padding: 40px;
-  }
-  @media screen and (min-width: $mobile) and (max-width: $tablet) {
-    padding: 20px;
-  }
-}
-
-.align-bottom{
-  align-self: flex-end;
-}
-
-button,
-a.button {
-  padding: $buttonPadding;
-  border: none;
-  border-radius: $buttonBorderRadius;
-  transition: $transition;
-  text-transform: $navLinkCase;
-  font-size: $navLinkSize;
-  font-weight: $navLinkWeight;
-  letter-spacing: $navLinkLetterSpacing;
-  &.primary {
-    background-color: $mainColor;
-    color: $white;
-    &:hover {
-      background-color: $primaryHover;
-      text-decoration: none;
-    }
-  }
-}
-
-p {
-  font-size: $bodyFontSize;
-  line-height: 1.5;
-}
-
-p a {
-  color: $mainColor;
-}
-
-
-li a {
-  color: $mainColor;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-body); /* CHANGED: new site fonts */
+  font-size: var(--fs-body);
+  line-height: 1.5; /* CHANGED: was 1.6; 1.5 keeps fast readers moving and stays easy for slow readers */ /* CHANGED: was 1.75; body text line height is now 1.6 everywhere */
+  color: var(--text);
+  background: var(--cream);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 img {
   width: 100%;
   max-width: 100%;
+  display: block;
 }
 
-section {
-  margin-bottom: 2px;
-  &:nth-child {
-    margin-bottom: 0;
-  }
-}
-footer {
-  background-image: url(../images/dark-embroidery-pattern.png);
-  color: $white;
-  section#footer {
-    flex-direction: column;
-    .column#contact,
-    .column#social {
-      align-items: flex-start;
-      ul {
-        padding: 0;
-        li {
-          list-style: none;
-          margin-bottom: 15px;
-          &:last-child {
-            margin-bottom: 0;
-          }
-          i.fa {
-            margin-right: 10px;
-          }
-        }
-        a {
-          color: $white;
-        }
-        svg {
-          fill: #fff;
-          width: 19px;
-          margin-right: 3px;
-          position: relative;
-          left: -3px;
-        }
-      }
-    }
-    @media screen and (min-width: $desktop) {
-      flex-direction: row;
-    }
-  }
+a {
+  text-decoration: none;
 }
 
-.back-img {
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
-  min-height: 25vh;
-  background-color: $white;
+p {
+  margin-top: 0;
+  margin-bottom: calc(22.4 * var(--u)); /* SCALED: this gap shrinks with the text size */
+  color: var(--muted);
+  max-width: 58ch;
 }
 
-.banner {
-  background-size: cover;
-  background-position: center;
+strong {
+  font-weight: 500;
+  color: var(--text);
 }
 
-.block .fa {
-  margin-right: 5px;
+
+/* TYPOGRAPHY
+-------------------------------------------------- */
+
+h1, h2, h3, h4 {
+  margin-top: 0;
+  font-family: var(--font-heading); /* CHANGED: new site fonts */
+  font-weight: 400; /* CHANGED: DM Serif Display has one weight (400), which is already bold */
+  color: var(--text);
 }
 
-// bg images and text overlay
-
-.rel {
-    // padding-bottom: 50%;
-    // width: 100%;
-    position: relative;
-}
-.abb{
-  position: absolute;
-}
-.bottom{
-  bottom: 20px
-}
-.right{
-  right:20px;
-}
-.left{
-  left:20px;
-}
-.abb-h-center{
-  left: 25%;
-  right: 25%;
-  text-align: center;
-  z-index: 3;
-}
-  .background-images{
-    background-size: cover;
-    background-position: center;
-    min-height: 100vh;
+h1 {
+  font-size: var(--fs-h2); /* CHANGED: the main heading now uses the same size, line height and letter spacing as the pool heading and every section heading */
+  line-height: 1.02;
+  letter-spacing: -0.02em;
 }
 
-.bg-color-active{
-  background-color: $navActiveColor;
+h2 {
+  font-size: var(--fs-h2);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  margin-bottom: calc(16 * var(--u)); /* CHANGED: was 1.6rem; every heading now has the same 16px under it as the pool heading */ /* SCALED: this gap shrinks with the text size */
 }
-.bg-color-dark{
-  background-color: #000;
+
+h3 {
+  font-size: var(--fs-h3);
+  line-height: 1.15;
+}
+
+h2 em,
+h3 em {
+  font-style: italic;
+  color: var(--forest);
+}
+
+blockquote {
+  margin: 0;
+  font-family: var(--font-quote); /* CHANGED: new site fonts */
+  font-style: italic;
+  color: #fff; /* CHANGED: full white, for stronger contrast on the photos */
+  max-width: none; /* CHANGED: no quote is held in a narrow column */
+  text-shadow: 0 1px 8px rgba(0,0,0,0.55); /* CHANGED: same soft shadow as the hero quote */
+}
+
+cite {
+  display: block;
+  margin-top: calc(12 * var(--u)); /* CHANGED: same as the hero name (was 14px) */ /* SCALED: this gap shrinks with the text size */
+  font-size: var(--fs-quote-name); /* CHANGED: names under quotes now have their own smaller size (was the label size) */
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-style: normal;
+  color: rgba(255,255,255,0.80); /* CHANGED: same colour as the hero name */
+  text-shadow: 0 1px 6px rgba(0,0,0,0.5); /* CHANGED: same soft shadow as the hero name */
+}
+
+
+/* BUTTONS
+-------------------------------------------------- */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 26px;
+  min-height: 44px; /* ADDED: every button is at least 44px high so it is easy to tap (from your sheet) */
+  border-radius: 2px;
+  font-family: var(--font-ui); /* CHANGED: new site fonts */
+  font-size: var(--fs-button-other); /* CHANGED: other buttons now use their own size from your sheet (was the label size) */
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  transition: all 0.25s ease;
+  cursor: pointer;
+  border: none;
+}
+
+.button.primary {
+  background: #3c5326;
   color: #fff;
-}
-.text-overlay{
-  padding: 3px 11px;
-    max-width: 50%;
-    line-height: 1;
+  font-size: var(--fs-button); /* ADDED: main buttons use their own larger size from your sheet */
+  min-height: 48px; /* ADDED: main buttons are at least 48px high (from your sheet) */
 }
 
-.text-overlay.specific{
-  max-width: 30rem;
-  left:calc(50% - 15rem);
-  right:calc(50% - 15rem);
+.button.primary:hover {
+  background: #4b6931;
+  transform: translateY(-1px);
+  text-decoration: none;
 }
 
-.text-overlay p{
-  margin: 0.5em
+.button.secondary {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.34);
+  color: rgba(255,255,255,0.92);
 }
 
-.text-overlay.pound-div{
-  max-width: 246px
-}
-
-.text-overlay.big p{
-font-size: 1.7rem
-}
-
-.column.description p{
-  margin: 0 0 0.7rem;
+.button.secondary:hover {
+  border-color: rgba(255,255,255,0.7);
+  background: rgba(255,255,255,0.04);
+  text-decoration: none;
 }
 
 
-.flex-center{
+/* EYEBROW
+-------------------------------------------------- */
+
+.tb-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: calc(14 * var(--u)); /* SCALED: this gap shrinks with the text size */
+  margin-bottom: calc(28.8 * var(--u)); /* SCALED: this gap shrinks with the text size */
+  font-family: var(--font-ui); /* CHANGED: new site fonts */
+  font-size: var(--fs-eyebrow); /* CHANGED: eyebrows now have their own size that shrinks with the screen (was the shared label size) */
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: rgba(62,87,40,0.72);
+}
+
+.tb-eyebrow::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(62,87,40,0.12);
+}
+
+.tb-eyebrow.center {
   justify-content: center;
 }
 
-.margin-top-0{margin-top: 0}
+.tb-eyebrow.center::before,
+.tb-eyebrow.center::after {
+  content: '';
+  width: 80px;
+  flex: unset;
+  height: 1px;
+  background: rgba(62,87,40,0.12);
+}
 
-.margin-bottom-30{margin-bottom: 30px}
+.tb-eyebrow.light {
+  color: rgba(255,255,255,0.5);
+}
 
-/* ------ Header Section ------ */
-header {
-  position: fixed;
-  width: 100%;
-  top: 0;
-  left: 0;
-  z-index: $navIndex;
-  background-color: $navInactiveColor;
+.tb-eyebrow.light::after,
+.tb-eyebrow.light::before {
+  background: rgba(255,255,255,0.12);
+}
+
+
+/* STATS
+-------------------------------------------------- */
+
+.tb-stats {
   display: flex;
-  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: calc(48 * var(--u)); /* SCALED: this gap shrinks with the text size */
+  margin-top: calc(22.4 * var(--u)); /* CHANGED: half the space above the grey line (was 44.8) */ /* SCALED: this gap shrinks with the text size */
+  padding-top: calc(22.4 * var(--u)); /* CHANGED: half the space between the grey line and the numbers (was 44.8) */ /* SCALED: this gap shrinks with the text size */
+  border-top: 1px solid var(--line);
+}
+
+.tb-stat h3 {
+  margin-bottom: calc(8 * var(--u)); /* SCALED: this gap shrinks with the text size */
+  font-size: var(--fs-number);
+  font-style: italic;
+  color: var(--forest);
+  line-height: 0.9;
+}
+
+.tb-stat p {
+  margin: 0;
+  font-size: var(--fs-label);
+  line-height: 1.5;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  max-width: none;
+}
+
+
+/* SECTION SHARED SPACING
+-------------------------------------------------- */
+
+.tb-founders-text,
+.tb-intro-text,
+.tb-cabins,
+.tb-cooking-body,
+.tb-pool-text,
+.tb-testimonials,
+.tb-contact-left,
+.tb-contact-right {
+  padding: calc(96 * var(--u)) 5vw; /* SCALED: this gap shrinks with the text size */
+}
+
+
+/* HEADER
+-------------------------------------------------- */
+
+header {
+  position: fixed; /* CHANGED: was absolute, which let the header scroll away; it now stays at the top of every page */
+  inset: 0 auto auto 0;
+  z-index: 50;
+  width: 100%;
+  padding: 28px 42px 28px 6%; /* CHANGED: left side was 42px; now 6%, the same left edge as the hero words, so the logo lines up with them */
+  box-sizing: border-box;
+  display: flex;
   align-items: center;
-  box-shadow: $navDropshadow;
-  transition: $transition;
-  padding: $navPaddingDesktop;
-  &.active {
-    background-color: $navActiveColor;
-  }
-  @media screen and (min-width: $mobile) and (max-width: $tablet) {
-    padding: $navPaddingMobile;
-  }
+  justify-content: space-between;
+  transition: padding 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease; /* ADDED: the bar changes smoothly when the page is scrolled */
+}
+
+nav#desktop-only ul {
+  display: flex;
+  align-items: center;
+  gap: 2.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+nav#desktop-only ul li a.navLink {
+  font-family: var(--font-ui); /* CHANGED: new site fonts */
+  font-size: var(--fs-nav); /* CHANGED: menu links use their own size from your sheet (was the label size) */
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.4;
+  color: #3c5326;
+  transition: color 0.25s ease;
+}
+
+nav#desktop-only ul li a.navLink:hover {
+  color: #4b6931;
+}
+
+nav#desktop-only ul li a.button.primary {
+  padding: 11px 24px;
+  min-height: 0; /* ADDED: the Book Now button in the header keeps its height so the header bar does not grow */
+  font-size: var(--fs-button); /* CHANGED: main button size from your sheet (was the label size) */
+  letter-spacing: 0.22em;
+  background: #3c5326;
+  border-radius: 2px;
 }
 
 nav#desktop-only {
-  display: none;
-  ul {
-    display: flex;
-    flex-direction: row;
-    justify-content: flex-end;
-    align-items: center;
-    li {
-      list-style: none;
-      text-transform: $navLinkCase;
-      font-size: $navLinkSize;
-      font-weight: $navLinkWeight;
-      letter-spacing: $navLinkLetterSpacing;
-      margin-left: $navLinkMarginLeft;
-      a.navLink {
-        color: $black;
-        transition: $transition;
-        &:hover {
-          color: $mainColor;
-          text-decoration: underline;
-        }
-      }
-    }
-  }
-  @media screen and (min-width: $desktop) {
-    display: block;
-  }
+  display: none; /* ADDED (was in last commit): hides desktop menu below 1024px so it stops overlapping the mobile menu */
 }
 
-// Mobile Navigation
-nav.mobile {
+nav.mobile { /* RESTORED from last commit: mobile menu (hamburger + full-screen dropdown) was dropped in the redesign */
   visibility: visible;
   display: inline-block;
   ul {
@@ -296,7 +442,7 @@ nav.mobile {
     li {
       list-style: none;
       text-transform: $navLinkCase;
-      font-size: $navLinkSize;
+      font-size: var(--fs-label);
       font-weight: $navLinkWeight;
       letter-spacing: $navLinkLetterSpacing;
       margin-left: $navLinkMarginLeft;
@@ -331,7 +477,7 @@ nav.mobile {
     top: 0;
     height: 100vh;
     left: -100%;
-    background: $mainColor;
+    background: var(--forest); /* CHANGED: was the red $mainColor; now the same green as the Book Now button */
     z-index: $navIndex;
     width: 100%;
     transition: all 0.3s ease;
@@ -349,99 +495,816 @@ nav.mobile {
       margin: 15px 0;
       list-style: none;
       a {
-        font-size: 1.25rem;
+        font-size: var(--fs-lead);
         color: $white;
       }
     }
   }
 }
 
-a.logo {
-  img {
-    height: 50px;
-    width: inherit;
-  }
-  &.desktop {
-    visibility: hidden;
-    display: none;
-    @media screen and (min-width: $desktop) {
-      display: block;
-      visibility: visible;
-    }
-  }
-  &.mobile {
-    display: block;
-    visibility: visible;
-    @media screen and (min-width: $desktop) {
-      visibility: hidden;
-      display: none;
-    }
+@media (min-width: $desktop) {
+  nav#desktop-only { display: block; }
+  nav.mobile { display: none; }
+}
+
+
+/* HERO LANDING IMAGE — preserved original
+-------------------------------------------------- */
+
+/* Landing banner */
+#landing-banner-original {
+  background:
+    /* Tresna Bali highlight area */
+    radial-gradient(
+      circle at 68% 57%, /* position of the sun/pool highlight */
+      rgba(255, 255, 255, 0.25) 0%, /* bright center */
+      rgba(0, 0, 0, 0.15) 70%,      /* fade out */
+      rgba(0, 0, 0, 0.3) 100%       /* darker edges */
+    ),
+    url("../images/homeClaude/bali-jungle-sunrise-mount-agung-tresna-bali.webp");
+  background-size: cover;
+  background-position: 50% 18%;
+  background-repeat: no-repeat;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* Hero override */
+}
+
+
+/* HERO
+-------------------------------------------------- */
+
+#landing-banner {
+  position: relative;
+  min-height: max(100vh, 540px); /* CHANGED: was 100vh; on a short window the hero is never shorter than 540px, so UBUD, BALI — RIVERSIDE always keeps at least 34px (double the tablet gap) below the logo at 769px and wider */
+  overflow: hidden;
+  background:
+    linear-gradient(to bottom,
+      rgba(8,14,8,0.18) 0%,
+      rgba(8,14,8,0.0) 20%
+    ),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1078'%3E%3Cdefs%3E%3CradialGradient id='g' cx='1273' cy='826' r='170' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%23fff3d6' stop-opacity='0.5'/%3E%3Cstop offset='0.55' stop-color='%23fff3d6' stop-opacity='0.2'/%3E%3Cstop offset='1' stop-color='%23fff3d6' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='1920' height='1078' fill='url(%23g)'/%3E%3C/svg%3E"), /* ADDED: a very light, warm lift on the pool, drawn on the same grid as the photo so it stays on the pool at every screen size */
+    url("../images/homeClaude/HERO-Tresna-Bali-Cabins-bali-jungle-sunrise-mount-agung-tresna-bali.webp"); /* CHANGED: removed the dark left-to-right fade that covered the whole height of the hero; the shadow now sits behind the text only (see the end of this file) */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-blend-mode: normal, soft-light, normal; /* ADDED: the pool lift blends softly into the photo instead of sitting on top of it */
+}
+
+#landing-banner .banner-intro {
+  position: absolute;
+  left: 6%;
+  right: 40%;
+  bottom: 15%;
+  color: #f4f1ea;
+}
+
+#landing-banner h3 em {
+  color: inherit;
+  font-style: italic;
+}
+
+#landing-banner .banner-intro::before {
+  content: "UBUD, BALI — RIVERSIDE"; /* CHANGED: removed "— SINCE 2017" */
+  display: block;
+  margin-bottom: 16px; /* CHANGED: was 14px; same 8-point step */ /* CHANGED: hero spacing put back to its fixed size, so the hero sits where it did before */
+  font-size: var(--fs-eyebrow); /* CHANGED: same eyebrow size as all the others, at every screen size */
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: #fff; /* CHANGED: was 52% white; full white is the lowest setting that stays readable on every phone size */
+}
+
+#landing-banner h1 {
+  color: #f7f3eb;
+  font-size: var(--fs-h2); /* CHANGED: same size as the pool heading (was the larger hero size) */
+  line-height: 1.02; /* CHANGED: same as the pool heading (was 0.88) */
+  letter-spacing: -0.02em; /* CHANGED: same as the pool heading (was -0.03em) */
+  margin-bottom: 16px; /* CHANGED: same 16px under the heading as the pool */ /* CHANGED: hero spacing put back to its fixed size, so the hero sits where it did before */
+}
+
+#landing-banner .line-2 {
+  display: block;
+  margin-top: -18px; /* CHANGED: hero spacing put back to its fixed size, so the hero sits where it did before */
+}
+
+#landing-banner .from {
+  font-size: 0.42em;
+  font-style: italic;
+  color: rgba(255,255,255,0.55);
+}
+
+#landing-banner .within {
+  font-size: 0.64em;
+  font-style: italic;
+  color: #e6dcc6;
+}
+
+#landing-banner h3 {
+  margin-top: 0; /* CHANGED: was -13px, which pulled the text up against the headline */
+  margin-bottom: 32px; /* CHANGED: was 45px; the gap above the buttons now sits on the same 8-point steps as the other hero gaps */ /* CHANGED: hero spacing put back to its fixed size, so the hero sits where it did before */
+  font-family: var(--font-body); /* CHANGED: new site fonts: this is a paragraph, so it uses the body font */
+  font-size: var(--fs-body);
+  font-weight: 400; /* CHANGED: was 300 (thin); now the same weight as all other body text */
+  line-height: 1.5; /* CHANGED: was 1.6; 1.5 keeps fast readers moving and stays easy for slow readers */ /* CHANGED: was 1.15, which squeezed the lines together; now the same 1.6 as all body text */
+  color: rgba(255,255,255,0.9); /* CHANGED: was 78%; now the same as the pool text */
+}
+
+.hero-cta {
+  display: flex;
+  align-items: center;
+  gap: 16px; /* CHANGED: hero spacing put back to its fixed size, so the hero sits where it did before */
+  flex-wrap: wrap; /* ADDED: if the two hero buttons do not fit side by side at the new button size, the second one drops below instead of its words splitting onto two lines */
+}
+
+.hero-cta .button {
+  padding: 18px 32px;
+  font-size: var(--fs-button); /* CHANGED: both hero buttons use the main button size from your sheet (was the label size) */
+}
+
+@media (max-width: 600px) {
+  .hero-cta .button {
+    padding-left: 22px; /* ADDED: on phones the hero buttons are a little narrower inside, so "Book Your Cooking Class" stays on one line at the new button size */
+    padding-right: 22px; /* ADDED: same as the left side */
   }
 }
 
-.page-wrapper {
-  padding-top: 86px;
+.hero-testimonial {
+  position: absolute;
+  right: 6%;
+  bottom: 15%;
+  width: 280px;
+  text-align: right;
 }
 
-section.banner {
-  height: 100vh;
+.hero-testimonial p {
+  margin: 0;
+  font-family: var(--font-quote); /* CHANGED: new site fonts */
+  font-style: italic;
+  font-size: var(--fs-quote); /* CHANGED: same quote size as every other quote on the page (was the lead size) */
+  line-height: 1.35; /* ADDED: same tighter line spacing as the other quotes */
+  color: #fff; /* CHANGED: full white */
+  max-width: none;
+  text-shadow: 0 1px 8px rgba(0,0,0,0.55);
+}
+
+.hero-testimonial span {
+  display: block;
+  margin-top: calc(12 * var(--u)); /* SCALED: this gap shrinks with the text size */
+  font-size: var(--fs-quote-name); /* CHANGED: names under quotes now have their own smaller size (was the label size) */
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.80);
+  text-shadow: 0 1px 6px rgba(0,0,0,0.5);
+}
+
+
+/* MARQUEE
+-------------------------------------------------- */
+
+.tb-marquee {
+  overflow: hidden;
+  background: var(--forest);
+  padding: calc(13 * var(--u)) 0; /* SCALED: this gap shrinks with the text size */
+  white-space: nowrap;
+}
+
+.tb-marquee-inner {
+  display: inline-block;
+  animation: ticker 40s linear infinite;
+}
+
+.tb-marquee-inner span {
+  padding: 0 calc(35.2 * var(--u)); /* SCALED: this gap shrinks with the text size */
+  font-size: var(--fs-label);
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.56);
+}
+
+.tb-marquee-inner .dot {
+  padding: 0;
+  color: rgba(255,255,255,0.22);
+}
+
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+
+/* FOUNDERS
+-------------------------------------------------- */
+
+.tb-founders {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  background: var(--cream);
+}
+
+.tb-founders-text {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  align-items: center;
-  padding: 30px;
-
-  &#landing-banner {
-    background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
-      url("../images/home/landing-page-banner-tresna-bali-cooking-school.jpg");
-    background-size: cover;
-    background-position: center;
-    @media screen and (min-width: $mobile) and (max-width: $desktop) {
-      background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
-        url("../images/home/landing-page-banner-mobile-tresna-bali-cooking-school.jpg");
-      background-size: cover;
-      background-position: center;
-    }
-  }
-  &#retreat-banner {
-    background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
-      url("../images/mount-agung.jpg");
-    background-size: cover;
-    background-position: center;
-  }
 }
 
-  .banner-intro {
-    width: 100%;
-    max-width: 980px;
-    text-align: center;
-    color: $white;
+.tb-founders-text > * {
+  max-width: 560px;
+}
 
-    margin-top: 100px;   // moves hero slightly down but stays above fold
+.tb-founders-img {
+  position: relative;
+  min-height: 760px;
+  overflow: hidden;
+}
 
-    h2 {
-      font-family: $bodyFont;
-      color: $white;
-      margin-bottom: 4px;
-      opacity: 0.85;
-    }
+.tb-founders-img img {
+  height: 100%;
+  object-fit: cover;
+}
 
-    h1 {
-      font-size: clamp(37px, 3.7vw, 52px);
-      line-height: 1.1;
-      margin-top: 0;
-      margin-bottom: 14px;
-    }
+.tb-founders-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top,
+    rgba(8,14,8,0.78) 0%,
+    rgba(8,14,8,0.0) 50%
+  );
+}
 
-    hr {
-      border-top: 1px solid rgba(255,255,255,0.7);
-      width: 60px;
-      margin-top: 14px;
-      margin-bottom: 24px;
-    }
-  }
+.tb-founders-caption {
+  position: absolute;
+  left: calc(42 * var(--u)); /* SCALED: this gap shrinks with the text size */
+  right: calc(42 * var(--u)); /* SCALED: this gap shrinks with the text size */
+  bottom: calc(42 * var(--u)); /* SCALED: this gap shrinks with the text size */
+  z-index: 2;
+}
 
-section.flex-container {
+
+
+
+/* INTRO
+-------------------------------------------------- */
+
+.tb-intro {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  background: var(--cream-deep);
+}
+
+.tb-intro-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.tb-intro-text > * {
+  max-width: 540px;
+}
+
+.tb-intro-visual {
+  position: relative;
+  min-height: 760px;
+  overflow: hidden;
+}
+
+.tb-intro-visual img {
+  height: 100%;
+  object-fit: cover;
+}
+
+.tb-intro-visual-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top,
+    rgba(8,14,8,0.76) 0%,
+    rgba(8,14,8,0) 50%
+  );
+}
+
+.tb-intro-visual-quote {
+  position: absolute;
+  left: calc(42 * var(--u)); /* SCALED: this gap shrinks with the text size */
+  right: calc(42 * var(--u)); /* SCALED: this gap shrinks with the text size */
+  bottom: calc(42 * var(--u)); /* SCALED: this gap shrinks with the text size */
+  z-index: 2;
+}
+
+
+
+
+/* CABINS
+-------------------------------------------------- */
+
+.tb-cabins {
+  background: #fff;
+}
+
+.tb-section-head {
+  margin-bottom: calc(64 * var(--u)); /* SCALED: this gap shrinks with the text size */
+  text-align: center;
+}
+
+.tb-section-head p {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.tb-cabin-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--line);
+}
+
+.tb-cabin-card {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  transition: background 0.25s ease;
+}
+
+.tb-cabin-card:hover {
+  background: var(--cream);
+}
+
+.tb-cabin-img {
+  position: relative;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+}
+
+.tb-cabin-img img {
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s ease;
+}
+
+.tb-cabin-card:hover img {
+  transform: scale(1.03);
+}
+
+.tb-cabin-num {
+  position: absolute;
+  top: calc(22 * var(--u)); /* SCALED: this gap shrinks with the text size */
+  left: calc(28 * var(--u)); /* SCALED: this gap shrinks with the text size */
+  z-index: 2;
+  font-family: var(--font-heading); /* CHANGED: new site fonts */
+  font-size: var(--fs-number);
+  font-style: italic;
+  color: rgba(255,255,255,0.22);
+  line-height: 1;
+}
+
+.tb-cabin-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: calc(41.6 * var(--u)); /* SCALED: this gap shrinks with the text size */
+}
+
+.tb-cabin-tag {
+  margin-bottom: calc(9.6 * var(--u)); /* SCALED: this gap shrinks with the text size */
+  font-size: var(--fs-label);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(62,87,40,0.7);
+  max-width: none;
+}
+
+.tb-cabin-body h3 {
+  margin-bottom: calc(16 * var(--u)); /* SCALED: this gap shrinks with the text size */
+}
+
+.tb-cabin-body p {
+  flex: 1;
+}
+
+.tb-cabin-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: calc(19.2 * var(--u)); /* SCALED: this gap shrinks with the text size */
+  border-top: 1px solid var(--line);
+  margin-top: auto;
+}
+
+.tb-cabin-price {
+  font-family: var(--font-heading); /* CHANGED: new site fonts */
+  font-size: var(--fs-h3);
+  color: var(--forest);
+  line-height: 1;
+}
+
+.tb-cabin-price span {
+  font-family: var(--font-ui); /* CHANGED: new site fonts */
+  font-size: var(--fs-label);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.tb-cabin-link {
+  font-family: var(--font-ui); /* CHANGED: new site fonts */
+  font-size: var(--fs-button-other); /* CHANGED: button-style link, uses the other-buttons size from your sheet (was the label size) */
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--forest);
+  transition: opacity 0.2s ease;
+}
+
+.tb-cabin-link:hover {
+  opacity: 0.7;
+}
+
+.tb-cabin-note {
+  margin-top: calc(32 * var(--u)); /* SCALED: this gap shrinks with the text size */
+  text-align: center;
+  font-size: var(--fs-body);
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  max-width: none;
+}
+
+
+/* COOKING SCHOOL
+-------------------------------------------------- */
+
+#tb-cooking {
+  background: var(--cream);
+}
+
+.tb-cooking-banner {
+  --kitchen-fs: var(--fs-banner); /* CHANGED: now the size from your sheet (23 / 26 / 28 / 33px); before: the words on this photo grow with the photo; sized so the whole sentence fits on one line on the cabinets under the bench; never smaller than the site's small-heading size */
+  position: relative;
+  height: 76vh;
+  min-height: 620px;
+  overflow: hidden;
+}
+
+.tb-cooking-banner img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* REMOVED: .tb-cooking-banner-overlay, the dark fade over the bottom of the kitchen photo; the photo now shows in its original, bright colours */
+
+.tb-cooking-banner-text {
+  position: absolute;
+  left: 12%; /* CHANGED: the text block is now 76% wide (was 50%), so the longer sentence fits on one line */
+  right: 12%; /* CHANGED: see above */
+  text-align: center; /* ADDED: centres the words */
+  bottom: calc(0.38 * min(0.25 * max(76vh, 620px), 0.5 * max(76vh, 620px) - 15.625vw) - 0.1725 * var(--kitchen-fs)); /* CHANGED: the words now sit lower, on the white cabinets under the wooden bench (about 38% of the way up from the bottom of the photo to the bench's white line), so the cooks and the kitchen stay clear; works at any screen size */
+  z-index: 2;
+}
+
+.tb-cooking-banner-eyebrow {
+  margin-bottom: calc(18 * var(--u)); /* SCALED: this gap shrinks with the text size */
+  font-family: var(--font-ui); /* CHANGED: new site fonts */
+  font-size: var(--fs-eyebrow); /* CHANGED: same eyebrow size as all the others */
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.65);
+}
+
+.tb-cooking-banner-headline {
+  color: #fff;
+  position: relative; /* ADDED: lets the soft glow sit behind the words */
+  width: fit-content; /* CHANGED: the box is only as wide as the words, so the glow behind them is no wider than the words */
+  max-width: 28em; /* CHANGED: wide enough for the whole sentence on one line; on phones it wraps to two lines (was 32ch) */
+  margin: 0 auto; /* ADDED: centres the text block */
+  font-size: var(--kitchen-fs); /* CHANGED: bigger, and grows with the photo, so the words jump out */
+  text-wrap: balance; /* ADDED: the two lines come out an even length */
+  text-shadow: 0 2px 16px rgba(0,0,0,0.65), 0 1px 3px rgba(0,0,0,0.5); /* ADDED: a soft dark glow around the letters so the words jump out of the photo */
+}
+
+/* a soft dark glow hugging just the words: it fades to nothing at every edge, so there is no box, and it stays off the cooks */
+.tb-cooking-banner-headline::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -0.4em -1.6em -0.35em; /* CHANGED: same soft oval, only smaller, so it hugs the words (was -0.7em -2.4em -0.6em) */
+  background: radial-gradient(ellipse closest-side at center,
+    rgba(8,14,8,0.78) 0%,
+    rgba(8,14,8,0.74) 72%,
+    rgba(8,14,8,0.4) 88%,
+    rgba(8,14,8,0) 100%
+  ); /* CHANGED: a stronger, wider glow, even behind every letter, so the words stand out even over the white cabinets; it still fades to nothing at every edge */
+  pointer-events: none;
+}
+
+.tb-cooking-banner-headline em {
+  color: var(--blush); /* CHANGED: the soft blush used on the pool heading (was a gold) */
+}
+
+.tb-cooking-body {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+}
+
+.tb-cooking-text {
+  padding: calc(96 * var(--u)) 5vw; /* SCALED: this gap shrinks with the text size */
+  max-width: 560px;
+}
+
+.tb-cooking-rule {
+  width: 40px;
+  height: 1px;
+  background: var(--gold);
+  margin: calc(32 * var(--u)) 0; /* SCALED: this gap shrinks with the text size */
+}
+
+.tb-cooking-mantra {
+  margin-bottom: calc(32 * var(--u)); /* SCALED: this gap shrinks with the text size */
+  padding-left: calc(18 * var(--u)); /* SCALED: this gap shrinks with the text size */
+  border-left: 2px solid var(--gold);
+  font-family: var(--font-heading); /* CHANGED: new site fonts */
+  font-size: var(--fs-h3);
+  font-style: italic;
+  color: var(--forest);
+  max-width: none;
+}
+
+.tb-features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(14 * var(--u)) calc(28 * var(--u)); /* SCALED: this gap shrinks with the text size */
+  padding: 0;
+  margin: 0 0 calc(32 * var(--u)); /* SCALED: this gap shrinks with the text size */
+  list-style: none;
+}
+
+.tb-features li {
+  position: relative;
+  padding-left: calc(16 * var(--u)); /* SCALED: this gap shrinks with the text size */
+  font-size: var(--fs-body);
+  color: var(--muted);
+}
+
+.tb-features li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: calc(10 * var(--u)); /* SCALED: this gap shrinks with the text size */
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.tb-cooking-price {
+  margin-bottom: calc(32 * var(--u)); /* SCALED: this gap shrinks with the text size */
+  font-size: var(--fs-label);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  max-width: none;
+}
+
+.tb-cooking-visual {
+  position: relative;
+  overflow: hidden;
+  min-height: 620px;
+}
+
+.tb-cooking-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tb-cooking-visual-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top,
+    rgba(8,14,8,0.78) 0%,
+    rgba(8,14,8,0) 55%
+  );
+}
+
+.tb-cooking-visual-quote {
+  position: absolute;
+  left: calc(38 * var(--u)); /* SCALED: this gap shrinks with the text size */
+  right: calc(38 * var(--u)); /* SCALED: this gap shrinks with the text size */
+  bottom: calc(34 * var(--u)); /* SCALED: this gap shrinks with the text size */
+  z-index: 2;
+}
+
+
+
+
+/* POOL
+-------------------------------------------------- */
+
+.tb-pool {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+}
+
+.tb-pool-img {
+  min-height: 640px;
+  overflow: hidden;
+}
+
+.tb-pool-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tb-pool-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--forest-dark);
+  padding: calc(96 * var(--u)) 5vw; /* SCALED: this gap shrinks with the text size */
+}
+
+.tb-pool-text h2,
+.tb-pool-text p {
+  color: #fff;
+}
+
+.tb-pool-text h2 em {
+  color: var(--blush);
+}
+
+.tb-pool-text p {
+  max-width: 34ch;
+}
+
+
+/* TESTIMONIALS
+-------------------------------------------------- */
+
+.tb-testimonials {
+  background: var(--forest-dark);
+  padding: calc(96 * var(--u)) 5vw; /* SCALED: this gap shrinks with the text size */
+}
+
+.tb-testimonials .tb-section-head h2 {
+  color: #fff;
+}
+
+.tb-testimonials .tb-section-head em {
+  color: var(--blush);
+}
+
+.tb-testimonials .tb-eyebrow.center {
+  color: rgba(255,255,255,0.45);
+}
+
+.tb-testimonials .tb-eyebrow.center::before,
+.tb-testimonials .tb-eyebrow.center::after {
+  background: rgba(255,255,255,0.1);
+}
+
+.tb-testi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: calc(32 * var(--u)); /* SCALED: this gap shrinks with the text size */
+}
+
+.tb-testi-card {
+  padding: calc(41.6 * var(--u)); /* SCALED: this gap shrinks with the text size */
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.tb-stars {
+  margin-bottom: calc(22.4 * var(--u)); /* SCALED: this gap shrinks with the text size */
+  font-size: var(--fs-stars); /* CHANGED: stars use their own size from your sheet (was the label size) */
+  letter-spacing: 3px;
+  color: var(--gold);
+}
+
+.tb-testi-card blockquote {
+  margin-bottom: calc(32 * var(--u)); /* SCALED: this gap shrinks with the text size */
+}
+
+.tb-testi-name {
+  margin-bottom: calc(4 * var(--u)); /* SCALED: this gap shrinks with the text size */
+  font-size: var(--fs-quote-name); /* CHANGED: names under quotes now have their own smaller size (was the label size) */
+  letter-spacing: 0.22em; /* CHANGED: same as the hero name (was 0.12em) */
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.80); /* CHANGED: same as the hero name (was 92%) */
+  text-shadow: 0 1px 6px rgba(0,0,0,0.5); /* ADDED: same soft shadow as the hero name */
+  max-width: none;
+}
+
+.tb-testi-role {
+  margin: 0;
+  font-size: var(--fs-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+  max-width: none;
+}
+
+
+/* CONTACT
+-------------------------------------------------- */
+
+.tb-contact {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.tb-contact-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--forest);
+}
+
+.tb-contact-left h2,
+.tb-contact-left p {
+  color: #fff;
+}
+
+.tb-contact-left h2 em {
+  color: var(--blush);
+}
+
+.tb-contact-left .tb-eyebrow {
+  color: rgba(255,255,255,0.5);
+}
+
+.tb-contact-left .tb-eyebrow::after {
+  background: rgba(255,255,255,0.12);
+}
+
+.tb-contact-items {
+  display: flex;
+  flex-direction: column;
+  gap: calc(14 * var(--u)); /* SCALED: this gap shrinks with the text size */
+  margin-bottom: calc(40 * var(--u)); /* SCALED: this gap shrinks with the text size */
+}
+
+.tb-contact-items span {
+  font-size: var(--fs-body);
+  color: rgba(255,255,255,0.76);
+}
+
+.tb-contact-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--cream);
+}
+
+.tb-ml-form {
+  display: flex;
+  flex-direction: column;
+  margin-top: calc(16 * var(--u)); /* SCALED: this gap shrinks with the text size */
+}
+
+.tb-ml-form input {
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-bottom: none;
+  background: #fff;
+  font-family: var(--font-ui); /* CHANGED: new site fonts */
+  font-size: var(--fs-body);
+  outline: none;
+  color: var(--text);
+}
+
+.tb-ml-form input:last-of-type {
+  border-bottom: 1px solid var(--line);
+}
+
+.tb-ml-form input::placeholder {
+  color: rgba(47,53,43,0.38);
+}
+
+.tb-ml-form button {
+  border-radius: 0;
+  margin-top: 12px;
+}
+
+.tb-perks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(10 * var(--u)); /* SCALED: this gap shrinks with the text size */
+  margin-top: calc(24 * var(--u)); /* SCALED: this gap shrinks with the text size */
+}
+
+.tb-perks span {
+  padding: calc(7 * var(--u)) calc(12 * var(--u)); /* SCALED: this gap shrinks with the text size */
+  border: 1px solid var(--line);
+  font-size: var(--fs-label);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+
+/* LAYOUT + FOOTER (restored)
+-------------------------------------------------- */
+
+section.flex-container { /* RESTORED from last commit: lays out TripAdvisor, footer and retreat sections (dropped in redesign) */
   display: flex;
   flex-direction: column;
   @media screen and (min-width: $desktop) {
@@ -456,13 +1319,13 @@ section.flex-container {
     @media screen and (min-width: $desktop) {
       flex-direction: row;
       justify-content: space-between;
-      padding: 80px;
+      padding: calc(80 * var(--u)); /* SCALED: this gap shrinks with the text size */
     }
     @media screen and (min-width: $tablet) and (max-width: $desktop) {
-      padding: 40px;
+      padding: calc(40 * var(--u)); /* SCALED: this gap shrinks with the text size */
     }
     @media screen and (min-width: $mobile) and (max-width: $tablet) {
-      padding: 20px;
+      padding: calc(20 * var(--u)); /* SCALED: this gap shrinks with the text size */
     }
   }
   .column {
@@ -477,7 +1340,7 @@ section.flex-container {
       justify-content: flex-start;
       width: 100%;
       padding: 0;
-      margin-bottom: 30px;
+      margin-bottom: calc(30 * var(--u)); /* SCALED: this gap shrinks with the text size */
       &:last-child {
         margin-bottom: 0;
       }
@@ -485,16 +1348,12 @@ section.flex-container {
         width: calc(100% / 3 - 20px);
         margin-bottom: 0;
       }
-      @media screen and (min-width: $tablet) and (max-width: $desktop) {
-      }
-      @media screen and (min-width: $mobile) and (max-width: $tablet) {
-      }
     }
 
   }
 }
 
-.column {
+.column { /* RESTORED from last commit: column layout used by footer + retreat pages */
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -508,16 +1367,16 @@ section.flex-container {
     }
     ul {
       margin-top: 0;
-      padding-left: 18px;
+      padding-left: calc(18 * var(--u)); /* SCALED: this gap shrinks with the text size */
     }
     @media screen and (min-width: $desktop) {
-      padding: 50px;
+      padding: calc(50 * var(--u)); /* SCALED: this gap shrinks with the text size */
     }
     @media screen and (min-width: $tablet) and (max-width: $desktop) {
-      padding: 40px;
+      padding: calc(40 * var(--u)); /* SCALED: this gap shrinks with the text size */
     }
     @media screen and (min-width: $mobile) and (max-width: $tablet) {
-      padding: 20px;
+      padding: calc(20 * var(--u)); /* SCALED: this gap shrinks with the text size */
     }
   }
   &.heading { // mlc 30 Oct 2019 - Media queries not needed. Using % to be more responsive.
@@ -529,296 +1388,1190 @@ section.flex-container {
   }
 }
 
-div#retreat-image-1,
-div#retreat-image-2,
-div#retreat-image-3,
-div#retreat-image-4 {
-  background-position: center;
-  background-size: cover;
-  background-repeat: no-repeat;
-  @media screen and (min-width: $tablet) and (max-width: $desktop) {
-    min-height: 500px;
-    padding: 40px;
-  }
-  @media screen and (min-width: $mobile) and (max-width: $tablet) {
-    min-height: 300px;
-    padding: 20px;
-  }
-}
-
-div#retreat-image-1 {
-  background-image: url("../images/frances-1.jpg");
-}
-
-div#retreat-image-2 {
-  background-image: url("../images/offerings-3.jpg");
-}
-
-div#retreat-image-3 {
-  background-image: url("../images/god-barong-2.jpg");
-}
-
-div#retreat-image-4 {
-  background-image: url("../images/tresna-entry-2.jpg");
-}
-
-// Google Maps Styling
-.google-maps {
-  position: relative;
-  padding-bottom: 500px;
-  height: 0;
-  overflow: hidden;
-}
-.google-maps iframe {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100% !important;
-  height: 100% !important;
-}
-
-// Owl Carousel Styling
-
-#tresna-carousel-1 .owl-dots,
-#tresna-carousel-2 .owl-dots,
-#villa-carousel .owl-dots {
-  position: absolute;
-  right: 15px;
-  bottom: 15px;
-  .owl-dot.active span {
-    background: $mainColor;
-  }
-}
-
-// Book Now
-section#book-now,
-section#retreat-booking-form {
-  padding: 80px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  span.required {
-    font-weight: 700;
-    color: $mainColor;
-  }
-  .form-container {
-    width: 100%;
-    max-width: 980px;
-    h1 {
-      color: $mainColor;
+footer { /* RESTORED from last commit: dark footer, white links, small icons (fixes giant icon + blue links) */
+  background-image: url(../images/dark-embroidery-pattern.png);
+  color: $white;
+  section#footer {
+    flex-direction: column;
+    .column#contact,
+    .column#social {
+      align-items: flex-start;
+      ul {
+        padding: 0;
+        li {
+          list-style: none;
+          margin-bottom: calc(15 * var(--u)); /* SCALED: this gap shrinks with the text size */
+          &:last-child {
+            margin-bottom: 0;
+          }
+          i.fa {
+            margin-right: calc(10 * var(--u)); /* SCALED: this gap shrinks with the text size */
+          }
+        }
+        a {
+          color: $white;
+        }
+        svg {
+          fill: #fff;
+          width: 19px;
+          margin-right: calc(3 * var(--u)); /* SCALED: this gap shrinks with the text size */
+          position: relative;
+          left: calc(-3 * var(--u)); /* SCALED: this gap shrinks with the text size */
+        }
+      }
+    }
+    @media screen and (min-width: $desktop) {
+      flex-direction: row;
     }
   }
-  @media screen and (min-width: $tablet) and (max-width: $desktop) {
-    padding: 40px;
-  }
-  @media screen and (min-width: $mobile) and (max-width: $tablet) {
-    padding: 20px;
-  }
 }
 
-form {
-  input[type="text"],
-  input[type="telephone"],
-  input[type="email"],
-  input[type="date"],
-  select,
-  textarea {
-    width: 100%;
-    padding: $buttonPadding;
-    border: 1px solid $black;
-    border-radius: $buttonBorderRadius;
-    box-sizing: border-box;
-    margin: 6px 0 16px;
-  }
-  input[type="checkbox"] {
-    margin-right: 5px;
-  }
-  input[type="date"] {
-    resize: none;
-  }
-  select {
-    height: 44px;
-  }
 
-  textarea {
-    min-height: 150px;
-    max-height: 300px;
-    resize: vertical;
-  }
-  .subsection {
-    display: flex;
-    flex-direction: column;
-    margin: 6px 0 16px;
-  }
-  .checklist-item {
-    margin-bottom: 16px;
-  }
-}
-
-// TripAdvisor Styling
+/* TRIPADVISOR
+-------------------------------------------------- */
 
 section#tripadvisor {
-  border: 20px solid $lightGrey;
+  border: 20px solid $lightGrey; /* RESTORED from your last commit (was hard-coded #eee, same colour) */
   box-sizing: border-box;
   .wrapper {
-    width: 100%;
+    width: 100%; /* RESTORED: was dropped in the redesign */
   }
 }
 
 .tripadvisor-summary {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: flex-start; /* RESTORED: was dropped in the redesign */
   padding: 15px;
-  width: 25%;
+  width: 25%; /* RESTORED: summary column takes 25% on desktop */
   a,
   a h2 {
-    color: $tripAdvisorGreen;
+    color: $tripAdvisorGreen; /* RESTORED: TripAdvisor green links */
   }
   @media screen and (min-width: $mobile) and (max-width: $desktop) {
-    width: 100%;
+    width: 100%; /* RESTORED: full width on tablet/mobile */
   }
 }
 
 .five-stars {
   display: flex;
   img.star {
-    height: 15px;
+    height: 15px; /* RESTORED: keeps the green rating circles small (this fixes the giant green circle) */
     width: auto;
   }
 }
 
 .tripadvisor-logo {
   width: 100px;
-  height: auto;
+  height: auto; /* RESTORED: was dropped in the redesign */
 }
 
 div#tripadvisor-reviews {
-  display: flex;
+  display: flex; /* RESTORED: whole reviews block was missing from the redesign */
   flex-direction: column;
   padding: 15px;
-  width: 75%;
+  width: 75%; /* RESTORED: reviews column takes 75% on desktop */
   overflow: hidden;
 
   .tripadvisor-user-photo {
-    width: 50px;
+    width: 50px; /* RESTORED: keeps reviewer photos small (this fixes the huge blurry photo) */
     height: auto;
     border-radius: 50%;
   }
   @media screen and (min-width: $mobile) and (max-width: $desktop) {
-    width: 100%;
+    width: 100%; /* RESTORED: full width on tablet/mobile */
   }
 }
 
-/* Acuity Panel - mlc 23 Oct 2019 */
 
-.center-text {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    width: 100%;
+/* Every TripAdvisor review: the same size and line spacing as the quotes (14px phone, 15px tablet, 16px at 1024px, 18px laptop) */
+.tripadvisor-review {
+  font-size: var(--fs-quote); /* CHANGED: was the body text size; the review text, and the reviewer line above it, now match the quotes */
+  line-height: 1.35; /* ADDED: same line spacing as the quotes */
 }
 
-/* Pull up the TA footer closer to Acuity Scheduling */
-
-#acuity {
-    margin-bottom: -150px;
-}
-
-/* Feature External Blogs - mlc 29 Oct 2019 */
-
-.col-spacing {
-    margin-left: $col-gutters;
-    margin-right: $col-gutters;
-}
-
-#featured-external-blogs {
-    padding-top: $top-bottom-padding;
-    padding-bottom: $top-bottom-padding;
-}
-
-.post-title {
-    font-size: 1.5em;
-}
-
-.post-subtitle {
-    font-style: italic;
-}
-
-.italic {
-    font-style: italic;
-}
-
-#featured-external-blogs a {
-    text-decoration: underline;
+.widSSPQuote {
+  font-size: var(--fs-quote) !important; /* CHANGED: the review line in the TripAdvisor widget was a fixed 12.5px; now the same size as the quotes */
+  line-height: 1.35 !important; /* ADDED: same line spacing as the quotes */
 }
 
 
-@media screen and (max-width: $desktop){
-  .tablet-hide{
+/* NEW SITE FONTS: lists, labels, names under quotes, stars and form fields use DM Sans (regular weight for lists) */
+.tb-features li,
+.tb-dishes li,
+.tb-page-section .tb-features li,
+.tb-cooking-text .tb-features li,
+cite,
+.tb-stat p,
+.tb-stars,
+.tb-testi-name,
+.tb-testi-role,
+.tb-cabin-tag,
+.tb-perks span,
+.tb-press-by,
+.tb-marquee-inner span,
+.tb-cooking-price,
+.hero-testimonial span,
+nav.mobile ul li,
+nav.mobile ul li a,
+input, textarea, select, button {
+  font-family: var(--font-ui); /* ADDED: DM Sans for the small functional text and the lists */
+}
+
+/* RESPONSIVE — TABLET
+-------------------------------------------------- */
+
+@media (max-width: 1100px) {
+
+  .tb-cabin-grid,
+  .tb-testi-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+
+/* RESPONSIVE — MOBILE
+-------------------------------------------------- */
+
+@media (max-width: 768px) {
+
+  header {
+    padding: 22px;
+  }
+
+  #landing-banner {
+    min-height: auto;
+    padding: 157px 22px 90px; /* CHANGED: was 140px; the space between the logo and UBUD, BALI is now double (17px to 34px) on tablets */
+  }
+
+  #landing-banner .banner-intro {
+    position: relative;
+    left: auto;
+    right: auto; /* ADDED: base rule has right:40%, which pushed the hero text off the left edge on tablet/phone */
+    bottom: auto;
+  }
+
+  .hero-cta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .tb-founders-text,
+  .tb-intro-text,
+  .tb-cabins,
+  .tb-cooking-text,
+  .tb-pool-text,
+  .tb-testimonials,
+  .tb-contact-left,
+  .tb-contact-right {
+    padding: calc(64 * var(--u)) calc(22 * var(--u)); /* SCALED: this gap shrinks with the text size */
+  }
+
+  .tb-cooking-banner {
+    height: 56vh;
+    min-height: 420px;
+  }
+
+  .tb-cooking-banner-text {
+    left: 6%; /* ADDED: on phones the text block is wider so the words fit */
+    right: 6%;
+    bottom: calc(0.38 * min(0.25 * max(56vh, 420px), 0.5 * max(56vh, 420px) - 15.625vw) - 0.1725 * var(--kitchen-fs)); /* CHANGED: lower on phones too, on the white cabinets under the bench */
+  }
+
+  .tb-cooking-banner-headline {
+    max-width: 100%;
+  }
+
+  .tb-features {
+    grid-template-columns: 1fr;
+  }
+
+  .tb-stats {
+    gap: calc(32 * var(--u)); /* SCALED: this gap shrinks with the text size */
+  }
+
+}
+
+/* =========================
+   HEADER ON SMALL PHONES
+   ========================= */
+@media (max-width: 600px) {
+  #landing-banner {
+    padding-top: 202px; /* ADDED: the space between the logo and UBUD, BALI is now double on phones (about 62px to 124px) */
+  }
+
+  header {
+    padding: 14px 16px 14px 22px; /* CHANGED: left side now 22px, the same left edge as the hero words and every other section on a phone */
+  }
+
+  header a.logo svg {
+    width: 175px; /* ADDED: logo was 300px wide, wider than a phone screen once the Book Now button is added */
+    height: auto;
+  }
+
+  nav.mobile ul li {
+    margin-left: 12px; /* ADDED: was 30px; less space between Book Now and the menu icon */
+  }
+
+  nav.mobile ul li a.button {
+    padding: 9px 13px; /* ADDED: smaller Book Now button so it still fits beside the logo and menu icon */
+    letter-spacing: 0.14em;
+  }
+}
+
+@media (max-width: 380px) {
+  header {
+    padding: 14px 12px 14px 22px; /* CHANGED: left side stays 22px so the logo still lines up with the words */
+  }
+
+  header a.logo svg {
+    width: 160px; /* ADDED: the Book Now button text is now 12px (was 9.5px), so the logo gives up a little room to keep the header inside the screen */
+  }
+}
+
+@media (max-width: 359px) {
+  header {
+    padding: 12px 12px 12px 22px; /* CHANGED: left side stays 22px so the logo still lines up with the words */
+  }
+
+  header a.logo svg {
+    width: 128px; /* CHANGED: was 140px; a little smaller so the header still fits now that the logo lines up with the words */
+  }
+
+  nav.mobile ul li a.button {
+    padding: 8px 10px; /* ADDED: smaller Book Now button on the smallest phones */
+  }
+}
+
+/* =========================
+   FULL-WIDTH SECTIONS AT EVERY SCREEN SIZE
+   ========================= */
+.tb-founders,
+.tb-intro,
+.tb-cooking-body,
+.tb-pool,
+.tb-contact {
+  grid-template-columns: minmax(0, 1fr); /* CHANGED: photos and white copy panels stack full width at every size, never side by side (this was only happening on tablets and phones before); minmax(0, 1fr) also stops a long unbroken line from stretching the column wider than the others */
+}
+
+.tb-founders-img,
+.tb-intro-visual,
+.tb-pool-img,
+.tb-cooking-visual {
+  min-height: 480px; /* CHANGED: same photo height as the tablet and phone layout, now at every size */
+}
+
+.tb-founders-text > *,
+.tb-intro-text > *,
+.tb-cooking-text > * {
+  max-width: 100%; /* CHANGED: copy runs the full width of the white panel, same as the tablet and phone layout, now at every size */
+}
+
+.tb-cabin-grid {
+  grid-template-columns: 1fr; /* CHANGED: cabin photos and cabin copy stack full width at every size, in the order photo, copy, photo, copy */
+}
+
+@media (min-width: 769px) {
+  .tb-cabin-img {
+    aspect-ratio: 16 / 9; /* CHANGED: was 4/3; a full-width 4/3 photo would be over 1000px tall on a large screen */
+  }
+}
+
+.tb-cabins {
+  padding-left: 0; /* CHANGED: cabin photos now run edge to edge */
+  padding-right: 0;
+}
+
+.tb-cabins .tb-section-head,
+.tb-cabins .tb-cabin-note {
+  padding-left: 5vw; /* ADDED: keeps the cabins heading and the book-direct note exactly where they were */
+  padding-right: 5vw;
+}
+
+@media (max-width: 768px) {
+  .tb-cabins .tb-section-head,
+  .tb-cabins .tb-cabin-note {
+    padding-left: calc(22 * var(--u)); /* ADDED: same side space as before on phones */ /* SCALED: this gap shrinks with the text size */
+    padding-right: calc(22 * var(--u)); /* SCALED: this gap shrinks with the text size */
+  }
+}
+
+/* Founders photo: the quote sits on the dark jungle at the top, never on Adi */
+.tb-founders-img {
+  min-height: clamp(520px, 38vw, 760px); /* CHANGED: photo is a little taller, and grows on big screens, so there is always room between the quote and Adi */
+}
+
+.tb-founders-caption {
+  top: 84%; /* CHANGED: moved slightly lower, was 80%; before that 14%; the quote now sits in the dark rocks and water just underneath Adi (he ends at about 68% of the photo) */
+  bottom: auto; /* CHANGED: was 42px */
+  left: max(calc(42 * var(--u)), calc((100% - max(100%, 780px)) / 2 + 0.22 * max(100%, 780px))); /* CHANGED: the left edge of the quote lines up with Adi's left side (22% across the photo, allowing for the photo being trimmed on narrow screens); never closer to the edge than before */
+}
+
+@media (max-width: 599px) {
+  .tb-founders-caption {
+    top: 80%; /* ADDED: on phones the quote stays where it was (80%), because the photo is short there and any lower would touch the bottom edge */
+  }
+}
+
+/* Adi photo: the words stay on one line */
+
+.tb-quote-line {
+  display: block; /* ADDED: the first line sits on its own line */
+}
+
+@media (max-width: 768px) {
+  .tb-founders-caption {
+    left: max(calc(20 * var(--u)), calc((100% - max(100%, 780px)) / 2 + 0.22 * max(100%, 780px))); /* CHANGED: still lines up with Adi's left side; on a phone, where Adi is cropped at the edge, it keeps the 20px margin */ /* SCALED: this gap shrinks with the text size */
+    right: calc(20 * var(--u)); /* SCALED: this gap shrinks with the text size */
+  }
+
+  .tb-founders-caption blockquote {
+  }
+}
+
+/* Booking button spacing */
+.tb-cooking-text a.button {
+  margin: 0 12px 12px 0; /* ADDED: space between the Book and Explore buttons */
+}
+
+/* Copy sections: one centred column, the same width in every copy section */
+.tb-founders-text,
+.tb-intro-text,
+.tb-pool-text,
+.tb-contact-left,
+.tb-contact-right,
+.tb-cooking-body {
+  padding-left: max(5vw, calc((100% - 760px) / 2)); /* CHANGED: copy sits in a centred column, never a narrow strip on one side or lines stretched across the whole screen */ /* CHANGED: column width 760px/1200px stays fixed; only the vertical gap scales */
+  padding-right: max(5vw, calc((100% - 760px) / 2)); /* CHANGED: column width 760px/1200px stays fixed; only the vertical gap scales */
+}
+
+.tb-cooking-text {
+  max-width: none; /* CHANGED: was 560px; the column width is now set by the section above */
+  padding-left: 0;
+  padding-right: 0;
+}
+
+@media (max-width: 768px) {
+  .tb-founders-text,
+  .tb-intro-text,
+  .tb-pool-text,
+  .tb-contact-left,
+  .tb-contact-right,
+  .tb-cooking-body {
+    padding-left: calc(22 * var(--u)); /* ADDED: phones keep the side space they had */ /* SCALED: this gap shrinks with the text size */
+    padding-right: calc(22 * var(--u)); /* SCALED: this gap shrinks with the text size */
+  }
+}
+
+
+/* Cooking school copy: styled like the rest of the site (soft serif for the big lines, regular body text) */
+.tb-cooking-text > p:not([class]) {
+  color: var(--muted); /* CHANGED: the soft grey used for body text on the rest of the site (was a harsh dark) */
+}  /* CHANGED: removed max-width: 62ch, so these paragraphs are the same width as the paragraphs in the other copy sections */
+
+.tb-cooking-text .tb-cooking-lead {
+  font-family: var(--font-heading); /* CHANGED: new site fonts */ /* CHANGED: the site's serif, like the headings and quotes, instead of heavy sans type */
+  font-size: var(--fs-lead);
+  font-weight: 400; /* CHANGED: DM Serif Display has one weight */
+  line-height: 1.4;
+  color: var(--text);
+}  /* CHANGED: removed max-width: 34ch, which squeezed the sentence into a narrow strip; it now runs the full width of the copy column like the other text */
+
+.tb-cooking-text .tb-cooking-lead strong {
+  font-weight: 500; /* CHANGED: soft emphasis, the same weight the rest of the site uses */
+  color: var(--forest);
+}
+
+.tb-cooking-text .tb-cooking-lead i {
+  color: var(--forest); /* ADDED: Tresna and LOVE in the site's green */
+}
+
+.tb-cooking-text .tb-stats {
+  margin-top: calc(16 * var(--u)); /* CHANGED: half the space above the grey line (was 32) */ /* SCALED: this gap shrinks with the text size */
+  margin-bottom: calc(32 * var(--u)); /* SCALED: this gap shrinks with the text size */
+}
+
+.tb-cooking-text .tb-features li {
+  color: var(--muted);
+}
+
+.tb-cooking-text .tb-cooking-price {
+}
+
+.tb-cooking-text .tb-cooking-price strong {
+  font-family: var(--font-heading); /* CHANGED: new site fonts */ /* ADDED: the price is big, in the site's serif */
+  font-size: var(--fs-number);
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--forest);
+}
+
+.tb-cooking-text .tb-cooking-urgency {
+  margin-bottom: calc(22.4 * var(--u)); /* ADDED: line just above the buttons */ /* SCALED: this gap shrinks with the text size */
+  color: var(--forest);
+}
+
+.tb-cooking-text .tb-tresna {
+  font-size: var(--fs-tresna); /* CHANGED: now the size from your sheet (23 / 26 / 28 / 33px), was 1.6em; before: "Tresna" is much bigger than the words around it (it is also italic and bold) */
+  line-height: 1;
+}
+
+
+
+
+
+@media (max-width: 768px) {
+
+}
+
+/* Cabin photo quote: a soft dark band behind the words so they are readable on the bright foliage, at every size */
+.tb-intro-visual-quote::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: calc(-70 * var(--u)); /* ADDED: the band starts a little above the first line of the quote */ /* SCALED: this gap shrinks with the text size */
+  right: calc(-42 * var(--u)); /* SCALED: this gap shrinks with the text size */
+  bottom: calc(-42 * var(--u)); /* SCALED: this gap shrinks with the text size */
+  left: calc(-42 * var(--u)); /* SCALED: this gap shrinks with the text size */
+  background: linear-gradient(to bottom,
+    rgba(8,14,8,0) 0%,
+    rgba(8,14,8,0.62) 35%,
+    rgba(8,14,8,0.88) 100%
+  ); /* ADDED: fades in from the photo, darkest where the words are */
+}
+
+/* Pool photo: the copy sits on the photo, at the top, so the whole pool stays clear */
+.tb-pool-img {
+  position: relative; /* ADDED: lets the words sit on the photo */
+  min-height: clamp(640px, 66vw, 940px); /* CHANGED: taller photo so more of the pool shows and there is room for the words above it */
+}
+
+.tb-pool-caption {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: max-content; /* CHANGED: the caption is only as wide as the words, so the dark fade no longer stretches across the whole photo */
+  max-width: 100%;
+  padding: calc(44 * var(--u)) 5vw calc(70 * var(--u)); /* CHANGED: fade shortened to the words (was 56 / 110) */ /* SCALED: this gap shrinks with the text size */
+  text-shadow: 0 1px 14px rgba(8,14,8,0.55); /* ADDED: keeps the words crisp so the fade can stay light */
+}
+
+.tb-pool-caption::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: calc(-55 * var(--u)); /* CHANGED: fade ends nearer the words (was -90) */ /* SCALED: this gap shrinks with the text size */
+  bottom: 0;
+  left: 0;
+  background: linear-gradient(to bottom,
+    rgba(8,14,8,0.74) 0%,
+    rgba(8,14,8,0.52) 55%,
+    rgba(8,14,8,0) 100%
+  ); /* ADDED: soft dark fade behind the words only, fading away before the pool */
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 80%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 0%, #000 80%, transparent 100%); /* ADDED: the fade also softens toward the right, so the cabin and sky on the right stay natural */
+}
+
+.tb-pool-caption h2 {
+  color: #fff;
+}
+
+.tb-pool-caption h2 em {
+  color: var(--blush);
+}
+
+.tb-pool-caption p {
+  max-width: 46ch;
+  margin-bottom: calc(12.8 * var(--u)); /* SCALED: this gap shrinks with the text size */
+  color: rgba(255,255,255,0.9);
+}
+
+@media (max-width: 768px) {
+  .tb-pool-caption {
+    padding: calc(40 * var(--u)) calc(22 * var(--u)) calc(90 * var(--u)); /* ADDED: phone spacing */ /* SCALED: this gap shrinks with the text size */
+  }
+}
+
+.tb-pool-caption p {
+  max-width: none; /* CHANGED: was 46ch, which would have broken your lines in the wrong places */
+}
+
+.tb-pool-line {
+  display: block; /* ADDED: each of your three lines starts on its own line */
+  white-space: nowrap; /* ADDED: and stays on one line */
+}
+
+@media (max-width: 560px) {
+  .tb-pool-line {
+    display: inline; /* CHANGED: on phones the three lines flow together as one paragraph, so there are no forced breaks cutting the lines up */
+    white-space: normal;
+  }
+}
+
+/* Hero text: your three lines stay together on wide screens and flow normally on smaller ones */
+.tb-hero-line {
+  display: inline; /* ADDED: on tablets and phones the lines flow as one paragraph, so no single word is left alone on a line */
+}
+
+@media (min-width: 1280px) {
+  .tb-hero-line {
+    display: block; /* ADDED: on wide screens each of your three lines starts on its own line */
+    white-space: nowrap;
+  }
+}
+
+/* Hero shadow: a soft oval behind the words only; it fades to nothing in every direction, so there is no box edge, and it stays off the cabin roofs and the pool */
+#landing-banner .banner-intro {
+  z-index: 1; /* ADDED: keeps the text above the shadow */
+}
+
+#landing-banner .banner-intro::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: calc(-190 * var(--u)); /* CHANGED: smaller, same oval (was -260) */
+  bottom: calc(-190 * var(--u)); /* CHANGED: smaller, same oval (was -260) */
+  left: calc(-220 * var(--u)); /* SCALED: this gap shrinks with the text size */
+  width: 1200px;
+  background: radial-gradient(ellipse 330px 175px at 400px 50%,
+    rgba(8,14,8,0.5) 0%,
+    rgba(8,14,8,0.36) 35%,
+    rgba(8,14,8,0.15) 68%,
+    rgba(8,14,8,0) 100%
+  ); /* CHANGED: oval made about 25% smaller, same shape; a soft oval sized to the words, centred toward their left side so it stays off the cabin roofs and the pool; it fades to nothing in every direction */
+  pointer-events: none;
+}
+
+@media (max-width: 1279px) {
+  #landing-banner .banner-intro::after {
+    left: calc(-100 * var(--u)); /* SCALED: this gap shrinks with the text size */
+    right: calc(-100 * var(--u)); /* SCALED: this gap shrinks with the text size */
+    width: auto;
+    background: radial-gradient(ellipse 50% 240px at 40% 50%,
+      rgba(8,14,8,0.5) 0%,
+      rgba(8,14,8,0.36) 35%,
+      rgba(8,14,8,0.15) 68%,
+      rgba(8,14,8,0) 100%
+    ); /* ADDED: on tablets the words fill the block, so the oval is centred on it */
+  }
+}
+
+@media (max-width: 768px) {
+  #landing-banner .banner-intro::after {
+    top: calc(-80 * var(--u)); /* CHANGED: band smaller (was -120) */ /* SCALED: this gap shrinks with the text size */
+    bottom: calc(-40 * var(--u)); /* CHANGED: band smaller (was -60) */ /* SCALED: this gap shrinks with the text size */
+    left: calc(-22 * var(--u)); /* SCALED: this gap shrinks with the text size */
+    right: calc(-22 * var(--u)); /* SCALED: this gap shrinks with the text size */
+    background: linear-gradient(to bottom,
+      rgba(8,14,8,0) 0,
+      rgba(8,14,8,0.6) 80px, /* CHANGED: was 120px */
+      rgba(8,14,8,0.6) calc(100% - 40px), /* CHANGED: was 60px */
+      rgba(8,14,8,0) 100%
+    ); /* ADDED: on phones the words run edge to edge, so the shadow is a soft band that fades in above the label and out below the buttons */
+  }
+}
+
+/* Header Book Now button: always one line */
+nav.mobile ul li a.button {
+  min-height: 0; /* ADDED: the Book Now button in the header keeps its height so the header bar does not grow */
+  font-size: var(--fs-button); /* ADDED: main button size from your sheet */
+  white-space: nowrap; /* ADDED: "BOOK NOW" no longer splits onto two lines on phones */
+}
+
+nav.mobile > ul:not(#dropdown-menu) {
+  padding-left: 0; /* ADDED: the browser was adding 40px of empty space to the left of the Book Now button, which is what made the header too wide for a one-line button */
+}
+
+/* Hero guest quote: shown on laptops and larger only */
+@media (max-width: 1279px) {
+  .hero-testimonial {
+    display: none; /* ADDED: the quote is removed on anything smaller than a laptop (below 1280px), where it would sit on top of the pool or crowd the text */
+  }
+}
+
+/* Header stays at the top of every page: transparent over the hero, then a solid bar with a smaller logo once the page is scrolled */
+header a.logo svg {
+  transition: width 0.25s ease;
+}
+
+header.scrolled,
+body.solid-header header { /* CHANGED: pages with the solid-header setting (the Cooking School page) show this solid bar from the very top, with no script needed */
+  padding-top: 10px;
+  padding-bottom: 10px;
+  background: rgba(247,243,235,0.97); /* the site's cream */
+  box-shadow: 0 1px 0 rgba(0,0,0,0.06), 0 8px 24px rgba(0,0,0,0.06);
+}
+
+header.scrolled a.logo svg,
+body.solid-header header a.logo svg {
+  width: 190px; /* smaller logo while scrolled, so the bar takes less room */
+}
+
+header.scrolled a.logo,
+body.solid-header header a.logo {
+  display: flex; /* removes the small gap the browser leaves under an inline logo, so the bar is not taller than it needs to be */
+}
+
+header.scrolled nav.mobile > ul:not(#dropdown-menu),
+body.solid-header header nav.mobile > ul:not(#dropdown-menu) {
+  margin: 0; /* removes the browser's default space above and below the phone menu, so the bar is not taller than it needs to be */
+}
+
+html {
+  scroll-padding-top: 88px; /* section links (like "Cook With Us") stop just below the bar instead of hiding behind it */
+}
+
+@media (max-width: 600px) {
+  header.scrolled,
+  body.solid-header header {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  header.scrolled a.logo svg,
+  body.solid-header header a.logo svg {
+    width: 130px;
+  }
+
+  html {
+    scroll-padding-top: 66px; /* the bar is shorter on phones */
+  }
+}
+
+/* Cooking school heading: CHANGED: now follows the site type scale like every other H2 (30px phone, 39px tablet, 46px at 1024px, 58px laptop); the old size from the column width and the one-line rule are removed, so the heading wraps like the other headings */
+.tb-cooking-text h2 {
+  font-size: var(--fs-h2); /* CHANGED: was sized from the width of the text column; now the standard heading size */
+}
+
+@media (max-width: 600px) {
+  .tb-cooking-text .tb-cooking-lead {
+    font-size: var(--fs-body); /* CHANGED: on phones the "Tresna meaning ‘love’..." paragraph is the same size as the paragraph below it (the word Tresna itself stays larger, as you asked) */
+  }
+}
+
+/* =========================
+   COOKING SCHOOL PAGE (/cooking-school)
+   ========================= */
+
+/* Hero: Adi in the organic garden. On laptops the words sit on the left, clear of Adi; on phones and tablets the words sit under the photo. */
+.tb-page-hero {
+  position: relative;
+  min-height: max(100vh, 560px);
+  overflow: hidden;
+  background: #1b1f19;
+}
+
+.tb-page-hero picture,
+.tb-page-hero picture img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.tb-page-hero picture img {
+  object-fit: cover;
+  object-position: right center; /* keeps Adi, on the right of the photo, in view */
+}
+
+.tb-page-hero-text {
+  position: absolute;
+  z-index: 1;
+  isolation: isolate;
+  left: 6%; /* same left edge as the logo and the words on the home page */
+  bottom: 12%;
+  width: min(54%, 760px); /* stays off Adi, who is on the right of the photo */
+}
+
+.tb-page-hero-text::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: calc(-120 * var(--u)) calc(-90 * var(--u)) calc(-70 * var(--u)) -8vw; /* CHANGED: same oval, smaller (was -180 -140 -110 -12vw) */ /* SCALED: this gap shrinks with the text size */
+  background: radial-gradient(ellipse closest-side at 45% 55%,
+    rgba(8,14,8,0.62) 0%,
+    rgba(8,14,8,0.5) 55%,
+    rgba(8,14,8,0.2) 82%,
+    rgba(8,14,8,0) 100%
+  ); /* a soft dark oval behind the words only; fades to nothing in every direction */
+  pointer-events: none;
+}
+
+.tb-page-hero-text .tb-eyebrow,
+.tb-page-hero-text h1,
+.tb-page-hero-text p {
+  color: #fff;
+}
+
+.tb-page-hero-text .tb-eyebrow {
+  color: rgba(255,255,255,0.9);
+}
+
+.tb-page-hero-text h1 em {
+  color: var(--blush);
+}
+
+.tb-page-hero-text h1 {
+  margin-bottom: calc(16 * var(--u)); /* SCALED: this gap shrinks with the text size */
+}
+
+.tb-page-hero-text h1 span {
+  display: block; /* ADDED: puts each of the three heading lines on its own line */
+}
+
+@media (max-width: 768px) {
+  .tb-page-hero {
+    min-height: 0;
+    overflow: visible;
+    background: var(--cream);
+  }
+
+  .tb-page-hero picture,
+  .tb-page-hero picture img {
+    position: static;
+    height: auto;
+  }
+
+  .tb-page-hero picture img {
+    aspect-ratio: 611 / 747;
+  }
+
+  .tb-page-hero-text {
+    position: static;
+    width: auto;
+    padding: calc(32 * var(--u)) calc(22 * var(--u)) calc(56 * var(--u)); /* SCALED: this gap shrinks with the text size */
+  }
+
+  .tb-page-hero-text::before {
     display: none;
   }
 
-  .text-overlay.abb-h-center {
-    max-width: 100%;
-    left: 0%;
-    right:0%;
+  .tb-page-hero-text .tb-eyebrow {
+    color: var(--forest);
+  }
+
+  .tb-page-hero-text h1 {
+    color: var(--text);
+  }
+
+  .tb-page-hero-text h1 em {
+    color: var(--forest);
+  }
+
+  .tb-page-hero-text p {
+    color: var(--muted);
   }
 }
+
+/* Text sections: the same centred column as the other copy sections */
+.tb-page-section {
+  padding: calc(96 * var(--u)) max(5vw, calc((100% - 760px) / 2)); /* CHANGED: column width 760px/1200px stays fixed; only the vertical gap scales */
+}
+
+.tb-page-section > * {
+  max-width: 100%;
+}
+
+.tb-page-section .button {
+  margin: 0 12px 12px 0;
+}
+
+.tb-page-final {
+  text-align: center;
+}
+
+/* Photos: edge to edge, two across on laptops (an odd last photo runs the full width), one across on phones */
+.tb-gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: calc(6 * var(--u)); /* SCALED: this gap shrinks with the text size */
+  margin: 0;
+}
+
+.tb-gallery figure {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+}
+
+.tb-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.tb-gallery:not(.tb-gallery-masonry) img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.tb-gallery figure:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.tb-gallery:not(.tb-gallery-masonry) figure:last-child:nth-child(odd) img {
+  aspect-ratio: 16 / 9;
+}
+
+.tb-gallery:has(> figure:only-child) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.tb-gallery figcaption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: calc(48 * var(--u)) calc(22 * var(--u)) calc(18 * var(--u)); /* SCALED: this gap shrinks with the text size */
+  color: #fff;
+  font-family: var(--font-quote); /* CHANGED: new site fonts */
+  font-style: italic;
+  line-height: 1.5; /* CHANGED: was 1.6; 1.5 keeps fast readers moving and stays easy for slow readers */
+  text-shadow: 0 1px 8px rgba(0,0,0,0.55);
+  background: linear-gradient(to top, rgba(8,14,8,0.55), rgba(8,14,8,0)); /* a soft fade at the bottom edge of the photo, so the caption can be read */
+}
+
+.tb-gallery-natural {
+  grid-template-columns: minmax(0, 0.448fr) minmax(0, 1fr); /* the tall photo and the wide photo come out the same height */
+}
+
+.tb-gallery-natural img {
+  height: 100%;
+  aspect-ratio: auto;
+}
+
+@media (max-width: 768px) {
+  .tb-gallery,
+  .tb-gallery-natural {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tb-gallery-natural img {
+    height: auto;
+  }
+}
+
+/* Menus */
+.tb-menu-title {
+  margin-bottom: 0.4rem;
+}
+
+.tb-menu-note {
+  font-style: italic;
+}
+
+.tb-dishes {
+  margin: 0 0 calc(32 * var(--u)); /* SCALED: this gap shrinks with the text size */
+  padding: 0;
+  list-style: none;
+}
+
+.tb-dishes li {
+  padding: calc(14.4 * var(--u)) 0; /* SCALED: this gap shrinks with the text size */
+  border-top: 1px solid rgba(0,0,0,0.08);
+  color: var(--muted);
+}
+
+.tb-dishes li:last-child {
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+}
+
+.tb-dishes strong {
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* Foodie Journal */
+.tb-press {
+  padding-left: max(5vw, calc((100% - 1200px) / 2)); /* CHANGED: column width 760px/1200px stays fixed; only the vertical gap scales */
+  padding-right: max(5vw, calc((100% - 1200px) / 2)); /* CHANGED: column width 760px/1200px stays fixed; only the vertical gap scales */
+}
+
+.tb-press-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(28 * var(--u)); /* SCALED: this gap shrinks with the text size */
+  margin-bottom: calc(40 * var(--u)); /* SCALED: this gap shrinks with the text size */
+}
+
+.tb-press-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: calc(16 * var(--u)); /* SCALED: this gap shrinks with the text size */
+}
+
+.tb-press-card h3 {
+  margin-bottom: calc(6.4 * var(--u)); /* SCALED: this gap shrinks with the text size */
+  font-size: var(--fs-lead);
+}
+
+.tb-press-by {
+  margin-bottom: calc(9.6 * var(--u)); /* SCALED: this gap shrinks with the text size */
+  font-size: var(--fs-label);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 900px) {
+  .tb-press-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Questions and answers */
+.tb-faq-item {
+  padding: calc(17.6 * var(--u)) 0; /* SCALED: this gap shrinks with the text size */
+  border-top: 1px solid rgba(0,0,0,0.1);
+}
+
+.tb-faq-item:last-of-type {
+  margin-bottom: calc(32 * var(--u)); /* SCALED: this gap shrinks with the text size */
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+
+.tb-faq-item summary {
+  position: relative;
+  padding-right: calc(32 * var(--u)); /* SCALED: this gap shrinks with the text size */
+  cursor: pointer;
+  color: var(--text);
+  font-weight: 500;
+  list-style: none;
+}
+
+.tb-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.tb-faq-item summary::after {
+  content: "+";
+  position: absolute;
+  top: 0;
+  right: 0;
+  color: var(--forest);
+}
+
+.tb-faq-item[open] summary::after {
+  content: "–";
+}
+
+.tb-faq-item p {
+  margin: calc(12.8 * var(--u)) 0 0; /* SCALED: this gap shrinks with the text size */
+}
+
+/* Cooking School hero: the "Stay With Us" button is white-outlined over the photo; on phones and tablets the words sit on cream under the photo, so it is outlined in green there */
+@media (max-width: 768px) {
+  .tb-page-hero-text .button.secondary {
+    border-color: var(--forest);
+    color: var(--forest);
+  }
+
+  .tb-page-hero-text .button.secondary:hover {
+    border-color: var(--forest);
+    background: rgba(62,87,40,0.08);
+  }
+}
+
+/* Highlighted statement under the class list */
+.tb-callout {
+  margin: 0 0 calc(32 * var(--u)); /* SCALED: this gap shrinks with the text size */
+  padding-left: calc(16 * var(--u)); /* SCALED: this gap shrinks with the text size */
+  border-left: 3px solid var(--gold);
+  color: var(--text);
+}
+
+/* Class list on the Cooking School page: one column, thin lines between the items, so every line is the same shape and easy to read (tested against a wider two-column list and a balanced two-column list) */
+.tb-page-section .tb-features {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  margin-bottom: calc(32 * var(--u)); /* SCALED: this gap shrinks with the text size */
+}
+
+.tb-page-section .tb-features li {
+  padding: calc(12.8 * var(--u)) 0 calc(12.8 * var(--u)) calc(20 * var(--u)); /* SCALED: this gap shrinks with the text size */
+  border-top: 1px solid rgba(0,0,0,0.09);
+  text-wrap: balance; /* if a line has to wrap on a phone, both lines come out an even length */
+}
+
+.tb-page-section .tb-features li:last-child {
+  border-bottom: 1px solid rgba(0,0,0,0.09);
+}
+
+.tb-page-section .tb-features li::before {
+  top: calc(21.6 * var(--u)); /* SCALED: this gap shrinks with the text size */
+}
+
+/* The same statement, larger, for the home page so it stands out above the booking button */
+.tb-callout-large {
+  margin: calc(24 * var(--u)) 0 calc(32 * var(--u)); /* SCALED: this gap shrinks with the text size */
+  padding: calc(4.8 * var(--u)) 0 calc(4.8 * var(--u)) calc(19.2 * var(--u)); /* SCALED: this gap shrinks with the text size */
+  border-left-width: 4px;
+  font-family: var(--font-heading); /* CHANGED: new site fonts */
+  font-size: var(--fs-lead);
+  line-height: 1.5; /* CHANGED: was 1.4; same 1.5 as all body text */
+}
+
+.tb-callout-large strong {
+  color: var(--forest);
+  font-weight: 400; /* CHANGED: DM Serif Display has one weight, so no extra bold */
+}
+
 /* =========================
-   FAQ Section
+   CABINS PAGE (/cabins)
    ========================= */
 
-#faq {
-  padding-top: 4rem;
-  padding-bottom: 4rem;
+/* Hero: the sunrise photo is centred (the Cooking School hero keeps Adi, on the right, in view) */
+.tb-page-hero--wide picture img {
+  object-position: center;
 }
 
-#faq h2 {
-  margin-bottom: 2rem;
-  text-align: center;
-}
-
-#faq .faq-item {
-  max-width: 900px;
-  margin: 0 auto 1rem auto;
-  padding: 1.25rem 1.5rem;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.85);
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
-}
-
-#faq .faq-item h3 {
-  margin: 0 0 0.5rem 0;
-  font-size: 1.1rem;
-  line-height: 1.35;
-}
-
-#faq .faq-item p {
-  margin: 0;
-  line-height: 1.7;
-  opacity: 0.92;
-}
-
-#faq .center-text {
-  text-align: center;
-}
-
-/* Mobile tweaks */
 @media (max-width: 768px) {
-  #faq {
-    padding-top: 3rem;
-    padding-bottom: 3rem;
+  .tb-page-hero--wide picture img {
+    aspect-ratio: 3 / 2;
   }
+}
 
-  #faq .faq-item {
-    padding: 1rem 1.1rem;
-    border-radius: 12px;
+/* Photos shown at their own shape, so tall and wide photos are never cut off: two columns on laptops, one on phones */
+.tb-gallery.tb-gallery-masonry {
+  display: block;
+  column-count: 2;
+  column-gap: calc(6 * var(--u)); /* SCALED: this gap shrinks with the text size */
+}
+
+.tb-gallery-masonry figure {
+  margin: 0 0 calc(6 * var(--u)); /* SCALED: this gap shrinks with the text size */
+  break-inside: avoid;
+}
+
+.tb-gallery.tb-gallery-masonry:has(> figure:only-child) {
+  column-count: 1;
+}
+
+@media (max-width: 768px) {
+  .tb-gallery.tb-gallery-masonry {
+    column-count: 1;
   }
+}
 
-  #faq .faq-item h3 {
-    font-size: 1.05rem;
+/* Cabin sections */
+.tb-cabin-section .tb-cabin-tag {
+  margin-bottom: calc(6.4 * var(--u)); /* SCALED: this gap shrinks with the text size */
+}
+
+.tb-cabin-section .tb-cabin-price {
+  margin: 0 0 calc(24 * var(--u)); /* SCALED: this gap shrinks with the text size */
+}
+
+.tb-page-section .tb-cabin-note {
+  margin: calc(24 * var(--u)) 0 0; /* SCALED: this gap shrinks with the text size */
+}
+
+.tb-page-final .tb-cabin-note {
+  margin-bottom: calc(24 * var(--u)); /* SCALED: this gap shrinks with the text size */
+}
+
+/* A green outlined button for use on cream */
+.button.secondary-dark {
+  background: transparent;
+  border: 1px solid var(--forest);
+  color: var(--forest);
+}
+
+.button.secondary-dark:hover {
+  background: rgba(62,87,40,0.08);
+  text-decoration: none;
+}
+
+/* Less space above and below the copy sections (25% less than before) */
+.tb-founders-text,
+.tb-intro-text,
+.tb-cooking-text,
+.tb-page-section {
+  padding-top: calc(36 * var(--u)); /* CHANGED: half of 72; less white space between the photos and the copy */ /* SCALED: this gap shrinks with the text size */
+  padding-bottom: calc(36 * var(--u)); /* CHANGED: half of 72 */ /* SCALED: this gap shrinks with the text size */
+}
+
+/* The copy panels that were 96 tall above and below (cooking section, pool, contact): also half */
+.tb-cooking-body,
+.tb-pool-text,
+.tb-contact-left {
+  padding-top: calc(48 * var(--u)); /* CHANGED: half of 96; less white space between the photos and the copy */ /* SCALED: this gap shrinks with the text size */
+  padding-bottom: calc(48 * var(--u)); /* CHANGED: half of 96 */ /* SCALED: this gap shrinks with the text size */
+}
+
+@media (max-width: 768px) {
+  .tb-founders-text,
+  .tb-intro-text,
+  .tb-cooking-text {
+    padding-top: calc(24 * var(--u)); /* CHANGED: half of 48, so phones and tablets shrink by the same proportion */ /* SCALED: this gap shrinks with the text size */
+    padding-bottom: calc(24 * var(--u)); /* CHANGED: half of 48 */ /* SCALED: this gap shrinks with the text size */
+  }
+}
+
+/* Lists on the Cooking School page: tighter, so they read as lists (closer lines, less space between the items) */
+.tb-page-section .tb-features li {
+  padding-top: calc(4.48 * var(--u)); /* SCALED: this gap shrinks with the text size */
+  padding-bottom: calc(4.48 * var(--u)); /* SCALED: this gap shrinks with the text size */
+  line-height: 1.5; /* CHANGED: was 1.45; same 1.5 as all body text */
+}
+
+.tb-page-section .tb-features li::before {
+  top: calc(calc(4.48 * var(--u)) + 0.725em - 2px); /* SCALED: this gap shrinks with the text size */
+}
+
+.tb-dishes li {
+  padding-top: calc(5.6 * var(--u)); /* SCALED: this gap shrinks with the text size */
+  padding-bottom: calc(5.6 * var(--u)); /* SCALED: this gap shrinks with the text size */
+  line-height: 1.5;
+}
+
+/* A wider heading: it runs past the right edge of the text column (but never off the screen), so a long first line like "Delve into centuries-old techniques" stays on one line */
+.tb-page-section h2.tb-heading-wide {
+  max-width: none;
+  width: calc(100vw - max(5vw, (100vw - 760px) / 2) - 6vw);
+}
+
+/* "with a modern twist." always starts the second line on tablets, laptops and larger; on small phones it simply flows after "techniques" */
+@media (min-width: 600px) {
+  .tb-heading-second {
+    display: block;
+  }
+}
+
+
+
+/* Cabin photo words: same look as the pool photo caption (this only sets how wide the lines run) */
+.tb-cabin-headline span {
+  text-wrap: balance; /* ADDED: if a line has to wrap on a narrow phone, it splits evenly, so no single word is left alone */
+  display: block; /* CHANGED: the two parts of the headline each start on their own line; on a very narrow phone a long line still wraps naturally */
+}
+
+.tb-intro-visual .tb-pool-caption blockquote {
+  max-width: 34em; /* ADDED: the quote runs in two or three lines, like the pool text */
+}
+
+/* Cabin photo words: moved to the bottom left corner, over the leaves */
+.tb-intro-visual .tb-pool-caption {
+  top: auto; /* CHANGED: the words sit at the bottom of the photo instead of the top */
+  bottom: 0;
+  padding: calc(40 * var(--u)) 5vw calc(40 * var(--u)); /* CHANGED: less space around the words, so the dark shading hugs the text more tightly */ /* SCALED: this gap shrinks with the text size */
+}
+
+.tb-intro-visual .tb-pool-caption::before {
+  background: linear-gradient(to top,
+    rgba(8,14,8,0.70) 0%,
+    rgba(8,14,8,0.50) 60%,
+    rgba(8,14,8,0) 100%
+  ); /* CHANGED: the shading now only just reaches past the words and fades quickly */
+  right: calc(-40 * var(--u)); /* CHANGED: shading ends closer to the end of the words */
+}
+
+@media (max-width: 768px) {
+  .tb-intro-visual .tb-pool-caption {
+    padding: calc(36 * var(--u)) calc(22 * var(--u)) calc(32 * var(--u)); /* CHANGED: less space around the words on phones, so the shading hugs the text */ /* SCALED: this gap shrinks with the text size */
   }
 }

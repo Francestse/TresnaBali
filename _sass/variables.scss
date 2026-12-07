@@ -17,7 +17,7 @@ $bodyFont: "Lato";
 $bodyLineHeight: 1.6;
 
 // Root font-size is 16px
-$bodyFontSize: 1rem;
+$bodyFontSize: 16px;                            /* FIXED: was 1rem — explicit px, not rem */
 
 // General Styling
 $transition: all 0.5s ease;

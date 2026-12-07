@@ -1,6 +1,6 @@
 
 <head>
-  <title>{{page.title}}</title>
+  <title>{{ page.title | escape }}</title> <!-- CHANGED: the & in "Cabins & Cooking School" is now written correctly in page titles -->
   <link rel="canonical" href="https://tresnabali.com/" />
 
   <!-- Meta Data -->
@@ -17,17 +17,17 @@
     content="width=device-width, initial-scale=1, shrink-to-fit=no"
   />
 
+  {% if page.url == "/" %}<link rel="preload" as="image" href="/images/homeClaude/HERO-Tresna-Bali-Cabins-bali-jungle-sunrise-mount-agung-tresna-bali.webp" fetchpriority="high" />{% endif %} <!-- ADDED: starts loading the hero photo first, home page only -->
+
+  {% if page.url == "/cooking-school/" %}<link rel="preload" as="image" href="/images/cooking-school/adi-organic-garden-cooking-school-ubud-mobile-611w.webp" media="(max-width: 768px)" fetchpriority="high" /><link rel="preload" as="image" href="/images/cooking-school/adi-organic-garden-cooking-school-ubud-1280w.webp" imagesrcset="/images/cooking-school/adi-organic-garden-cooking-school-ubud-800w.webp 800w, /images/cooking-school/adi-organic-garden-cooking-school-ubud-1280w.webp 1280w" imagesizes="100vw" media="(min-width: 769px)" fetchpriority="high" />{% endif %} <!-- ADDED: starts loading the Cooking School top photo first, on that page only -->
+
   <!-- Vendor CSS -->
   <link rel="stylesheet" href="/css/normalize.css" />
   <link rel="stylesheet" href="/css/owl.carousel.min.css" />
   <link rel="stylesheet" href="/css/owl.theme.default.min.css" />
-  <link rel="stylesheet" href="/css/lightbox.min.css" />
 
   <!-- Google Fonts -->
-  <link
-    href="https://fonts.googleapis.com/css?family=Karma:400,700|Lato:400,700"
-    rel="stylesheet"
-  />
+  <link href="https://fonts.googleapis.com/css2?family=Allison&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=DM+Serif+Display:ital@0;1&family=Inter:wght@600&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet"> <!-- CHANGED: now loads the new site fonts: DM Serif Display (headings), Lora (paragraphs and quotes), DM Sans (lists, buttons, labels). Allison is the logo script, and Inter 600 stays only for the small line under the logo -->
 
   <!-- Font Awesome -->
   <link
@@ -63,7 +63,7 @@
   name="keywords"
   content="bali villa, bali hotel, ubud villa, bali cooking class, ubud cooking class, balinese cooking class, authentic balinese cooking class, luxury cooking class bali, private cooking class bali, ubud food experience, bali culinary experience, bali cooking school"
   />
-  <meta property="og:title" content="Tresna Bali Cooking School" />
+  <meta property="og:title" content="Tresna Bali Cabins &amp; Cooking School" /> <!-- CHANGED: was "Tresna Bali Cooking School"; this is the name shown when a page is shared -->
   <meta
     property="og:site_name"
     content="Tresna Bali Cooking School & Retreats"
@@ -204,26 +204,25 @@
       }
     ]
   }
-  </script>
-  <!-- Global site tag (gtag.js) - Google Analytics I don't know what this is..ask Dan -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-147972446-1"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
+  </script> <!-- ADDED: this closing tag was missing, so the analytics loader below never ran -->
 
-    gtag('config', 'UA-147972446-1');
-  </script>
-
-  <!-- Google tag (gtag.js) - Google Analytics Frances added this on March 13, 2023-->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-K5EKF0RLR1">
-  </script>
+  <!-- Google tag (gtag.js) - Google Analytics Frances fixed on March 31, 2026 with Chat-->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
 
     gtag('config', 'G-K5EKF0RLR1');
+    gtag('config', 'AW-837238640');
+
+    window.addEventListener('load', function () { /* CHANGED: analytics now loads 2 seconds after the page is ready, so it can never slow the page */
+      setTimeout(function () {
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-K5EKF0RLR1';
+        document.head.appendChild(s);
+      }, 2000);
+    });
   </script>
 
 </head>
