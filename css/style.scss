@@ -2119,6 +2119,11 @@ html {
   margin-bottom: calc(16 * var(--u)); /* SCALED: this gap shrinks with the text size */
 }
 
+.tb-page-hero--wide .tb-page-hero-text p {
+  max-width: 26em; /* ADDED: Cabins page only: the line under the heading is kept to a neat width */
+  text-wrap: balance; /* ADDED: Cabins page only: the two lines come out even, so "welcome." is no longer left alone on a line */
+}
+
 .tb-page-hero-text h1 span {
   display: block; /* ADDED: puts each of the three heading lines on its own line */
 }
@@ -2427,6 +2432,14 @@ html {
 /* Hero: the sunrise photo is centred (the Cooking School hero keeps Adi, on the right, in view) */
 .tb-page-hero--wide picture img {
   object-position: center;
+}
+
+@media (min-width: 769px) {
+  .tb-page-hero--wide picture img {
+    width: 140%; /* ADDED: Cabins page only: the photo is made larger and lined up on the left, so the pool moves to the right, clear of the words (the right part of the photo runs off the screen) */
+    max-width: none; /* ADDED: lets the photo be wider than the screen */
+    object-position: left bottom; /* ADDED: keeps the left of the photo and the pool in view */
+  }
 }
 
 @media (max-width: 768px) {
