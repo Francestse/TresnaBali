@@ -2617,3 +2617,51 @@ html {
     padding: calc(36 * var(--u)) calc(22 * var(--u)) calc(32 * var(--u)); /* CHANGED: less space around the words on phones, so the shading hugs the text */ /* SCALED: this gap shrinks with the text size */
   }
 }
+
+/* ALL LEFT EDGES LINED UP (added 8 Dec 2026)
+   One left edge for the text, buttons, logo and footer: 6% of the screen on laptops and wide screens, 22px on phones and tablets.
+   It is the same edge as the logo, the hero words and the hero button. Text in the centred reading columns is not moved. */
+@media (min-width: 769px) {
+  .tb-pool-caption,
+  .tb-intro-visual .tb-pool-caption {
+    padding-left: 6%; /* ADDED: the words on the cabin photo start at the same left edge as the hero (was 5vw) */
+  }
+
+  .tb-cooking-visual-quote {
+    left: 6%; /* ADDED: the Ryan C quote starts at the same left edge as the hero (was 38 scaled) */
+  }
+
+  section#footer .column#contact,
+  section#footer .column#social {
+    padding-left: 6%; /* ADDED: the footer starts at the same left edge as the logo */
+  }
+}
+
+@media (max-width: 768px) {
+  .tb-cooking-body,
+  .tb-intro-text,
+  .tb-founders-text,
+  .tb-contact-left,
+  .tb-contact-right,
+  .tb-testimonials,
+  .tb-page-hero-text,
+  .tb-page-section {
+    padding-left: 22px; /* ADDED: same left edge as the logo and the home hero, on phones and tablets (was 16.8 to 38px depending on the page) */
+    padding-right: 22px;
+  }
+
+  .tb-pool-caption,
+  .tb-intro-visual .tb-pool-caption {
+    padding-left: 22px; /* ADDED: same left edge as the logo (was 16.8 scaled) */
+    padding-right: 22px; /* ADDED: the same space on the right, so the lines are balanced */
+  }
+
+  .tb-cooking-visual-quote {
+    left: 22px; /* ADDED: same left edge as the logo (was 38 scaled) */
+  }
+
+  section#footer .column#contact,
+  section#footer .column#social {
+    padding-left: 22px; /* ADDED: same left edge as the logo (was 15px) */
+  }
+}
