@@ -2436,9 +2436,7 @@ html {
 
 @media (min-width: 769px) {
   .tb-page-hero--wide picture img {
-    width: 140%; /* ADDED: Cabins page only: the photo is made larger and lined up on the left, so the pool moves to the right, clear of the words (the right part of the photo runs off the screen) */
-    max-width: none; /* ADDED: lets the photo be wider than the screen */
-    object-position: left bottom; /* ADDED: keeps the left of the photo and the pool in view */
+    object-position: left bottom; /* CHANGED: no zoom any more (the photo is at its normal size, with the sky and palms); it is lined up on the left and bottom so the pool sits low and a little to the right */
   }
 }
 
