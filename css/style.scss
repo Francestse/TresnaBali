@@ -2124,14 +2124,21 @@ html {
   width: fit-content; /* ADDED: Cabins page only: the text block is only as wide as its words, so the dark glow sits around the words and not off to the right (nothing on the page moves) */
 }
 
-.tb-page-hero--wide .tb-page-hero-text::before {
-  --f: calc(90 * var(--u)); /* ADDED: Cabins page only: how far the fade reaches out past the words */ /* SCALED: shrinks with the text size */
-  inset: calc(-1 * var(--f)); /* CHANGED: Cabins page only: the shading starts at the edge of the words and fades out over this distance on all four sides (it was an oval, which left the line of text and the button on bright leaves) */
-  background: rgba(8,14,8,0.52); /* CHANGED: Cabins page only: the same dark green-black, one even strength behind every line of words (was 0.68 in the middle of an oval and much less at the corners) */
-  -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,0) 0, rgba(0,0,0,0.04) calc(var(--f) * 0.2), rgba(0,0,0,0.16) calc(var(--f) * 0.4), rgba(0,0,0,0.38) calc(var(--f) * 0.6), rgba(0,0,0,0.68) calc(var(--f) * 0.8), rgba(0,0,0,0.92) calc(var(--f) * 0.93), #000 var(--f), #000 calc(100% - var(--f)), rgba(0,0,0,0.92) calc(100% - var(--f) * 0.93), rgba(0,0,0,0.68) calc(100% - var(--f) * 0.8), rgba(0,0,0,0.38) calc(100% - var(--f) * 0.6), rgba(0,0,0,0.16) calc(100% - var(--f) * 0.4), rgba(0,0,0,0.04) calc(100% - var(--f) * 0.2), rgba(0,0,0,0) 100%), linear-gradient(to bottom, rgba(0,0,0,0) 0, rgba(0,0,0,0.04) calc(var(--f) * 0.2), rgba(0,0,0,0.16) calc(var(--f) * 0.4), rgba(0,0,0,0.38) calc(var(--f) * 0.6), rgba(0,0,0,0.68) calc(var(--f) * 0.8), rgba(0,0,0,0.92) calc(var(--f) * 0.93), #000 var(--f), #000 calc(100% - var(--f)), rgba(0,0,0,0.92) calc(100% - var(--f) * 0.93), rgba(0,0,0,0.68) calc(100% - var(--f) * 0.8), rgba(0,0,0,0.38) calc(100% - var(--f) * 0.6), rgba(0,0,0,0.16) calc(100% - var(--f) * 0.4), rgba(0,0,0,0.04) calc(100% - var(--f) * 0.2), rgba(0,0,0,0) 100%); /* ADDED: the soft edge, sideways and up and down together, so there is no hard edge anywhere */
-  mask-image: linear-gradient(to right, rgba(0,0,0,0) 0, rgba(0,0,0,0.04) calc(var(--f) * 0.2), rgba(0,0,0,0.16) calc(var(--f) * 0.4), rgba(0,0,0,0.38) calc(var(--f) * 0.6), rgba(0,0,0,0.68) calc(var(--f) * 0.8), rgba(0,0,0,0.92) calc(var(--f) * 0.93), #000 var(--f), #000 calc(100% - var(--f)), rgba(0,0,0,0.92) calc(100% - var(--f) * 0.93), rgba(0,0,0,0.68) calc(100% - var(--f) * 0.8), rgba(0,0,0,0.38) calc(100% - var(--f) * 0.6), rgba(0,0,0,0.16) calc(100% - var(--f) * 0.4), rgba(0,0,0,0.04) calc(100% - var(--f) * 0.2), rgba(0,0,0,0) 100%), linear-gradient(to bottom, rgba(0,0,0,0) 0, rgba(0,0,0,0.04) calc(var(--f) * 0.2), rgba(0,0,0,0.16) calc(var(--f) * 0.4), rgba(0,0,0,0.38) calc(var(--f) * 0.6), rgba(0,0,0,0.68) calc(var(--f) * 0.8), rgba(0,0,0,0.92) calc(var(--f) * 0.93), #000 var(--f), #000 calc(100% - var(--f)), rgba(0,0,0,0.92) calc(100% - var(--f) * 0.93), rgba(0,0,0,0.68) calc(100% - var(--f) * 0.8), rgba(0,0,0,0.38) calc(100% - var(--f) * 0.6), rgba(0,0,0,0.16) calc(100% - var(--f) * 0.4), rgba(0,0,0,0.04) calc(100% - var(--f) * 0.2), rgba(0,0,0,0) 100%); /* ADDED: same as above */
-  -webkit-mask-composite: source-in; /* ADDED: the sideways and up-and-down fades are combined */
-  mask-composite: intersect; /* ADDED: same as above */
+@media (min-width: 769px) {
+  .tb-page-hero--wide .tb-page-hero-text::before {
+    display: none; /* CHANGED: Cabins page only: the block of shading is gone; the dark now hugs the letters themselves (see the text-shadow below) */
+  }
+
+  .tb-page-hero--wide .tb-page-hero-text .tb-eyebrow,
+  .tb-page-hero--wide .tb-page-hero-text h1,
+  .tb-page-hero--wide .tb-page-hero-text p,
+  .tb-page-hero--wide .tb-page-hero-text .button {
+    text-shadow: 0 0 calc(5 * var(--u)) rgba(8,14,8,0.85), 0 0 calc(14 * var(--u)) rgba(8,14,8,0.7), 0 0 calc(30 * var(--u)) rgba(8,14,8,0.5); /* ADDED: Cabins page only: a soft dark glow that follows the shape of every letter and fades out within about 30 scaled px, so only the words are shaded */ /* SCALED: shrinks with the text size */
+  }
+
+  .tb-page-hero--wide .tb-page-hero-text .button {
+    box-shadow: 0 0 calc(18 * var(--u)) rgba(8,14,8,0.45); /* ADDED: Cabins page only: the same soft dark glow hugs the outline of the button */ /* SCALED: shrinks with the text size */
+  }
 }
 
 .tb-page-hero--wide .tb-page-hero-text p {
