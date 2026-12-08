@@ -2664,3 +2664,147 @@ html {
     padding-left: 22px; /* ADDED: same left edge as the logo (was 15px) */
   }
 }
+
+/* EVERY TEXT BLOCK ON THE LOGO EDGE (added 8 Dec 2026)
+   The copy panels, cabin cards, reviews and footer now all start at the same left edge as the logo (6% of the screen on laptops and wide screens). The width of each text column is kept as it was. */
+@media (min-width: 769px) {
+  .tb-founders-text,
+  .tb-intro-text,
+  .tb-pool-text,
+  .tb-contact-left,
+  .tb-contact-right,
+  .tb-cooking-body {
+    padding-left: 6%; /* CHANGED: copy starts on the logo edge (was a centred column) */
+    padding-right: max(5vw, calc(100% - 6% - 760px)); /* CHANGED: the column keeps its 760px width, measured from the new left edge */
+  }
+
+  .tb-cabin-body {
+    padding-left: 6%; /* CHANGED: cabin name, text, price and button start on the logo edge (was 41.6 scaled) */
+    padding-right: 6%; /* CHANGED: the same space on the right so the text is balanced */
+  }
+
+  .tb-testimonials {
+    padding-left: 6%; /* CHANGED: review cards start on the logo edge (was 5vw) */
+    padding-right: 6%; /* CHANGED: the same space on the right */
+  }
+
+  .tb-testimonials .tb-testi-grid {
+    margin-left: calc(-41.6 * var(--u)); /* CHANGED: the cards slide left by their own side space, so the review words start on the logo edge and each card keeps its inner space */ /* SCALED: matches the card padding */
+  }
+}
+
+@media (max-width: 768px) {
+  .tb-cabin-body,
+  .tb-testi-card {
+    padding-left: 22px; /* CHANGED: cabin text and reviews start on the logo edge on phones and tablets (was 41.6 scaled) */
+    padding-right: 22px; /* CHANGED: the same space on the right */
+  }
+
+  .tb-testimonials {
+    padding-left: 0; /* CHANGED: the review card runs full width so its words sit 22px in, same as the logo */
+    padding-right: 0;
+  }
+}
+
+@media (min-width: 769px) {
+  section#tripadvisor .wrapper {
+    padding-left: max(0px, calc(6% - 44.6px)); /* CHANGED: the TripAdvisor box words start on the logo edge (the box has a 20px grey border and 15px + 10px of its own space, so these are taken off the 6%) */
+  }
+}
+
+.tb-founders-caption {
+  left: 6%; /* CHANGED: the Adi & Frances quote starts on the logo edge (it was lined up with Adi's left side) */
+}
+
+@media (max-width: 768px) {
+  .tb-founders-caption {
+    left: 22px; /* CHANGED: the quote starts on the logo edge on phones and tablets (it was lined up with Adi's left side) */
+  }
+}
+
+/* LOGO EDGE ON THE CABINS, COOKING SCHOOL AND RETREAT PAGES (added 8 Dec 2026)
+   Text on these pages now starts on the same left edge as the logo: 6% of the screen on laptops, 22px on phones. Column widths are kept. */
+@media (min-width: 769px) {
+  .tb-page-section {
+    padding-left: 6%; /* CHANGED: Cabins page text starts on the logo edge (was a centred column) */
+    padding-right: max(5vw, calc(100% - 6% - 760px)); /* CHANGED: the column keeps its 760px width, measured from the new left edge */
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1023px) {
+  .column.description,
+  .abb p {
+    padding-left: 6vw; /* CHANGED: the column starts on the logo edge when the page is one column */
+  }
+}
+
+@media (min-width: 1024px) {
+  section.flex-container:not(.reversed) > .column.description:first-child,
+  section.flex-container:not(.reversed) > .column:first-child .abb p,
+  section.column .abb p {
+    padding-left: 6vw; /* CHANGED: the left column starts on the logo edge (was 50 scaled, or 0 for the photo words) */
+  }
+}
+
+@media (max-width: 768px) {
+  .column.description,
+  .abb p {
+    padding-left: 22px; /* CHANGED: starts on the logo edge on phones and tablets (was 15 to 20 scaled, or 0 for the photo words) */
+    padding-right: 22px; /* CHANGED: the same space on the right */
+  }
+}
+
+/* LOGO EDGE: the last few blocks on the Cooking School and Retreats pages */
+@media (min-width: 769px) and (max-width: 1023px) {
+  .column.col-spacing {
+    padding-left: 6vw; /* CHANGED: the menus and recipe-link text start on the logo edge (they were touching the screen edge) */
+  }
+}
+
+@media (min-width: 769px) {
+  #retreat-banner .banner-intro,
+  #retreat-booking-form .form-container {
+    padding-left: 6vw; /* CHANGED: the retreat banner words and the booking form start on the logo edge (they were touching the screen edge) */
+    padding-right: 6vw; /* CHANGED: the same space on the right */
+    box-sizing: border-box;
+  }
+
+  section.flex-container#retreat-details .wrapper {
+    padding-left: 6vw; /* CHANGED: the retreat details start on the logo edge (was 80 scaled) */
+  }
+}
+
+@media (min-width: 1024px) {
+  section.flex-container:not(.reversed) > .column.col-spacing:first-child {
+    padding-left: 6vw; /* CHANGED: the menus and recipe-link text start on the logo edge (they were touching the screen edge) */
+  }
+}
+
+@media (max-width: 768px) {
+  .column.col-spacing,
+  #retreat-banner .banner-intro,
+  #retreat-booking-form .form-container {
+    padding-left: 22px; /* CHANGED: starts on the logo edge on phones and tablets (was touching the screen edge) */
+    padding-right: 22px; /* CHANGED: the same space on the right */
+    box-sizing: border-box;
+  }
+
+  section.flex-container#retreat-details .wrapper {
+    padding-left: 22px; /* CHANGED: the retreat details start on the logo edge on phones and tablets (was 20 scaled) */
+    padding-right: 22px; /* CHANGED: the same space on the right */
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1023px) {
+  .column .padded {
+    padding-left: 6vw; /* CHANGED: the About Us words start on the logo edge when the page is one column (they were touching the screen edge) */
+    padding-right: 6vw; /* CHANGED: the same space on the right */
+  }
+}
+
+@media (max-width: 768px) {
+  .column .padded {
+    padding-left: 22px; /* CHANGED: the About Us words start on the logo edge on phones and tablets (they were touching the screen edge) */
+    padding-right: 22px; /* CHANGED: the same space on the right */
+  }
+}
