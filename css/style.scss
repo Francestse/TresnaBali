@@ -2125,18 +2125,13 @@ html {
 }
 
 .tb-page-hero--wide .tb-page-hero-text::before {
-  inset: calc(-96 * var(--u)) calc(-84 * var(--u)) calc(-80 * var(--u)) calc(-84 * var(--u)); /* CHANGED: Cabins page only: the glow is only a little bigger than the words on all four sides (it no longer reaches the left edge of the photo, and ends just past the right end of the words) */ /* SCALED: shrinks with the text size */
-  background: radial-gradient(ellipse closest-side at 50% 50%,
-    rgba(8,14,8,0.62) 0%, /* CHANGED: darkest point, in the middle of the words */
-    rgba(8,14,8,0.6) 20%,
-    rgba(8,14,8,0.52) 38%,
-    rgba(8,14,8,0.4) 53%,
-    rgba(8,14,8,0.27) 67%,
-    rgba(8,14,8,0.15) 79%,
-    rgba(8,14,8,0.07) 89%,
-    rgba(8,14,8,0.02) 96%,
-    rgba(8,14,8,0) 100%
-  ); /* CHANGED: Cabins page only: shades only the words and fades out very gently over many small steps, so there is no visible edge */
+  --f: calc(90 * var(--u)); /* ADDED: Cabins page only: how far the fade reaches out past the words */ /* SCALED: shrinks with the text size */
+  inset: calc(-1 * var(--f)); /* CHANGED: Cabins page only: the shading starts at the edge of the words and fades out over this distance on all four sides (it was an oval, which left the line of text and the button on bright leaves) */
+  background: rgba(8,14,8,0.52); /* CHANGED: Cabins page only: the same dark green-black, one even strength behind every line of words (was 0.68 in the middle of an oval and much less at the corners) */
+  -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,0) 0, rgba(0,0,0,0.04) calc(var(--f) * 0.2), rgba(0,0,0,0.16) calc(var(--f) * 0.4), rgba(0,0,0,0.38) calc(var(--f) * 0.6), rgba(0,0,0,0.68) calc(var(--f) * 0.8), rgba(0,0,0,0.92) calc(var(--f) * 0.93), #000 var(--f), #000 calc(100% - var(--f)), rgba(0,0,0,0.92) calc(100% - var(--f) * 0.93), rgba(0,0,0,0.68) calc(100% - var(--f) * 0.8), rgba(0,0,0,0.38) calc(100% - var(--f) * 0.6), rgba(0,0,0,0.16) calc(100% - var(--f) * 0.4), rgba(0,0,0,0.04) calc(100% - var(--f) * 0.2), rgba(0,0,0,0) 100%), linear-gradient(to bottom, rgba(0,0,0,0) 0, rgba(0,0,0,0.04) calc(var(--f) * 0.2), rgba(0,0,0,0.16) calc(var(--f) * 0.4), rgba(0,0,0,0.38) calc(var(--f) * 0.6), rgba(0,0,0,0.68) calc(var(--f) * 0.8), rgba(0,0,0,0.92) calc(var(--f) * 0.93), #000 var(--f), #000 calc(100% - var(--f)), rgba(0,0,0,0.92) calc(100% - var(--f) * 0.93), rgba(0,0,0,0.68) calc(100% - var(--f) * 0.8), rgba(0,0,0,0.38) calc(100% - var(--f) * 0.6), rgba(0,0,0,0.16) calc(100% - var(--f) * 0.4), rgba(0,0,0,0.04) calc(100% - var(--f) * 0.2), rgba(0,0,0,0) 100%); /* ADDED: the soft edge, sideways and up and down together, so there is no hard edge anywhere */
+  mask-image: linear-gradient(to right, rgba(0,0,0,0) 0, rgba(0,0,0,0.04) calc(var(--f) * 0.2), rgba(0,0,0,0.16) calc(var(--f) * 0.4), rgba(0,0,0,0.38) calc(var(--f) * 0.6), rgba(0,0,0,0.68) calc(var(--f) * 0.8), rgba(0,0,0,0.92) calc(var(--f) * 0.93), #000 var(--f), #000 calc(100% - var(--f)), rgba(0,0,0,0.92) calc(100% - var(--f) * 0.93), rgba(0,0,0,0.68) calc(100% - var(--f) * 0.8), rgba(0,0,0,0.38) calc(100% - var(--f) * 0.6), rgba(0,0,0,0.16) calc(100% - var(--f) * 0.4), rgba(0,0,0,0.04) calc(100% - var(--f) * 0.2), rgba(0,0,0,0) 100%), linear-gradient(to bottom, rgba(0,0,0,0) 0, rgba(0,0,0,0.04) calc(var(--f) * 0.2), rgba(0,0,0,0.16) calc(var(--f) * 0.4), rgba(0,0,0,0.38) calc(var(--f) * 0.6), rgba(0,0,0,0.68) calc(var(--f) * 0.8), rgba(0,0,0,0.92) calc(var(--f) * 0.93), #000 var(--f), #000 calc(100% - var(--f)), rgba(0,0,0,0.92) calc(100% - var(--f) * 0.93), rgba(0,0,0,0.68) calc(100% - var(--f) * 0.8), rgba(0,0,0,0.38) calc(100% - var(--f) * 0.6), rgba(0,0,0,0.16) calc(100% - var(--f) * 0.4), rgba(0,0,0,0.04) calc(100% - var(--f) * 0.2), rgba(0,0,0,0) 100%); /* ADDED: same as above */
+  -webkit-mask-composite: source-in; /* ADDED: the sideways and up-and-down fades are combined */
+  mask-composite: intersect; /* ADDED: same as above */
 }
 
 .tb-page-hero--wide .tb-page-hero-text p {
