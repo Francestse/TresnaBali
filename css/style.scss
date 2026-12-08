@@ -822,12 +822,9 @@ nav.mobile { /* RESTORED from last commit: mobile menu (hamburger + full-screen 
   display: flex;
   flex-direction: column;
   background: #fff;
-  transition: background 0.25s ease;
 }
 
-.tb-cabin-card:hover {
-  background: var(--cream);
-}
+/* REMOVED: the cream background that appeared when the cursor went over a cabin card */
 
 .tb-cabin-img {
   position: relative;
@@ -838,12 +835,9 @@ nav.mobile { /* RESTORED from last commit: mobile menu (hamburger + full-screen 
 .tb-cabin-img img {
   height: 100%;
   object-fit: cover;
-  transition: transform 0.8s ease;
 }
 
-.tb-cabin-card:hover img {
-  transform: scale(1.03);
-}
+/* REMOVED: the photo growing 3% when the cursor went over a cabin card */
 
 .tb-cabin-num {
   position: absolute;
@@ -903,6 +897,11 @@ nav.mobile { /* RESTORED from last commit: mobile menu (hamburger + full-screen 
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--muted);
+}
+
+.tb-cabin-body .tb-cabin-button {
+  align-self: flex-start; /* CHANGED: the button under each cabin is only as wide as its words, lined up on the left like the other buttons (it was the full width of the card) */
+  margin-top: calc(19.2 * var(--u)); /* ADDED: space between the price line and the button */ /* SCALED: this gap shrinks with the text size */
 }
 
 .tb-cabin-link {
