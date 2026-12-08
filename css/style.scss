@@ -2125,8 +2125,8 @@ html {
 }
 
 .tb-page-hero--wide .tb-page-hero-text::before {
-  inset: calc(-120 * var(--u)) calc(-20 * var(--u)) calc(-90 * var(--u)) -6vw; /* CHANGED: Cabins page only: the glow now starts at the left edge of the photo and ends at the right end of the words, so it no longer darkens the space to the right of the words or the cabin (was 90 scaled further out on the right and 80 on the left) */ /* SCALED: the top, bottom and right gaps shrink with the text size */
-  background: radial-gradient(ellipse closest-side at 55% 50%, /* CHANGED: Cabins page only: the darkest point is the middle of the words, which now sit a little right of the middle of the glow because it reaches the left edge of the photo */
+  inset: calc(-120 * var(--u)) calc(-40 * var(--u)) calc(-90 * var(--u)) -6vw; /* CHANGED: Cabins page only: the glow starts at the left edge of the photo and fades out just past the right end of the words (was 20 scaled; the darkest point moved left instead) */ /* SCALED: the top, bottom and right gaps shrink with the text size */
+  background: radial-gradient(ellipse farthest-side at 38% 50%, /* CHANGED: Cabins page only: the darkest point moved to the left, over the first half of the words, and the glow fades out toward the right (was in the middle of the words) */
     rgba(8,14,8,0.68) 0%, /* CHANGED: was 0.58 */
     rgba(8,14,8,0.6) 45%, /* CHANGED: was 0.5 */
     rgba(8,14,8,0.43) 68%, /* CHANGED: was 0.34 */
