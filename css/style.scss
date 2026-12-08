@@ -2738,3 +2738,28 @@ html {
     max-width: min(760px, 100%); /* ADDED: the list, notes, price and button keep the width they had */
   }
 }
+
+
+/* TWO STACKED PHOTOS BESIDE THE ANTIQUE GARDEN WORDS (added 8 Dec 2026)
+   The porch photo sits above the daybed photo. Together they are as tall as the words beside them on wide screens. On narrower screens they come first, one above the other, and the words fall underneath. */
+.tb-cabin-photos {
+  display: flex; /* ADDED: stacks the two photos one above the other */
+  flex-direction: column; /* ADDED: top and bottom */
+  gap: calc(16 * var(--u)); /* ADDED: space between the two photos */ /* SCALED: shrinks with the text size */
+  order: -1; /* ADDED: on narrow screens the photos come before the words */
+  margin: 0 0 calc(24 * var(--u)); /* ADDED: gap under the photos when the words are below */ /* SCALED: shrinks with the text size */
+}
+.tb-cabin-photos .tb-cabin-photo { margin: 0; order: 0; } /* CHANGED: the old single-photo spacing is not needed inside the stack */
+
+@media (min-width: 900px) {
+  .tb-cabin-photos {
+    order: 0; /* CHANGED: on wide screens the photos go to the right of the words */
+    margin: 0; /* CHANGED: no gap needed beside the words */
+    min-height: 0; /* ADDED: lets the stack follow the height of the words */
+    display: grid; /* CHANGED: two equal rows that together fill the height of the words */
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); /* ADDED: each photo takes half the height */
+  }
+  .tb-cabin-photos .tb-cabin-photo { min-height: 0; overflow: hidden; } /* ADDED: each photo is cropped to its half, not stretched */
+  .tb-cabin-photos .tb-photo-porch { object-position: 40% 70%; } /* ADDED: keeps the statue and the carved doorway */
+  .tb-cabin-photos .tb-photo-daybed { object-position: 50% 65%; } /* ADDED: keeps the pillows, the carved post and the leaves */
+}
