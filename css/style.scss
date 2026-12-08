@@ -2664,3 +2664,19 @@ html {
     padding-left: 22px; /* ADDED: same left edge as the logo (was 15px) */
   }
 }
+
+/* HOME CABIN CARDS ON THE LOGO EDGE (added 8 Dec 2026)
+   Only the three cabin cards: the tag, name, text, price and button start on the same left edge as the logo. */
+@media (min-width: 769px) {
+  .tb-cabin-body {
+    padding-left: 6%; /* CHANGED: cabin tag, name, text, price and button start on the logo edge (was 41.6 scaled) */
+    padding-right: 6%; /* CHANGED: the same space on the right so the text is balanced */
+  }
+}
+
+@media (max-width: 768px) {
+  .tb-cabin-body {
+    padding-left: 22px; /* CHANGED: starts on the logo edge on phones and tablets (was 41.6 scaled) */
+    padding-right: 22px; /* CHANGED: the same space on the right */
+  }
+}
