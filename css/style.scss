@@ -2785,3 +2785,24 @@ html {
   transform: scale(1.32); /* ADDED: zooms in so the bottom quarter (the stone floor) falls outside the frame */
   transform-origin: 83% 0; /* ADDED: keeps the top of the picture and the carved door, and trims the left side a little more than the right */
 }
+
+/* CABINS HERO: MOODIER LOOK, LIKE THE HOME AND COOKING SCHOOL HEROES (added 8 Dec 2026)
+   Cabins page only, laptops and wider. A very soft, wide dark tone sits over the lower left of the photo, where the words are, and fades out smoothly toward the top and the right, so the sky, the palms and the pool stay bright. It has no edge, so it is not a block or an oval. The words keep their glow on top. */
+@media (min-width: 769px) {
+  .tb-page-hero--wide::after {
+    content: ""; /* ADDED: the soft dark tone */
+    position: absolute;
+    inset: 0; /* ADDED: covers the whole photo so it has no visible edge */
+    z-index: 0; /* ADDED: above the photo, below the words (the words are z-index 1) */
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 80% 90% at 14% 78%,
+        rgba(8,14,8,0.38) 0%,
+        rgba(8,14,8,0.28) 40%,
+        rgba(8,14,8,0.10) 75%,
+        rgba(8,14,8,0) 100%),
+      linear-gradient(to top,
+        rgba(8,14,8,0.16) 0%,
+        rgba(8,14,8,0) 45%); /* ADDED: the dark is strongest around the words, and a faint dark at the bottom edge, like the home hero */
+  }
+}
