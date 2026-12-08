@@ -2763,3 +2763,18 @@ html {
   .tb-cabin-photos .tb-photo-porch { object-position: 40% 70%; } /* ADDED: keeps the statue and the carved doorway */
   .tb-cabin-photos .tb-photo-daybed { object-position: 50% 65%; } /* ADDED: keeps the pillows, the carved post and the leaves */
 }
+
+/* CABINS HERO BUTTON: GOLD WITH DARK GREEN WORDS (added 8 Dec 2026)
+   Cabins page only: "Book Your Stay" is filled with the site's gold, and its words are the dark green. No other button changes. */
+.tb-page-hero--wide .tb-page-hero-text .button {
+  background: var(--gold); /* CHANGED: the yellow (gold) fill (was clear with a thin white outline) */
+  border-color: var(--gold); /* CHANGED: the outline matches the fill */
+  color: var(--forest-dark); /* CHANGED: dark green words (were white) */
+  text-shadow: none; /* CHANGED: the dark glow is not needed on the gold, and it would blur the dark green words */
+}
+
+.tb-page-hero--wide .tb-page-hero-text .button:hover {
+  background: #d4b87d; /* ADDED: a slightly lighter gold when the mouse is over it */
+  border-color: #d4b87d; /* ADDED: the outline follows the fill */
+  color: var(--forest-dark); /* ADDED: the words stay dark green */
+}
