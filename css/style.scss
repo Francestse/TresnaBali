@@ -2120,9 +2120,13 @@ html {
   margin-bottom: calc(16 * var(--u)); /* SCALED: this gap shrinks with the text size */
 }
 
+.tb-page-hero--wide .tb-page-hero-text {
+  width: fit-content; /* ADDED: Cabins page only: the text block is only as wide as its words, so the dark glow sits around the words and not off to the right (nothing on the page moves) */
+}
+
 .tb-page-hero--wide .tb-page-hero-text::before {
-  inset: calc(-84 * var(--u)) calc(-40 * var(--u)) calc(-46 * var(--u)) calc(-34 * var(--u)); /* ADDED: Cabins page only: the dark glow hugs the words more tightly (it was much wider) */ /* SCALED: this gap shrinks with the text size */
-  background: radial-gradient(ellipse closest-side at 45% 55%,
+  inset: calc(-120 * var(--u)) calc(-90 * var(--u)) calc(-90 * var(--u)) calc(-80 * var(--u)); /* CHANGED: Cabins page only: the glow is centred on the words, with room around all four sides so the eyebrow, the heading and the button are all inside it (it was too far to the right and left the eyebrow and heading edge bare) */ /* SCALED: shrinks with the text size */
+  background: radial-gradient(ellipse closest-side at 50% 50%, /* CHANGED: Cabins page only: the centre of the glow is the centre of the words (was 45% 55%) */
     rgba(8,14,8,0.68) 0%, /* CHANGED: was 0.58 */
     rgba(8,14,8,0.6) 45%, /* CHANGED: was 0.5 */
     rgba(8,14,8,0.43) 68%, /* CHANGED: was 0.34 */
