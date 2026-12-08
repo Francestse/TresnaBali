@@ -2821,3 +2821,30 @@ html {
     height: auto; /* CHANGED: the bathroom photo keeps its own shape, so the tub is not cut off */
   }
 }
+
+/* ANTIQUE GARDEN: THE BEST SIX PHOTOS (added 8 Dec 2026)
+   Three across and two rows on laptops, two across on tablets, one across on phones. All six are the same shape. The full gallery is hidden, not deleted. */
+.tb-gallery[hidden] {
+  display: none; /* ADDED: lets the hidden attribute work on the old full gallery, which was showing even when hidden */
+}
+
+.tb-gallery--six {
+  grid-template-columns: minmax(0, 1fr); /* ADDED: one across on phones */
+}
+
+.tb-gallery--six img {
+  aspect-ratio: 3 / 2; /* ADDED: all six are the same shape, so the rows line up */
+  object-fit: cover; /* ADDED: each photo is cropped to fit, not stretched */
+}
+
+@media (min-width: 600px) {
+  .tb-gallery--six {
+    grid-template-columns: repeat(2, minmax(0, 1fr)); /* ADDED: two across on tablets */
+  }
+}
+
+@media (min-width: 1000px) {
+  .tb-gallery--six {
+    grid-template-columns: repeat(3, minmax(0, 1fr)); /* ADDED: three across and two rows on laptops and wider */
+  }
+}
