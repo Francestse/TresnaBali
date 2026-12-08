@@ -565,6 +565,7 @@ nav.mobile { /* RESTORED from last commit: mobile menu (hamburger + full-screen 
 }
 
 #landing-banner .banner-intro::before {
+  margin-left: -0.03em; /* ADDED: lines the "U" up with the button's left edge */
   content: "UBUD, BALI — RIVERSIDE"; /* CHANGED: removed "— SINCE 2017" */
   display: block;
   margin-bottom: 16px; /* CHANGED: was 14px; same 8-point step */ /* CHANGED: hero spacing put back to its fixed size, so the hero sits where it did before */
@@ -575,6 +576,7 @@ nav.mobile { /* RESTORED from last commit: mobile menu (hamburger + full-screen 
 }
 
 #landing-banner h1 {
+  margin-left: -0.03em; /* ADDED: lines the "S" of the heading up with the button's left edge */
   color: #f7f3eb;
   font-size: var(--fs-h2); /* CHANGED: same size as the pool heading (was the larger hero size) */
   line-height: 1.02; /* CHANGED: same as the pool heading (was 0.88) */
@@ -2134,6 +2136,23 @@ html {
 .tb-page-hero--wide .tb-page-hero-text p {
   max-width: 26em; /* ADDED: Cabins page only: the line under the heading is kept to a neat width */
   text-wrap: balance; /* ADDED: Cabins page only: the two lines come out even, so "welcome." is no longer left alone on a line */
+}
+
+/* LEFT EDGE: every letter has a little built-in space at its left, so the first letters started up to 2.5px inside the button's left edge. These small shifts (measured per letter, in em so they scale with the text) put the first letters exactly on the button's left edge, on the Cabins and Cooking School heroes. */
+.tb-page-hero-text .tb-eyebrow {
+  margin-left: -0.028em; /* ADDED: lines the first letter of the small label up with the button's left edge */
+}
+
+.tb-page-hero-text h1 {
+  margin-left: -0.021em; /* ADDED: lines the first letter of the heading up with the button's left edge */
+}
+
+.tb-page-hero-text h1 span > em:first-child {
+  margin-left: -0.03em; /* ADDED: the slanted (italic) lines start a little further in, so they are pulled out to the same edge */
+}
+
+.tb-page-hero-text p {
+  margin-left: -0.055em; /* ADDED: lines the first letter of the paragraph up with the button's left edge */
 }
 
 .tb-page-hero-text h1 span {
