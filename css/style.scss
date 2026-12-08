@@ -2689,3 +2689,40 @@ html {
     padding-right: 22px; /* CHANGED: the same space on the right */
   }
 }
+
+/* ANTIQUE GARDEN PHOTO ON THE CABINS PAGE (added 8 Dec 2026)
+   On laptops and wide screens the words stay on the left (same width as before) and the photo sits on the right beside them. On narrower screens the photo goes above the words, full width. */
+.tb-page-section.tb-cabin-section--photo {
+  display: flex; /* ADDED: lets the photo come first on narrow screens */
+  flex-direction: column; /* ADDED: photo above, words below, on narrow screens */
+}
+
+.tb-cabin-section--photo .tb-cabin-photo {
+  margin: 0; /* ADDED: the photo has no extra space around it */
+  order: -1; /* ADDED: on narrow screens the photo comes first, above the words */
+  margin-bottom: calc(24 * var(--u)); /* ADDED: space between the photo and the words when they are stacked */ /* SCALED: shrinks with the text size */
+}
+
+.tb-cabin-section--photo .tb-cabin-photo img {
+  display: block; /* ADDED: no gap under the photo */
+  width: 100%; /* ADDED: the photo fills its column */
+  height: auto; /* ADDED: keeps the photo's own shape */
+}
+
+@media (min-width: 900px) {
+  .tb-page-section.tb-cabin-section--photo {
+    display: grid; /* ADDED: two columns, words on the left and the photo on the right */
+    grid-template-columns: minmax(0, min(760px, 60%)) minmax(0, 1fr); /* ADDED: the words keep the same 760px width on big screens and take 60% of the width on smaller ones; the photo takes the space on the right */
+    column-gap: 5vw; /* ADDED: space between the words and the photo */
+    align-items: start; /* ADDED: the photo lines up with the top of the words */
+    padding-left: 6%; /* CHANGED: this section's words start on the logo edge, so there is room for the photo on the right (they were in a centred column) */
+    padding-right: 6%; /* CHANGED: the photo ends on the same right edge as the page margin (the words column was ending earlier) */
+  }
+
+  .tb-cabin-section--photo .tb-cabin-photo {
+    order: 0; /* CHANGED: on wide screens the photo goes to the right of the words */
+    margin-bottom: 0; /* CHANGED: no gap needed when it sits beside the words */
+    position: sticky; /* ADDED: the photo stays in view while you read the long list next to it */
+    top: calc(96 * var(--u)); /* ADDED: how far from the top of the screen it stays */ /* SCALED: shrinks with the text size */
+  }
+}
