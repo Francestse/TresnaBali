@@ -2848,3 +2848,18 @@ html {
     grid-template-columns: repeat(3, minmax(0, 1fr)); /* ADDED: three across and two rows on laptops and wider */
   }
 }
+
+/* COOKING SCHOOL HERO: THE DARK SHADING MOVED LEFT, OFF THE TREES (added 9 Dec 2026)
+   Cooking School page only, laptops and wider. The soft dark oval behind the words used to reach about 180px past the end of the words and darken the banana trees on the right. It now ends a little past the last words and fades out there, so the trees on the right stay natural. The words keep the same shade behind them. */
+@media (min-width: 769px) {
+  .tb-page-hero:not(.tb-page-hero--wide) .tb-page-hero-text::before {
+    right: auto; /* CHANGED: the oval is sized from its left edge (it used to stretch to the right edge of the text box, which is wider than the words) */
+    width: calc(8vw + 634 * var(--u)); /* CHANGED: the oval ends about 55px past the last words instead of 270px */ /* SCALED: shrinks with the text size */
+    background: radial-gradient(ellipse calc(389 * var(--u)) calc(235 * var(--u)) at calc(8vw + 245 * var(--u)) 55%,
+      rgba(8,14,8,0.62) 0%,
+      rgba(8,14,8,0.5) 55%,
+      rgba(8,14,8,0.2) 82%,
+      rgba(8,14,8,0) 100%
+    ); /* CHANGED: the same shade and the same fade as before, centred on the words and moved left; it reaches nothing on the right of the words */ /* SCALED: shrinks with the text size */
+  }
+}
