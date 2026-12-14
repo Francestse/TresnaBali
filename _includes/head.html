@@ -1,7 +1,7 @@
 
 <head>
   <title>{{ page.title | escape }}</title> <!-- CHANGED: the & in "Cabins & Cooking School" is now written correctly in page titles -->
-  <link rel="canonical" href="https://tresnabali.com/" />
+  <link rel="canonical" href="https://tresnabali.com{{ page.url | replace: 'index.html', '' }}" /> {% comment %} CHANGED: every page used to say its address was the home page, so Google ignored the other pages. Each page now gives its own address. {% endcomment %}
 
   <!-- Meta Data -->
   <meta charset="utf-8" />
