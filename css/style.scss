@@ -2913,7 +2913,7 @@ html {
 
 /* INCLUSIONS TITLES (added 19 Dec 2026): smaller than the cabin names */
 .tb-inclusions-title {
-  font-size: calc(26px * var(--u)); /* ADDED: a smaller title than the cabin name */ /* SCALED: shrinks with the text size */
+  font-size: calc(26 * var(--u)); /* ADDED: a smaller title than the cabin name */ /* SCALED: shrinks with the text size */
   line-height: 1.2; /* ADDED: tight lines */
   margin: 0 0 calc(12 * var(--u)); /* ADDED: a small gap above the list */ /* SCALED: shrinks with the text size */
 }
@@ -2929,4 +2929,10 @@ html {
     align-items: start; /* CHANGED: the photo and the title share the same top line (they were centred, so the photo sat lower) */
     margin-top: calc(48 * var(--u)); /* ADDED: clear space between the stacked photos above and this row */ /* SCALED: shrinks with the text size */
   }
+}
+
+/* INCLUSIONS LIST TEXT: 80% OF THE TITLE SIZE (added 19 Dec 2026)
+   The inclusions title is 26px (scaled). The list words under it are 80% of that. Antique Garden and Riverview only. */
+.tb-cabin-row--list .tb-features li {
+  font-size: calc(26 * var(--u) * 0.8); /* CHANGED: 80% of the inclusions title size (was the larger list size) */ /* SCALED: shrinks with the text size */
 }
