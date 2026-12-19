@@ -2946,3 +2946,9 @@ html {
   margin: calc(20 * var(--u)) 0 0; /* ADDED: a clear gap under the list, none at the sides so it lines up with the list */ /* SCALED: shrinks with the text size */
   max-width: none; /* ADDED: uses the full width of the list column */
 }
+
+/* INCLUSIONS LIST: WORDS RUN ACROSS THE LINE (added 19 Dec 2026)
+   The list used "balance" wrapping, which split each long item into two short lines, like a narrow column. Now each item uses the full width of the list and only wraps when it truly runs out of room. Antique Garden and Riverview only. */
+.tb-cabin-row--list .tb-features li {
+  text-wrap: pretty; /* CHANGED: normal wrapping that avoids a single word alone on the last line, no more splitting each item into two even short lines (was balance) */
+}
