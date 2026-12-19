@@ -2887,3 +2887,17 @@ html {
   text-decoration: underline; /* ADDED: still looks like a link */
   text-underline-offset: 3px; /* ADDED: a little air under the line */
 }
+
+/* RIVERVIEW STACKED PHOTOS: SAME HEIGHT AS THE WORDS (added 19 Dec 2026)
+   The first Riverview photo is tall, so on laptops the two photos are held inside their half of the words' height (cropped, not stretched), the same as Antique Garden. */
+@media (min-width: 900px) {
+  .tb-cabin-photos--fit .tb-cabin-photo {
+    position: relative; /* ADDED: the photo is placed inside its own half */
+  }
+  .tb-cabin-photos--fit .tb-cabin-photo img {
+    position: absolute; /* ADDED: the photo no longer makes its half taller */
+    inset: 0; /* ADDED: fills its half exactly */
+    width: 100%; /* ADDED: full width of the half */
+    height: 100%; /* ADDED: full height of the half, cropped to fit */
+  }
+}
