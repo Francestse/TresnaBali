@@ -2921,3 +2921,12 @@ html {
 .tb-inclusions-title {
   white-space: nowrap; /* ADDED: the inclusions title stays on one line */
 }
+
+/* INCLUSIONS ROW PLACEMENT (added 19 Dec 2026)
+   The bathroom photo and the inclusions title start at the same height, with more space above them, so the title is no longer jammed under the photos above it. */
+@media (min-width: 900px) {
+  .tb-cabin-row--list {
+    align-items: start; /* CHANGED: the photo and the title share the same top line (they were centred, so the photo sat lower) */
+    margin-top: calc(48 * var(--u)); /* ADDED: clear space between the stacked photos above and this row */ /* SCALED: shrinks with the text size */
+  }
+}
