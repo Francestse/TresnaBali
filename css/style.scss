@@ -2936,3 +2936,13 @@ html {
 .tb-cabin-row--list .tb-features li {
   font-size: calc(var(--fs-body) * 0.8); /* CHANGED: 80% of the normal list size, so it is smaller than before (on laptops the 80%-of-title size was the same as the old size) */ /* SCALED: grows and shrinks with the screen like the other text */
 }
+
+
+/* ANTIQUE GARDEN NOTE UNDER THE INCLUSIONS (added 19 Dec 2026)
+   The village-sounds note sits under the list, lined up with the list's left edge, smaller than the list text. */
+.tb-inclusions-note {
+  font-size: calc(var(--fs-body) * 0.8 * 0.85); /* ADDED: smaller than the inclusions list text */ /* SCALED: grows and shrinks with the screen */
+  line-height: 1.6; /* ADDED: easy to read at the small size */
+  margin: calc(20 * var(--u)) 0 0; /* ADDED: a clear gap under the list, none at the sides so it lines up with the list */ /* SCALED: shrinks with the text size */
+  max-width: none; /* ADDED: uses the full width of the list column */
+}
