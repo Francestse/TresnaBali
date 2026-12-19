@@ -2888,16 +2888,24 @@ html {
   text-underline-offset: 3px; /* ADDED: a little air under the line */
 }
 
-/* RIVERVIEW STACKED PHOTOS: SAME HEIGHT AS THE WORDS (added 19 Dec 2026)
-   The first Riverview photo is tall, so on laptops the two photos are held inside their half of the words' height (cropped, not stretched), the same as Antique Garden. */
+/* RIVERVIEW STACKED PHOTOS: NATURAL SHAPE (changed 19 Dec 2026)
+   The two photos keep their own wide 3:2 shape, so they are no longer squashed to the height of the words. The words sit in the middle beside them. */
 @media (min-width: 900px) {
-  .tb-cabin-photos--fit .tb-cabin-photo {
-    position: relative; /* ADDED: the photo is placed inside its own half */
+  .tb-cabin-row--centre {
+    align-items: center; /* CHANGED: the words are centred beside the two photos */
+  }
+  .tb-cabin-photos--fit {
+    display: flex; /* CHANGED: a plain stack, the photos are not forced into two equal rows */
+    flex-direction: column; /* CHANGED: top and bottom */
   }
   .tb-cabin-photos--fit .tb-cabin-photo img {
-    position: absolute; /* ADDED: the photo no longer makes its half taller */
-    inset: 0; /* ADDED: fills its half exactly */
-    width: 100%; /* ADDED: full width of the half */
-    height: 100%; /* ADDED: full height of the half, cropped to fit */
+    height: auto; /* CHANGED: the photo keeps its own shape */
+    aspect-ratio: 3 / 2; /* ADDED: the same shape as the Antique Garden photos */
+    object-fit: cover; /* ADDED: cropped, not squashed, if the shape differs */
   }
+}
+
+/* RIVERVIEW BATHROOM PHOTO IS SQUARE (added 19 Dec 2026) */
+.tb-cabin-row--list .tb-cabin-photo img {
+  max-height: none; /* ADDED: the square bathroom photo is not capped */
 }
