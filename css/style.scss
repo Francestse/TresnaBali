@@ -2909,3 +2909,15 @@ html {
 .tb-cabin-row--list .tb-cabin-photo img {
   max-height: none; /* ADDED: the square bathroom photo is not capped */
 }
+
+
+/* INCLUSIONS TITLES (added 19 Dec 2026): smaller than the cabin names */
+.tb-inclusions-title {
+  font-size: calc(26px * var(--u)); /* ADDED: a smaller title than the cabin name */ /* SCALED: shrinks with the text size */
+  line-height: 1.2; /* ADDED: tight lines */
+  margin: 0 0 calc(12 * var(--u)); /* ADDED: a small gap above the list */ /* SCALED: shrinks with the text size */
+}
+
+.tb-inclusions-title {
+  white-space: nowrap; /* ADDED: the inclusions title stays on one line */
+}
