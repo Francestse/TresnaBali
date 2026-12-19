@@ -2934,5 +2934,5 @@ html {
 /* INCLUSIONS LIST TEXT: 80% OF THE TITLE SIZE (added 19 Dec 2026)
    The inclusions title is 26px (scaled). The list words under it are 80% of that. Antique Garden and Riverview only. */
 .tb-cabin-row--list .tb-features li {
-  font-size: calc(26 * var(--u) * 0.8); /* CHANGED: 80% of the inclusions title size (was the larger list size) */ /* SCALED: shrinks with the text size */
+  font-size: calc(var(--fs-body) * 0.8); /* CHANGED: 80% of the normal list size, so it is smaller than before (on laptops the 80%-of-title size was the same as the old size) */ /* SCALED: grows and shrinks with the screen like the other text */
 }
