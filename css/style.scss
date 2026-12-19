@@ -2952,3 +2952,16 @@ html {
 .tb-cabin-row--list .tb-features li {
   text-wrap: pretty; /* CHANGED: normal wrapping that avoids a single word alone on the last line, no more splitting each item into two even short lines (was balance) */
 }
+
+
+/* RIVER VALLEY VIEW: ONE TALL LEAD PHOTO BESIDE THE WORDS (added 19 Dec 2026)
+   The carved doorway photo keeps its own tall shape, never taller than the screen, with the words centred beside it. */
+@media (min-width: 900px) {
+  .tb-cabin-photos--portrait .tb-cabin-photo img {
+    aspect-ratio: auto; /* ADDED: the tall photo keeps its own shape, not the wide 3:2 shape */
+    width: auto; /* ADDED: narrower than the column if the screen height needs it, so nothing is cropped */
+    max-width: 100%; /* ADDED: never wider than its column */
+    max-height: 85vh; /* ADDED: never taller than the screen */
+    margin: 0 auto; /* ADDED: centred in the right half */
+  }
+}
