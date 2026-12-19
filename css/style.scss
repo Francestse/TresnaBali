@@ -2863,3 +2863,27 @@ html {
     ); /* CHANGED: the same shade and the same fade as before, centred on the words and moved left; it reaches nothing on the right of the words */ /* SCALED: shrinks with the text size */
   }
 }
+
+
+/* RIVERVIEW STORY: ADI'S PHOTO BESIDE THE STORY OF HOW THE CABIN WAS BUILT (added 19 Dec 2026)
+   Photo on the left and words on the right on laptops. On phones and tablets the photo comes first and the words fall underneath. */
+.tb-cabin-row--story .tb-cabin-photo img {
+  height: auto; /* ADDED: Adi's photo keeps its own tall shape, so he and the roof are not cut off */
+}
+@media (min-width: 900px) {
+  .tb-cabin-row--story {
+    align-items: center; /* ADDED: the words are centred beside the tall photo */
+  }
+  .tb-cabin-row--story .tb-cabin-photo { order: -1; } /* ADDED: the photo is on the left here, the other way round from Antique Garden */
+  .tb-cabin-row--story .tb-cabin-photo img {
+    height: auto; /* ADDED: keeps the photo's own shape */
+    max-height: 85vh; /* ADDED: the tall photo never taller than the screen */
+    object-position: 50% 40%; /* ADDED: keeps Adi in the frame if it is ever cropped */
+  }
+}
+
+.tb-cabin-row--story .tb-cabin-text a {
+  color: var(--forest); /* ADDED: the book link is forest green, not the browser's default blue */
+  text-decoration: underline; /* ADDED: still looks like a link */
+  text-underline-offset: 3px; /* ADDED: a little air under the line */
+}
