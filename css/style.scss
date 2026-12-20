@@ -2976,3 +2976,53 @@ html {
   width: 200px; /* ADDED: the size TripAdvisor draws the badge */
   height: auto; /* ADDED: keeps the badge's own shape */
 }
+
+
+/* TRIPADVISOR SECTION: SAME ELEGANT DESIGN AS THE REST OF THE SITE (added 20 Dec 2026)
+   The grey frame is gone. The badge and the review box sit in a tidy left column, the reviews in a calm column beside them,
+   with the same side margins and the same generous space above and below as the other sections. */
+section#tripadvisor {
+  border: 0; /* CHANGED: no grey frame around the section */
+  padding: calc(96 * var(--u)) max(5vw, calc((100% - 1200px) / 2)); /* ADDED: the same space above and below, and the same side margins, as the other wide sections */
+}
+section#tripadvisor .wrapper {
+  padding: 0; /* CHANGED: the wrapper had 80px of its own padding, which pushed everything in from the page's left edge */
+  width: 100%; /* CHANGED: fits the section padding instead of a fixed 1200px */
+  display: flex; /* ADDED: badge and review box on the left, reviews on the right */
+  align-items: flex-start; /* ADDED: both columns start on the same top line */
+  gap: calc(64 * var(--u)); /* ADDED: the space between the two columns scales like the other gaps */
+}
+section#tripadvisor .tripadvisor-summary {
+  width: 240px; /* CHANGED: the same width as the TripAdvisor review box, so the badge and box line up */
+  flex: none; /* ADDED: the left column never shrinks */
+  padding: 0; /* CHANGED: no extra padding, the section padding does the work */
+  align-items: center; /* ADDED: the badge sits centred above the review box */
+}
+section#tripadvisor div#tripadvisor-reviews {
+  width: auto; /* CHANGED: the reviews take the rest of the row */
+  flex: 1; /* ADDED: fills the space beside the left column */
+  max-width: 720px; /* ADDED: a comfortable reading width */
+  padding: 0; /* CHANGED: no extra padding */
+}
+section#tripadvisor .tb-ta-badge img {
+  width: 180px; /* CHANGED: a more refined size than the full 200px */
+  mix-blend-mode: multiply; /* ADDED: the badge's white box melts into the cream page */
+  margin: 0 auto; /* ADDED: centred above the review box */
+}
+@media (max-width: 899px) {
+  section#tripadvisor .wrapper {
+    flex-direction: column; /* ADDED: on tablets and phones the badge and box come first, the reviews underneath */
+    gap: calc(40 * var(--u)); /* ADDED: scaled gap */
+  }
+  section#tripadvisor .tripadvisor-summary,
+  section#tripadvisor div#tripadvisor-reviews {
+    width: 100%; /* ADDED: full width on small screens */
+    max-width: 100%;
+  }
+  section#tripadvisor .tripadvisor-summary {
+    align-items: flex-start; /* ADDED: left-aligned like the other sections on small screens */
+  }
+  section#tripadvisor .tb-ta-badge img {
+    margin: 0; /* ADDED: left-aligned on small screens */
+  }
+}
