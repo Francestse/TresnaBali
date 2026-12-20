@@ -2965,3 +2965,14 @@ html {
     margin: 0 auto; /* ADDED: centred in the right half */
   }
 }
+
+
+/* TRIPADVISOR TRAVELERS' CHOICE BADGE (added 20 Dec 2026): a plain image above the review box, so nothing can sit on top of it */
+.tb-ta-badge {
+  margin: 0 0 16px; /* ADDED: air between the badge and the TripAdvisor review box */
+}
+.tb-ta-badge img {
+  display: block; /* ADDED: no stray gap under the picture */
+  width: 200px; /* ADDED: the size TripAdvisor draws the badge */
+  height: auto; /* ADDED: keeps the badge's own shape */
+}
