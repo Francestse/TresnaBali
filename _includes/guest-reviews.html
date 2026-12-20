@@ -1,0 +1,34 @@
+<!-- GUEST REVIEWS (added 20 Dec 2026): the TripAdvisor reviews, one at a time, on the dark "What Guests Say" background. Used on the home page and the Cooking School page. Reviews come from the _reviews folder. -->
+<section class="tb-testimonials tb-guest-reviews">
+  <div class="tb-section-head">
+    <div class="tb-eyebrow center">What Guests Say</div>
+    <h2>
+      TripAdvisor Travellers' Choice.<br>
+      <em>Every year.</em>
+    </h2>
+  </div>
+  <div class="tb-guest-slides">
+    {% assign guest_reviews = site.reviews | reverse %}
+    {% for r in guest_reviews %}
+    <div class="tb-guest-slide{% if forloop.first %} is-on{% endif %}">
+      <div class="tb-stars">★★★★★</div>
+      <p class="tb-guest-title">“{{ r.title }}”</p>
+      <p class="tb-guest-text">{{ r.content | markdownify | strip_html | strip_newlines | truncatewords: 40 }}</p>
+      <p class="tb-testi-name">{{ r.username }}</p>
+      <p class="tb-testi-role">{{ r.location }}</p>
+      <a class="tb-guest-more" href="https:{{ r.permalink }}" target="_blank" rel="noopener noreferrer">Read on TripAdvisor</a>
+    </div>
+    {% endfor %}
+    <div class="tb-guest-dots">{% for r in guest_reviews %}<button type="button" aria-label="Review {{ forloop.index }}"{% if forloop.first %} class="is-on"{% endif %}></button>{% endfor %}</div>
+    <div class="tb-guest-nav"><button type="button" data-dir="-1">Previous</button><button type="button" data-dir="1">Next</button></div>
+  </div>
+  <script>
+  (function(){
+    var box=document.currentScript.parentNode,
+        s=box.querySelectorAll('.tb-guest-slide'), d=box.querySelectorAll('.tb-guest-dots button'), i=0;
+    function go(n){ i=(n+s.length)%s.length; s.forEach(function(x,k){x.classList.toggle('is-on',k===i)}); d.forEach(function(x,k){x.classList.toggle('is-on',k===i)}); }
+    d.forEach(function(b,k){b.addEventListener('click',function(){go(k)})});
+    box.querySelectorAll('.tb-guest-nav button').forEach(function(b){b.addEventListener('click',function(){go(i+parseInt(b.dataset.dir,10))})});
+  })();
+  </script>
+</section>

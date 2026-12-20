@@ -245,7 +245,7 @@ bodyId: landing-page
 
 </section>
 
-{% include tripadvisor.html %}
+<!-- REMOVED 20 Dec 2026: the old TripAdvisor review block; the reviews now live in the What Guests Say section below -->
 
 <!-- CABINS -->
 <section id="tb-cabins" class="tb-cabins">
@@ -341,42 +341,8 @@ bodyId: landing-page
 </section>
 
 <!-- TESTIMONIALS -->
-<section class="tb-testimonials">
-
-  <div class="tb-section-head">
-    <div class="tb-eyebrow center">What Guests Say</div>
-    <h2>
-      TripAdvisor Travellers' Choice.<br>
-      <em>Every year.</em>
-    </h2>
-  </div>
-
-  <div class="tb-testi-grid">
-
-    <div class="tb-testi-card">
-      <div class="tb-stars">★★★★★</div>
-      <blockquote>“Tresna Bali is hands down one of my favourite things to do in Bali.”</blockquote>
-      <p class="tb-testi-name">Verified Guest</p>
-      <p class="tb-testi-role">Cookly Reviews</p>
-    </div>
-
-    <div class="tb-testi-card">
-      <div class="tb-stars">★★★★★</div>
-      <blockquote>“I left with a happy heart, a full stomach, and memories that will last a lifetime.”</blockquote>
-      <p class="tb-testi-name">Verified Guest</p>
-      <p class="tb-testi-role">TripAdvisor 2024</p>
-    </div>
-
-    <div class="tb-testi-card">
-      <div class="tb-stars">★★★★★</div>
-      <blockquote>“We'll be back — this time to stay.”</blockquote>
-      <p class="tb-testi-name">Danielle J.</p>
-      <p class="tb-testi-role">Los Angeles, USA</p>
-    </div>
-
-  </div>
-
-</section>
+<!-- CHANGED 20 Dec 2026: the three quote cards are replaced by the TripAdvisor reviews, one at a time, with the reviewers' names (the "Verified Guest" labels are gone) -->
+{% include guest-reviews.html %}
 
 <!-- COOKING SCHOOL QUOTE PHOTO -->
 <div class="tb-cooking-quote-photo"> <!-- CHANGED: was tb-cooking-body, whose side padding kept this photo box from running edge to edge -->

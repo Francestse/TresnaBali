@@ -3026,3 +3026,56 @@ section#tripadvisor .tb-ta-badge img {
     margin: 0; /* ADDED: left-aligned on small screens */
   }
 }
+
+
+/* GUEST REVIEWS: THE TRIPADVISOR REVIEWS ONE AT A TIME ON THE DARK BACKGROUND (added 20 Dec 2026) */
+.tb-guest-slides { max-width: 860px; margin: 0 auto; text-align: center; } /* ADDED: one centred column */
+.tb-guest-slide { display: none; } /* ADDED: only one review shows at a time */
+.tb-guest-slide.is-on { display: block; } /* ADDED: the review on show */
+.tb-guest-slide .tb-stars { margin-bottom: calc(28 * var(--u)); } /* ADDED: scaled gap under the stars */
+.tb-guest-title {
+  margin: 0 auto calc(26 * var(--u)); /* ADDED: scaled gap under the big quote */
+  max-width: 20em; /* ADDED: keeps the quote to two calm lines */
+  font-size: calc(var(--fs-body) * 1.9); /* ADDED: the big quote, in proportion to the body text */
+  line-height: 1.25;
+  font-style: italic;
+  color: #fff;
+}
+.tb-guest-text {
+  margin: 0 auto calc(30 * var(--u)); /* ADDED: scaled gap before the name */
+  max-width: 38em; /* ADDED: a comfortable reading width */
+  font-size: var(--fs-quote); /* ADDED: the same size as the other quotes */
+  line-height: 1.7;
+  color: rgba(255,255,255,0.6); /* ADDED: soft, so the big quote leads */
+}
+.tb-guest-more {
+  display: inline-block;
+  margin-top: calc(18 * var(--u)); /* ADDED: scaled gap above the link */
+  font-family: var(--font-ui);
+  font-size: var(--fs-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.55);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+  padding-bottom: 2px;
+}
+.tb-guest-more:hover { color: #fff; border-color: rgba(255,255,255,0.6); }
+.tb-guest-dots { display: flex; justify-content: center; gap: 14px; margin-top: calc(44 * var(--u)); } /* ADDED: the row of dots, one per review */
+.tb-guest-dots button { width: 9px; height: 9px; border: 0; border-radius: 50%; padding: 0; background: rgba(255,255,255,0.22); cursor: pointer; } /* ADDED: a quiet dot */
+.tb-guest-dots button.is-on { background: var(--gold); } /* ADDED: the review on show */
+.tb-guest-nav { display: flex; justify-content: center; gap: 28px; margin-top: calc(26 * var(--u)); } /* ADDED: Previous and Next */
+.tb-guest-nav button {
+  background: none;
+  border: 0;
+  color: rgba(255,255,255,0.55);
+  font-family: var(--font-ui);
+  font-size: var(--fs-label);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.tb-guest-nav button:hover { color: #fff; }
+@media (max-width: 640px) {
+  .tb-guest-title { font-size: calc(var(--fs-body) * 1.5); } /* ADDED: a smaller big quote on phones */
+}
