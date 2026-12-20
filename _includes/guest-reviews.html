@@ -9,6 +9,7 @@
   </div>
   <div class="tb-guest-slides">
     {% assign guest_reviews = site.reviews | reverse %}
+    <div class="tb-guest-stage"> <!-- ADDED: all reviews sit in the same spot, so the dots and the buttons never jump when the review changes -->
     {% for r in guest_reviews %}
     <div class="tb-guest-slide{% if forloop.first %} is-on{% endif %}">
       <div class="tb-stars">★★★★★</div>
@@ -19,6 +20,7 @@
       <a class="tb-guest-more" href="https:{{ r.permalink }}" target="_blank" rel="noopener noreferrer">Read on TripAdvisor</a>
     </div>
     {% endfor %}
+    </div> <!-- ADDED: end of the stage -->
     <div class="tb-guest-dots">{% for r in guest_reviews %}<button type="button" aria-label="Review {{ forloop.index }}"{% if forloop.first %} class="is-on"{% endif %}></button>{% endfor %}</div>
     <div class="tb-guest-nav"><button type="button" data-dir="-1">Previous</button><button type="button" data-dir="1">Next</button></div>
   </div>

@@ -3030,8 +3030,9 @@ section#tripadvisor .tb-ta-badge img {
 
 /* GUEST REVIEWS: THE TRIPADVISOR REVIEWS ONE AT A TIME ON THE DARK BACKGROUND (added 20 Dec 2026) */
 .tb-guest-slides { max-width: 860px; margin: 0 auto; text-align: center; } /* ADDED: one centred column */
-.tb-guest-slide { display: none; } /* ADDED: only one review shows at a time */
-.tb-guest-slide.is-on { display: block; } /* ADDED: the review on show */
+.tb-guest-stage { display: grid; } /* ADDED: every review sits in the same cell, so the stage is as tall as the longest review and nothing jumps */
+.tb-guest-slide { grid-area: 1 / 1; visibility: hidden; } /* CHANGED: reviews stack in one cell, only the chosen one is visible (was display: none) */
+.tb-guest-slide.is-on { visibility: visible; } /* CHANGED: the review on show */
 .tb-guest-slide .tb-stars { margin-bottom: calc(28 * var(--u)); } /* ADDED: scaled gap under the stars */
 .tb-guest-title {
   margin: 0 auto calc(26 * var(--u)); /* ADDED: scaled gap under the big quote */
