@@ -92,7 +92,7 @@
   <!-- Structured data (the facts Google and AI search read): the business on every page, then only what each page really shows -->
   {% include schema-business.html %}
   {% if page.url == "/cabins/" %}{% include schema-cabins.html %}{% endif %}
-  {% if page.url == "/" or page.url == "/cooking-school/" or page.url == "/cookingclass/" or page.url == "/cookingclass.html" %}{% include schema-cooking-class.html %}{% endif %}
+  {% if page.url == "/" or page.url == "/cooking-school/" %}{% include schema-cooking-class.html %}{% endif %}
   {% if page.url == "/cooking-school/" %}{% include schema-faq.html %}{% endif %}
 
   <!-- Google tag (gtag.js) - Google Analytics Frances fixed on March 31, 2026 with Chat-->
