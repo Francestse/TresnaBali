@@ -5,8 +5,9 @@
 
   <!-- Meta Data -->
   <meta charset="utf-8" />
-  <meta name="description" content="{{page.description}}" />
-  <meta name="author" content="{{page.author}}" />
+  <meta name="description" content="{{ page.description | default: site.description | strip | escape }}" /> <!-- CHANGED: a page with no description now uses the site description instead of leaving it empty -->
+  <meta name="author" content="Tresna Bali Cabins &amp; Cooking School" /> <!-- CHANGED: was empty on every page -->
+  <meta name="robots" content="max-image-preview:large" /> <!-- ADDED: lets Google show your large photos in search results -->
 
   <!-- Pinterest Domain Verify -->
   <meta name="p:domain_verify" content="485cad706d7a50cfe43b8e9ae95ea4a4"/>
@@ -17,9 +18,16 @@
     content="width=device-width, initial-scale=1, shrink-to-fit=no"
   />
 
+  <!-- ADDED: opens the connections to the font and icon servers early, so text and icons appear sooner -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+
   {% if page.url == "/" %}<link rel="preload" as="image" href="/images/homeClaude/HERO-Tresna-Bali-Cabins-bali-jungle-sunrise-mount-agung-tresna-bali.webp" fetchpriority="high" />{% endif %} <!-- ADDED: starts loading the hero photo first, home page only -->
 
   {% if page.url == "/cooking-school/" %}<link rel="preload" as="image" href="/images/cooking-school/adi-organic-garden-cooking-school-ubud-mobile-611w.webp" media="(max-width: 768px)" fetchpriority="high" /><link rel="preload" as="image" href="/images/cooking-school/adi-organic-garden-cooking-school-ubud-1280w.webp" imagesrcset="/images/cooking-school/adi-organic-garden-cooking-school-ubud-800w.webp 800w, /images/cooking-school/adi-organic-garden-cooking-school-ubud-1280w.webp 1280w" imagesizes="100vw" media="(min-width: 769px)" fetchpriority="high" />{% endif %} <!-- ADDED: starts loading the Cooking School top photo first, on that page only -->
+
+  {% if page.url == "/cabins/" %}<link rel="preload" as="image" href="/images/homeClaude/balinese-villa-aerial-teak-cabin-infinity-pool-palm-trees-tresna-bali-ubud-1920w.webp" imagesrcset="/images/homeClaude/balinese-villa-aerial-teak-cabin-infinity-pool-palm-trees-tresna-bali-ubud-800w.webp 800w, /images/homeClaude/balinese-villa-aerial-teak-cabin-infinity-pool-palm-trees-tresna-bali-ubud-1280w.webp 1280w, /images/homeClaude/balinese-villa-aerial-teak-cabin-infinity-pool-palm-trees-tresna-bali-ubud-1920w.webp 1920w" imagesizes="100vw" fetchpriority="high" />{% endif %} <!-- ADDED: starts loading the Cabins top photo first, on that page only -->
 
   <!-- Vendor CSS -->
   <link rel="stylesheet" href="/css/normalize.css" />
@@ -63,148 +71,29 @@
   name="keywords"
   content="bali villa, bali hotel, ubud villa, bali cooking class, ubud cooking class, balinese cooking class, authentic balinese cooking class, luxury cooking class bali, private cooking class bali, ubud food experience, bali culinary experience, bali cooking school"
   />
-  <meta property="og:title" content="Tresna Bali Cabins &amp; Cooking School" /> <!-- CHANGED: was "Tresna Bali Cooking School"; this is the name shown when a page is shared -->
-  <meta
-    property="og:site_name"
-    content="Tresna Bali Cooking School & Retreats"
-  />
-  <meta property="og:url" content="https://tresnabali.com/" />
-  <meta
-    property="og:description"
-    content="Learn authentic Balinese recipes at our Ubud, Bali Cooking Class!"
-  />
+  {% assign tb_url = "https://tresnabali.com" | append: page.url | replace: "index.html", "" %}
+  {% if page.url contains "cooking" %}{% assign tb_share = "/images/social/tresna-bali-cooking-school-feast-ubud-share-1200x630.jpg" %}{% assign tb_share_alt = "A Balinese feast of satay, urap and curry prepared at Tresna Bali Cooking School in Ubud" %}{% else %}{% assign tb_share = "/images/social/tresna-bali-cabins-infinity-pool-ubud-share-1200x630.jpg" %}{% assign tb_share_alt = "A hand-built teak cabin beside the infinity pool among coconut palms at Tresna Bali, Ubud" %}{% endif %}
+  <!-- CHANGED: the share card (Facebook, WhatsApp, LinkedIn, X) now gives each page its own title, description, address and a real photo; before, every page said it was the home page and used old photos, one of which no longer exists -->
+  <meta property="og:title" content="{{ page.title | escape }}" />
+  <meta property="og:site_name" content="Tresna Bali Cabins &amp; Cooking School" />
+  <meta property="og:url" content="{{ tb_url }}" />
+  <meta property="og:description" content="{{ page.description | default: site.description | strip | escape }}" />
   <meta property="og:type" content="website" />
-  <meta
-    property="og:image"
-    content="https://tresnabali.com/images/tresna-kitchen-1.jpg"
-  />
-  <meta
-    property="og:image"
-    content="https://tresnabali.com/images/tresna-garden-1.jpg"
-  />
-  <meta
-    property="og:image"
-    content="https://tresnabali.com/images/feast-2.jpg"
-  />
-  <meta
-    property="og:image"
-    content="https://tresnabali.com/images/tresna-garden-2.jpg"
-  />
-  <!-- Structured Data: LocalBusiness + CookingClass + FAQ -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "LocalBusiness",
-        "@id": "https://tresnabali.com/#localbusiness",
-        "name": "Tresna Bali Cooking School",
-        "url": "https://tresnabali.com/",
-        "image": "https://tresnabali.com/images/tresna-kitchen-1.jpg",
-        "description": "Learn authentic Balinese recipes at our Ubud Bali Cooking Class.",
-        "telephone": "",
-        "priceRange": "$$",
-        "address": {
-          "@type": "PostalAddress",
-          "addressCountry": "ID",
-          "addressRegion": "Bali",
-          "addressLocality": "Ubud"
-        },
-        "sameAs": [
-          "https://www.instagram.com/tresnabali/"
-        ]
-      },
-      {
-        "@type": "Course",
-        "@id": "https://tresnabali.com/#cookingclass",
-        "name": "Balinese Cooking Class at Tresna Bali Cooking School",
-        "description": "A hands-on Balinese cooking class in Ubud featuring organic ingredient picking, traditional spice pastes, and a ceremonial feast. Vegan option available.",
-        "provider": {
-          "@id": "https://tresnabali.com/#localbusiness"
-        },
-        "inLanguage": "en",
-        "offers": {
-          "@type": "Offer",
-          "priceCurrency": "USD",
-          "price": "62",
-          "priceValidUntil": "2026-03-31",
-          "url": "https://tresnabali.as.me/schedule.php",
-          "availability": "https://schema.org/InStock"
-}
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://tresnabali.com/#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Do I need cooking experience?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Our class is designed for all levels. It’s hands-on, step-by-step, and you’ll be guided through everything."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How long is the cooking class?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Plan for approximately 4–5 hours, including picking ingredients, cooking, and enjoying the feast together."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How many people are in each class?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Our classes are intimate — maximum 8 participants per class, and only 3 classes per week."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Do you offer a vegan option?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. We offer a Pure-Plant Vegan Balinese menu. Please select the vegan option when booking."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What is included?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "You’ll pick organic ingredients from our riverside garden, learn traditional Balinese techniques, cook a ceremonial feast of authentic dishes, and enjoy the meal together at the end."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Where are you located?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "We’re located near Ubud, Bali. After booking, you’ll receive full directions and details."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Do I need to book in advance?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes — we strongly recommend booking ahead because classes are small and often fill up."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can you accommodate allergies?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Please message us before booking if you have allergies or dietary needs. We’ll do our best to accommodate."
-            }
-          }
-        ]
-      }
-    ]
-  }
-  </script> <!-- ADDED: this closing tag was missing, so the analytics loader below never ran -->
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:image" content="https://tresnabali.com{{ tb_share }}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="{{ tb_share_alt }}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{{ page.title | escape }}" />
+  <meta name="twitter:description" content="{{ page.description | default: site.description | strip | escape }}" />
+  <meta name="twitter:image" content="https://tresnabali.com{{ tb_share }}" />
+
+  <!-- Structured data (the facts Google and AI search read): the business on every page, then only what each page really shows -->
+  {% include schema-business.html %}
+  {% if page.url == "/cabins/" %}{% include schema-cabins.html %}{% endif %}
+  {% if page.url == "/" or page.url == "/cooking-school/" or page.url == "/cookingclass/" or page.url == "/cookingclass.html" %}{% include schema-cooking-class.html %}{% endif %}
+  {% if page.url == "/cooking-school/" %}{% include schema-faq.html %}{% endif %}
 
   <!-- Google tag (gtag.js) - Google Analytics Frances fixed on March 31, 2026 with Chat-->
   <script>

@@ -1,0 +1,12 @@
+---
+layout: null
+sitemap: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+{% comment %} ADDED: a list of the pages for Google to find. Only the pages you want people to land on are here. Add a new page by copying one block. {% endcomment %}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://tresnabali.com/</loc></url>
+  <url><loc>https://tresnabali.com/cabins/</loc></url>
+  <url><loc>https://tresnabali.com/cooking-school/</loc></url>
+  <url><loc>https://tresnabali.com/cookingclass.html</loc></url>
+</urlset>

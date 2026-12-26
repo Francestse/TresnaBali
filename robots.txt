@@ -1,0 +1,21 @@
+# ADDED: tells search engines and AI search tools they are welcome, and where the page list is
+User-agent: *
+Allow: /
+
+# AI search and assistants (allowed on purpose, so Tresna Bali can be found and recommended)
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://tresnabali.com/sitemap.xml
