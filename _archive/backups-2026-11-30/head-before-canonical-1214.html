@@ -1,0 +1,227 @@
+
+<head>
+  <title>{{ page.title | escape }}</title> <!-- CHANGED: the & in "Cabins & Cooking School" is now written correctly in page titles -->
+  <link rel="canonical" href="https://tresnabali.com/" />
+
+  <!-- Meta Data -->
+  <meta charset="utf-8" />
+  <meta name="description" content="{{page.description}}" />
+  <meta name="author" content="{{page.author}}" />
+
+  <!-- Pinterest Domain Verify -->
+  <meta name="p:domain_verify" content="485cad706d7a50cfe43b8e9ae95ea4a4"/>
+
+  <!-- Mobile specific Meta -->
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, shrink-to-fit=no"
+  />
+
+  {% if page.url == "/" %}<link rel="preload" as="image" href="/images/homeClaude/HERO-Tresna-Bali-Cabins-bali-jungle-sunrise-mount-agung-tresna-bali.webp" fetchpriority="high" />{% endif %} <!-- ADDED: starts loading the hero photo first, home page only -->
+
+  {% if page.url == "/cooking-school/" %}<link rel="preload" as="image" href="/images/cooking-school/adi-organic-garden-cooking-school-ubud-mobile-611w.webp" media="(max-width: 768px)" fetchpriority="high" /><link rel="preload" as="image" href="/images/cooking-school/adi-organic-garden-cooking-school-ubud-1280w.webp" imagesrcset="/images/cooking-school/adi-organic-garden-cooking-school-ubud-800w.webp 800w, /images/cooking-school/adi-organic-garden-cooking-school-ubud-1280w.webp 1280w" imagesizes="100vw" media="(min-width: 769px)" fetchpriority="high" />{% endif %} <!-- ADDED: starts loading the Cooking School top photo first, on that page only -->
+
+  <!-- Vendor CSS -->
+  <link rel="stylesheet" href="/css/normalize.css" />
+  <link rel="stylesheet" href="/css/owl.carousel.min.css" />
+  <link rel="stylesheet" href="/css/owl.theme.default.min.css" />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Allison&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=DM+Serif+Display:ital@0;1&family=Inter:wght@600&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet"> <!-- CHANGED: now loads the new site fonts: DM Serif Display (headings), Lora (paragraphs and quotes), DM Sans (lists, buttons, labels). Allison is the logo script, and Inter 600 stays only for the small line under the logo -->
+
+  <!-- Font Awesome -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css"
+  />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/css/style.css" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="/images/favicon.ico" />
+  <link
+    rel="apple-touch-icon"
+    sizes="180x180"
+    href="/images/apple-touch-icon.png"
+  />
+  <link
+    rel="icon"
+    type="image/png"
+    sizes="32x32"
+    href="/images/favicon-32x32.png"
+  />
+  <link
+    rel="icon"
+    type="image/png"
+    sizes="16x16"
+    href="/images/favicon-16x16.png"
+  />
+
+  <!-- Meta Card for external sites -->
+  <meta
+  name="keywords"
+  content="bali villa, bali hotel, ubud villa, bali cooking class, ubud cooking class, balinese cooking class, authentic balinese cooking class, luxury cooking class bali, private cooking class bali, ubud food experience, bali culinary experience, bali cooking school"
+  />
+  <meta property="og:title" content="Tresna Bali Cabins &amp; Cooking School" /> <!-- CHANGED: was "Tresna Bali Cooking School"; this is the name shown when a page is shared -->
+  <meta
+    property="og:site_name"
+    content="Tresna Bali Cooking School & Retreats"
+  />
+  <meta property="og:url" content="https://tresnabali.com/" />
+  <meta
+    property="og:description"
+    content="Learn authentic Balinese recipes at our Ubud, Bali Cooking Class!"
+  />
+  <meta property="og:type" content="website" />
+  <meta
+    property="og:image"
+    content="https://tresnabali.com/images/tresna-kitchen-1.jpg"
+  />
+  <meta
+    property="og:image"
+    content="https://tresnabali.com/images/tresna-garden-1.jpg"
+  />
+  <meta
+    property="og:image"
+    content="https://tresnabali.com/images/feast-2.jpg"
+  />
+  <meta
+    property="og:image"
+    content="https://tresnabali.com/images/tresna-garden-2.jpg"
+  />
+  <!-- Structured Data: LocalBusiness + CookingClass + FAQ -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "LocalBusiness",
+        "@id": "https://tresnabali.com/#localbusiness",
+        "name": "Tresna Bali Cooking School",
+        "url": "https://tresnabali.com/",
+        "image": "https://tresnabali.com/images/tresna-kitchen-1.jpg",
+        "description": "Learn authentic Balinese recipes at our Ubud Bali Cooking Class.",
+        "telephone": "",
+        "priceRange": "$$",
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "ID",
+          "addressRegion": "Bali",
+          "addressLocality": "Ubud"
+        },
+        "sameAs": [
+          "https://www.instagram.com/tresnabali/"
+        ]
+      },
+      {
+        "@type": "Course",
+        "@id": "https://tresnabali.com/#cookingclass",
+        "name": "Balinese Cooking Class at Tresna Bali Cooking School",
+        "description": "A hands-on Balinese cooking class in Ubud featuring organic ingredient picking, traditional spice pastes, and a ceremonial feast. Vegan option available.",
+        "provider": {
+          "@id": "https://tresnabali.com/#localbusiness"
+        },
+        "inLanguage": "en",
+        "offers": {
+          "@type": "Offer",
+          "priceCurrency": "USD",
+          "price": "62",
+          "priceValidUntil": "2026-03-31",
+          "url": "https://tresnabali.as.me/schedule.php",
+          "availability": "https://schema.org/InStock"
+}
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://tresnabali.com/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do I need cooking experience?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Our class is designed for all levels. It’s hands-on, step-by-step, and you’ll be guided through everything."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long is the cooking class?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Plan for approximately 4–5 hours, including picking ingredients, cooking, and enjoying the feast together."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How many people are in each class?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Our classes are intimate — maximum 8 participants per class, and only 3 classes per week."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you offer a vegan option?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. We offer a Pure-Plant Vegan Balinese menu. Please select the vegan option when booking."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is included?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You’ll pick organic ingredients from our riverside garden, learn traditional Balinese techniques, cook a ceremonial feast of authentic dishes, and enjoy the meal together at the end."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where are you located?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "We’re located near Ubud, Bali. After booking, you’ll receive full directions and details."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need to book in advance?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes — we strongly recommend booking ahead because classes are small and often fill up."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can you accommodate allergies?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Please message us before booking if you have allergies or dietary needs. We’ll do our best to accommodate."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script> <!-- ADDED: this closing tag was missing, so the analytics loader below never ran -->
+
+  <!-- Google tag (gtag.js) - Google Analytics Frances fixed on March 31, 2026 with Chat-->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-K5EKF0RLR1');
+    gtag('config', 'AW-837238640');
+
+    window.addEventListener('load', function () { /* CHANGED: analytics now loads 2 seconds after the page is ready, so it can never slow the page */
+      setTimeout(function () {
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-K5EKF0RLR1';
+        document.head.appendChild(s);
+      }, 2000);
+    });
+  </script>
+
+</head>

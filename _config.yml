@@ -30,7 +30,7 @@ markdown: kramdown
 exclude:
   - Gemfile
   - Gemfile.lock
-  - "extra Cabin 1 photos" # ADDED: the unused Antique Garden photos are kept in this folder but not put on the website, so they add no weight
+  - _archive # CHANGED: old backups, scratch work and unused photos now live in one folder, which is kept out of the website
 collections:
   - reviews
 sass:

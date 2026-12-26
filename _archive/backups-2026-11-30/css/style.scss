@@ -1,0 +1,1410 @@
+---
+---
+
+@import "variables";
+
+/* ROOT
+-------------------------------------------------- */
+
+:root {
+  --forest:      #3e5728;
+  --forest-dark: #24301b;
+  --forest-soft: #60774a;
+  --cream:       #f7f3eb;
+  --cream-deep:  #efe9de;
+  --text:        #2f352b;
+  --muted:       rgba(47,53,43,0.72);
+  --line:        rgba(47,53,43,0.09);
+  --gold:        #c8a86b;
+  --blush:       #e8d7bd;
+}
+
+
+/* BASE
+-------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--text);
+  background: var(--cream);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img {
+  width: 100%;
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+}
+
+p {
+  margin-top: 0;
+  margin-bottom: 1.4rem;
+  color: var(--muted);
+  max-width: 58ch;
+}
+
+strong {
+  font-weight: 500;
+  color: var(--text);
+}
+
+
+/* TYPOGRAPHY
+-------------------------------------------------- */
+
+h1, h2, h3, h4 {
+  margin-top: 0;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  color: var(--text);
+}
+
+h1 {
+  font-size: clamp(72px, 8vw, 118px);
+  line-height: 0.88;
+  letter-spacing: -0.03em;
+}
+
+h2 {
+  font-size: clamp(42px, 4vw, 68px);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.6rem;
+}
+
+h3 {
+  font-size: clamp(28px, 2.4vw, 42px);
+  line-height: 1.15;
+}
+
+h2 em,
+h3 em {
+  font-style: italic;
+  color: var(--forest);
+}
+
+blockquote {
+  margin: 0;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  line-height: 1.45;
+}
+
+cite {
+  display: block;
+  margin-top: 14px;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-style: normal;
+}
+
+
+/* BUTTONS
+-------------------------------------------------- */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 26px;
+  border-radius: 2px;
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  transition: all 0.25s ease;
+  cursor: pointer;
+  border: none;
+}
+
+.button.primary {
+  background: #3c5326;
+  color: #fff;
+}
+
+.button.primary:hover {
+  background: #4b6931;
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+
+.button.secondary {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.34);
+  color: rgba(255,255,255,0.92);
+}
+
+.button.secondary:hover {
+  border-color: rgba(255,255,255,0.7);
+  background: rgba(255,255,255,0.04);
+  text-decoration: none;
+}
+
+
+/* EYEBROW
+-------------------------------------------------- */
+
+.tb-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 1.8rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: rgba(62,87,40,0.72);
+}
+
+.tb-eyebrow::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(62,87,40,0.12);
+}
+
+.tb-eyebrow.center {
+  justify-content: center;
+}
+
+.tb-eyebrow.center::before,
+.tb-eyebrow.center::after {
+  content: '';
+  width: 80px;
+  flex: unset;
+  height: 1px;
+  background: rgba(62,87,40,0.12);
+}
+
+.tb-eyebrow.light {
+  color: rgba(255,255,255,0.5);
+}
+
+.tb-eyebrow.light::after,
+.tb-eyebrow.light::before {
+  background: rgba(255,255,255,0.12);
+}
+
+
+/* STATS
+-------------------------------------------------- */
+
+.tb-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3rem;
+  margin-top: 2.8rem;
+  padding-top: 2.8rem;
+  border-top: 1px solid var(--line);
+}
+
+.tb-stat h3 {
+  margin-bottom: 8px;
+  font-size: 62px;
+  font-style: italic;
+  color: var(--forest);
+  line-height: 0.9;
+}
+
+.tb-stat p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  max-width: none;
+}
+
+
+/* SECTION SHARED SPACING
+-------------------------------------------------- */
+
+.tb-founders-text,
+.tb-intro-text,
+.tb-cabins,
+.tb-cooking-body,
+.tb-pool-text,
+.tb-testimonials,
+.tb-contact-left,
+.tb-contact-right {
+  padding: 6rem 5vw;
+}
+
+
+/* HEADER
+-------------------------------------------------- */
+
+header {
+  position: absolute;
+  inset: 0 auto auto 0;
+  z-index: 50;
+  width: 100%;
+  padding: 28px 42px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+nav#desktop-only ul {
+  display: flex;
+  align-items: center;
+  gap: 2.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+nav#desktop-only ul li a.navLink {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.4;
+  color: #3c5326;
+  transition: color 0.25s ease;
+}
+
+nav#desktop-only ul li a.navLink:hover {
+  color: #4b6931;
+}
+
+nav#desktop-only ul li a.button.primary {
+  padding: 11px 24px;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  background: #3c5326;
+  border-radius: 2px;
+}
+
+nav.mobile {
+  display: inline-block;
+}
+
+@media (min-width: $desktop) {
+  nav#desktop-only { display: block; }
+  nav.mobile { display: none; }
+}
+
+
+/* HERO LANDING IMAGE — preserved original
+-------------------------------------------------- */
+
+/* Landing banner */
+#landing-banner-original {
+  background:
+    /* Tresna Bali highlight area */
+    radial-gradient(
+      circle at 68% 57%, /* position of the sun/pool highlight */
+      rgba(255, 255, 255, 0.25) 0%, /* bright center */
+      rgba(0, 0, 0, 0.15) 70%,      /* fade out */
+      rgba(0, 0, 0, 0.3) 100%       /* darker edges */
+    ),
+    url("../images/homeClaude/bali-jungle-sunrise-mount-agung-tresna-bali.webp");
+  background-size: cover;
+  background-position: 50% 18%;
+  background-repeat: no-repeat;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* Hero override */
+}
+
+
+/* HERO
+-------------------------------------------------- */
+
+#landing-banner {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background:
+    linear-gradient(to bottom,
+      rgba(8,14,8,0.18) 0%,
+      rgba(8,14,8,0.0) 20%
+    ),
+    linear-gradient(to right,
+      rgba(8,14,8,0.64) 0%,
+      rgba(8,14,8,0.42) 28%,
+      rgba(8,14,8,0.16) 52%,
+      rgba(8,14,8,0.03) 78%,
+      rgba(8,14,8,0) 100%
+    ),
+    url("../images/homeClaude/HERO-Tresna-Bali-Cabins-bali-jungle-sunrise-mount-agung-tresna-bali.webp");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+#landing-banner .banner-intro {
+  position: absolute;
+  left: 6%;
+  right: 40%;
+  bottom: 15%;
+  color: #f4f1ea;
+}
+
+#landing-banner h3 em {
+  color: inherit;
+  font-style: italic;
+}
+
+#landing-banner .banner-intro::before {
+  content: "UBUD, BALI — RIVERSIDE — SINCE 2017";
+  display: block;
+  margin-bottom: 14px;
+  font-size: 11px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.52);
+}
+
+#landing-banner h1 {
+  color: #f7f3eb;
+  font-size: clamp(54px, 6.2vw, 92px);
+  line-height: 0.88;
+  letter-spacing: -0.03em;
+  margin-bottom: 22px; /* ADDED: reduces gap under "Bali from within." so heading + eyebrow sit closer to body copy */
+}
+
+#landing-banner .line-2 {
+  display: block;
+  margin-top: -18px;
+}
+
+#landing-banner .from {
+  font-size: 0.42em;
+  font-style: italic;
+  color: rgba(255,255,255,0.55);
+}
+
+#landing-banner .within {
+  font-size: 0.64em;
+  font-style: italic;
+  color: #e6dcc6;
+}
+
+#landing-banner h3 {
+  margin-top: -13px;
+  margin-bottom: 45px;
+  font-family: 'Inter', sans-serif;
+  font-size: 17px;
+  font-weight: 300;
+  line-height: 1.78;
+  color: rgba(255,255,255,0.78);
+}
+
+.hero-cta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.hero-cta .button {
+  padding: 18px 32px;
+  font-size: 11px;
+}
+
+.hero-testimonial {
+  position: absolute;
+  right: 6%;
+  bottom: 15%;
+  width: 280px;
+  text-align: right;
+}
+
+.hero-testimonial p {
+  margin: 0;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 16px;
+  line-height: 1.65;
+  color: rgba(255,255,255,0.92);
+  max-width: none;
+  text-shadow: 0 1px 8px rgba(0,0,0,0.55);
+}
+
+.hero-testimonial span {
+  display: block;
+  margin-top: 12px;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.80);
+  text-shadow: 0 1px 6px rgba(0,0,0,0.5);
+}
+
+
+/* MARQUEE
+-------------------------------------------------- */
+
+.tb-marquee {
+  overflow: hidden;
+  background: var(--forest);
+  padding: 13px 0;
+  white-space: nowrap;
+}
+
+.tb-marquee-inner {
+  display: inline-block;
+  animation: ticker 40s linear infinite;
+}
+
+.tb-marquee-inner span {
+  padding: 0 2.2rem;
+  font-size: 10px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.56);
+}
+
+.tb-marquee-inner .dot {
+  padding: 0;
+  color: rgba(255,255,255,0.22);
+}
+
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+
+/* FOUNDERS
+-------------------------------------------------- */
+
+.tb-founders {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  background: var(--cream);
+}
+
+.tb-founders-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.tb-founders-text > * {
+  max-width: 560px;
+}
+
+.tb-founders-img {
+  position: relative;
+  min-height: 760px;
+  overflow: hidden;
+}
+
+.tb-founders-img img {
+  height: 100%;
+  object-fit: cover;
+}
+
+.tb-founders-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top,
+    rgba(8,14,8,0.78) 0%,
+    rgba(8,14,8,0.0) 50%
+  );
+}
+
+.tb-founders-caption {
+  position: absolute;
+  left: 42px;
+  right: 42px;
+  bottom: 42px;
+  z-index: 2;
+}
+
+.tb-founders-caption blockquote {
+  max-width: 24ch;
+  font-size: clamp(22px, 2vw, 32px);
+  color: var(--blush);
+}
+
+.tb-founders-caption cite {
+  color: rgba(255,255,255,0.65);
+}
+
+
+/* INTRO
+-------------------------------------------------- */
+
+.tb-intro {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  background: var(--cream-deep);
+}
+
+.tb-intro-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.tb-intro-text > * {
+  max-width: 540px;
+}
+
+.tb-intro-visual {
+  position: relative;
+  min-height: 760px;
+  overflow: hidden;
+}
+
+.tb-intro-visual img {
+  height: 100%;
+  object-fit: cover;
+}
+
+.tb-intro-visual-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top,
+    rgba(8,14,8,0.76) 0%,
+    rgba(8,14,8,0) 50%
+  );
+}
+
+.tb-intro-visual-quote {
+  position: absolute;
+  left: 42px;
+  right: 42px;
+  bottom: 42px;
+  z-index: 2;
+}
+
+.tb-intro-visual-quote blockquote {
+  max-width: 25ch;
+  font-size: clamp(20px, 1.8vw, 30px);
+  color: var(--blush);
+}
+
+.tb-intro-visual-quote cite {
+  color: rgba(255,255,255,0.62);
+}
+
+
+/* CABINS
+-------------------------------------------------- */
+
+.tb-cabins {
+  background: #fff;
+}
+
+.tb-section-head {
+  margin-bottom: 4rem;
+  text-align: center;
+}
+
+.tb-section-head p {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.tb-cabin-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--line);
+}
+
+.tb-cabin-card {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  transition: background 0.25s ease;
+}
+
+.tb-cabin-card:hover {
+  background: var(--cream);
+}
+
+.tb-cabin-img {
+  position: relative;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+}
+
+.tb-cabin-img img {
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s ease;
+}
+
+.tb-cabin-card:hover img {
+  transform: scale(1.03);
+}
+
+.tb-cabin-num {
+  position: absolute;
+  top: 22px;
+  left: 28px;
+  z-index: 2;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 58px;
+  font-style: italic;
+  color: rgba(255,255,255,0.22);
+  line-height: 1;
+}
+
+.tb-cabin-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 2.6rem;
+}
+
+.tb-cabin-tag {
+  margin-bottom: 0.6rem;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(62,87,40,0.7);
+  max-width: none;
+}
+
+.tb-cabin-body h3 {
+  margin-bottom: 1rem;
+}
+
+.tb-cabin-body p {
+  flex: 1;
+}
+
+.tb-cabin-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  margin-top: auto;
+}
+
+.tb-cabin-price {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  color: var(--forest);
+  line-height: 1;
+}
+
+.tb-cabin-price span {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.tb-cabin-link {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--forest);
+  transition: opacity 0.2s ease;
+}
+
+.tb-cabin-link:hover {
+  opacity: 0.7;
+}
+
+.tb-cabin-note {
+  margin-top: 2rem;
+  text-align: center;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  max-width: none;
+}
+
+
+/* COOKING SCHOOL
+-------------------------------------------------- */
+
+#tb-cooking {
+  background: var(--cream);
+}
+
+.tb-cooking-banner {
+  position: relative;
+  height: 76vh;
+  min-height: 620px;
+  overflow: hidden;
+}
+
+.tb-cooking-banner img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tb-cooking-banner-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top,
+    rgba(8,14,8,0.72) 0%,
+    rgba(8,14,8,0.08) 60%
+  );
+}
+
+.tb-cooking-banner-text {
+  position: absolute;
+  left: 6%;
+  bottom: 52px;
+  z-index: 2;
+}
+
+.tb-cooking-banner-eyebrow {
+  margin-bottom: 18px;
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.65);
+}
+
+.tb-cooking-banner-headline {
+  color: #fff;
+  max-width: 11ch;
+}
+
+.tb-cooking-banner-headline em {
+  color: #dfc084;
+}
+
+.tb-cooking-body {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+}
+
+.tb-cooking-text {
+  padding: 6rem 5vw;
+  max-width: 560px;
+}
+
+.tb-cooking-rule {
+  width: 40px;
+  height: 1px;
+  background: var(--gold);
+  margin: 2rem 0;
+}
+
+.tb-cooking-mantra {
+  margin-bottom: 2rem;
+  padding-left: 18px;
+  border-left: 2px solid var(--gold);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  font-style: italic;
+  color: var(--forest);
+  max-width: none;
+}
+
+.tb-features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 28px;
+  padding: 0;
+  margin: 0 0 2rem;
+  list-style: none;
+}
+
+.tb-features li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.tb-features li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.tb-cooking-price {
+  margin-bottom: 2rem;
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  max-width: none;
+}
+
+.tb-cooking-visual {
+  position: relative;
+  overflow: hidden;
+  min-height: 620px;
+}
+
+.tb-cooking-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tb-cooking-visual-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top,
+    rgba(8,14,8,0.78) 0%,
+    rgba(8,14,8,0) 55%
+  );
+}
+
+.tb-cooking-visual-quote {
+  position: absolute;
+  left: 38px;
+  right: 38px;
+  bottom: 34px;
+  z-index: 2;
+}
+
+.tb-cooking-visual-quote blockquote {
+  max-width: 24ch;
+  font-size: 24px;
+  color: #fff;
+}
+
+.tb-cooking-visual-quote cite {
+  color: rgba(255,255,255,0.62);
+}
+
+
+/* POOL
+-------------------------------------------------- */
+
+.tb-pool {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+}
+
+.tb-pool-img {
+  min-height: 640px;
+  overflow: hidden;
+}
+
+.tb-pool-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tb-pool-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--forest-dark);
+  padding: 6rem 5vw;
+}
+
+.tb-pool-text h2,
+.tb-pool-text p {
+  color: #fff;
+}
+
+.tb-pool-text h2 em {
+  color: var(--blush);
+}
+
+.tb-pool-text p {
+  max-width: 34ch;
+}
+
+
+/* TESTIMONIALS
+-------------------------------------------------- */
+
+.tb-testimonials {
+  background: var(--forest-dark);
+  padding: 6rem 5vw;
+}
+
+.tb-testimonials .tb-section-head h2 {
+  color: #fff;
+}
+
+.tb-testimonials .tb-section-head em {
+  color: var(--blush);
+}
+
+.tb-testimonials .tb-eyebrow.center {
+  color: rgba(255,255,255,0.45);
+}
+
+.tb-testimonials .tb-eyebrow.center::before,
+.tb-testimonials .tb-eyebrow.center::after {
+  background: rgba(255,255,255,0.1);
+}
+
+.tb-testi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.tb-testi-card {
+  padding: 2.6rem;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.tb-stars {
+  margin-bottom: 1.4rem;
+  font-size: 15px;
+  letter-spacing: 3px;
+  color: var(--gold);
+}
+
+.tb-testi-card blockquote {
+  margin-bottom: 2rem;
+  font-size: 26px;
+  color: #fff;
+}
+
+.tb-testi-name {
+  margin-bottom: 4px;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.92);
+  max-width: none;
+}
+
+.tb-testi-role {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+  max-width: none;
+}
+
+
+/* CONTACT
+-------------------------------------------------- */
+
+.tb-contact {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.tb-contact-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--forest);
+}
+
+.tb-contact-left h2,
+.tb-contact-left p {
+  color: #fff;
+}
+
+.tb-contact-left h2 em {
+  color: var(--blush);
+}
+
+.tb-contact-left .tb-eyebrow {
+  color: rgba(255,255,255,0.5);
+}
+
+.tb-contact-left .tb-eyebrow::after {
+  background: rgba(255,255,255,0.12);
+}
+
+.tb-contact-items {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 2.5rem;
+}
+
+.tb-contact-items span {
+  font-size: 14px;
+  color: rgba(255,255,255,0.76);
+}
+
+.tb-contact-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--cream);
+}
+
+.tb-ml-form {
+  display: flex;
+  flex-direction: column;
+  margin-top: 1rem;
+}
+
+.tb-ml-form input {
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-bottom: none;
+  background: #fff;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  outline: none;
+  color: var(--text);
+}
+
+.tb-ml-form input:last-of-type {
+  border-bottom: 1px solid var(--line);
+}
+
+.tb-ml-form input::placeholder {
+  color: rgba(47,53,43,0.38);
+}
+
+.tb-ml-form button {
+  border-radius: 0;
+  margin-top: 12px;
+}
+
+.tb-perks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 1.5rem;
+}
+
+.tb-perks span {
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+
+/* LAYOUT + FOOTER (restored)
+-------------------------------------------------- */
+
+section.flex-container { /* RESTORED from last commit: lays out TripAdvisor, footer and retreat sections (dropped in redesign) */
+  display: flex;
+  flex-direction: column;
+  @media screen and (min-width: $desktop) {
+    flex-direction: row;
+    &.reversed {
+      flex-direction: row-reverse;
+    }
+  }
+  .wrapper {
+    display: flex;
+    flex-direction: column;
+    @media screen and (min-width: $desktop) {
+      flex-direction: row;
+      justify-content: space-between;
+      padding: 80px;
+    }
+    @media screen and (min-width: $tablet) and (max-width: $desktop) {
+      padding: 40px;
+    }
+    @media screen and (min-width: $mobile) and (max-width: $tablet) {
+      padding: 20px;
+    }
+  }
+  .column {
+    width: 100%;
+    &.top {
+      justify-content: flex-start;
+    }
+    @media screen and (min-width: $desktop) {
+      width: 50%;
+    }
+    &.thirds {
+      justify-content: flex-start;
+      width: 100%;
+      padding: 0;
+      margin-bottom: 30px;
+      &:last-child {
+        margin-bottom: 0;
+      }
+      @media screen and (min-width: $desktop) {
+        width: calc(100% / 3 - 20px);
+        margin-bottom: 0;
+      }
+      @media screen and (min-width: $tablet) and (max-width: $desktop) {
+      }
+      @media screen and (min-width: $mobile) and (max-width: $tablet) {
+      }
+    }
+
+  }
+}
+
+.column { /* RESTORED from last commit: column layout used by footer + retreat pages */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  &.image {
+    background-color: $clear; // mlc 29 Oct 2019
+  }
+  &.description {
+    a.button.primary {
+      margin-top: 8px;
+    }
+    ul {
+      margin-top: 0;
+      padding-left: 18px;
+    }
+    @media screen and (min-width: $desktop) {
+      padding: 50px;
+    }
+    @media screen and (min-width: $tablet) and (max-width: $desktop) {
+      padding: 40px;
+    }
+    @media screen and (min-width: $mobile) and (max-width: $tablet) {
+      padding: 20px;
+    }
+  }
+  &.heading { // mlc 30 Oct 2019 - Media queries not needed. Using % to be more responsive.
+    padding-top: 5%;
+    padding-bottom: 1%;
+  }
+  &.footer {
+    padding-bottom: 5%;
+  }
+}
+
+footer { /* RESTORED from last commit: dark footer, white links, small icons (fixes giant icon + blue links) */
+  background-image: url(../images/dark-embroidery-pattern.png);
+  color: $white;
+  section#footer {
+    flex-direction: column;
+    .column#contact,
+    .column#social {
+      align-items: flex-start;
+      ul {
+        padding: 0;
+        li {
+          list-style: none;
+          margin-bottom: 15px;
+          &:last-child {
+            margin-bottom: 0;
+          }
+          i.fa {
+            margin-right: 10px;
+          }
+        }
+        a {
+          color: $white;
+        }
+        svg {
+          fill: #fff;
+          width: 19px;
+          margin-right: 3px;
+          position: relative;
+          left: -3px;
+        }
+      }
+    }
+    @media screen and (min-width: $desktop) {
+      flex-direction: row;
+    }
+  }
+}
+
+
+/* TRIPADVISOR
+-------------------------------------------------- */
+
+section#tripadvisor {
+  border: 20px solid $lightGrey; /* RESTORED from your last commit (was hard-coded #eee, same colour) */
+  box-sizing: border-box;
+  .wrapper {
+    width: 100%; /* RESTORED: was dropped in the redesign */
+  }
+}
+
+.tripadvisor-summary {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* RESTORED: was dropped in the redesign */
+  padding: 15px;
+  width: 25%; /* RESTORED: summary column takes 25% on desktop */
+  a,
+  a h2 {
+    color: $tripAdvisorGreen; /* RESTORED: TripAdvisor green links */
+  }
+  @media screen and (min-width: $mobile) and (max-width: $desktop) {
+    width: 100%; /* RESTORED: full width on tablet/mobile */
+  }
+}
+
+.five-stars {
+  display: flex;
+  img.star {
+    height: 15px; /* RESTORED: keeps the green rating circles small (this fixes the giant green circle) */
+    width: auto;
+  }
+}
+
+.tripadvisor-logo {
+  width: 100px;
+  height: auto; /* RESTORED: was dropped in the redesign */
+}
+
+div#tripadvisor-reviews {
+  display: flex; /* RESTORED: whole reviews block was missing from the redesign */
+  flex-direction: column;
+  padding: 15px;
+  width: 75%; /* RESTORED: reviews column takes 75% on desktop */
+  overflow: hidden;
+
+  .tripadvisor-user-photo {
+    width: 50px; /* RESTORED: keeps reviewer photos small (this fixes the huge blurry photo) */
+    height: auto;
+    border-radius: 50%;
+  }
+  @media screen and (min-width: $mobile) and (max-width: $desktop) {
+    width: 100%; /* RESTORED: full width on tablet/mobile */
+  }
+}
+
+
+/* RESPONSIVE — TABLET
+-------------------------------------------------- */
+
+@media (max-width: 1100px) {
+
+  .tb-founders,
+  .tb-intro,
+  .tb-cooking-body,
+  .tb-pool,
+  .tb-contact {
+    grid-template-columns: 1fr;
+  }
+
+  .tb-cabin-grid,
+  .tb-testi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tb-founders-img,
+  .tb-intro-visual,
+  .tb-pool-img {
+    min-height: 480px;
+  }
+
+  .tb-cooking-visual {
+    min-height: 480px;
+  }
+
+  .tb-founders-text > *,
+  .tb-intro-text > * {
+    max-width: 100%;
+  }
+
+}
+
+
+/* RESPONSIVE — MOBILE
+-------------------------------------------------- */
+
+@media (max-width: 768px) {
+
+  header {
+    padding: 22px;
+  }
+
+  h1 { font-size: 62px; }
+  h2 { font-size: 44px; }
+
+  #landing-banner {
+    min-height: auto;
+    padding: 140px 22px 90px;
+  }
+
+  #landing-banner .banner-intro {
+    position: relative;
+    left: auto;
+    bottom: auto;
+  }
+
+  #landing-banner h3 {
+    font-size: 17px;
+  }
+
+  .hero-cta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero-testimonial {
+    display: none;
+  }
+
+  .tb-founders-text,
+  .tb-intro-text,
+  .tb-cabins,
+  .tb-cooking-text,
+  .tb-pool-text,
+  .tb-testimonials,
+  .tb-contact-left,
+  .tb-contact-right {
+    padding: 4rem 22px;
+  }
+
+  .tb-cooking-banner {
+    height: 56vh;
+    min-height: 420px;
+  }
+
+  .tb-cooking-banner-headline {
+    max-width: 100%;
+  }
+
+  .tb-features {
+    grid-template-columns: 1fr;
+  }
+
+  .tb-founders-caption blockquote,
+  .tb-intro-visual-quote blockquote,
+  .tb-cooking-visual-quote blockquote,
+  .tb-testi-card blockquote {
+    font-size: 22px;
+  }
+
+  .tb-stats {
+    gap: 2rem;
+  }
+
+  .tb-stat h3 {
+    font-size: 48px;
+  }
+
+}
