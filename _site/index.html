@@ -2,13 +2,14 @@
 <html lang="en">
   
 <head>
-  <title>Bali Cooking Class in Ubud | Official Tresna Bali Cooking School</title>
-  <link rel="canonical" href="https://tresnabali.com/" />
+  <title>Tresna Bali Cabins &amp; Cooking School Ubud | Official Website</title> <!-- CHANGED: the & in "Cabins & Cooking School" is now written correctly in page titles -->
+  <link rel="canonical" href="https://tresnabali.com/" /> 
 
   <!-- Meta Data -->
   <meta charset="utf-8" />
-  <meta name="description" content="Authentic Bali cooking class in Ubud. Pick organic ingredients, learn traditional techniques, and cook a ceremonial Balinese feast." />
-  <meta name="author" content="" />
+  <meta name="description" content="Stay in the riverside home of a Balinese temple priest and priestess. Three handcrafted teakwood cabins, organic garden, and cooking school in Ubud, Bali." /> <!-- CHANGED: a page with no description now uses the site description instead of leaving it empty -->
+  <meta name="author" content="Tresna Bali Cabins &amp; Cooking School" /> <!-- CHANGED: was empty on every page -->
+  <meta name="robots" content="max-image-preview:large" /> <!-- ADDED: lets Google show your large photos in search results -->
 
   <!-- Pinterest Domain Verify -->
   <meta name="p:domain_verify" content="485cad706d7a50cfe43b8e9ae95ea4a4"/>
@@ -19,17 +20,24 @@
     content="width=device-width, initial-scale=1, shrink-to-fit=no"
   />
 
+  <!-- ADDED: opens the connections to the font and icon servers early, so text and icons appear sooner -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+
+  <link rel="preload" as="image" href="/images/homeClaude/HERO-Tresna-Bali-Cabins-bali-jungle-sunrise-mount-agung-tresna-bali.webp" fetchpriority="high" /> <!-- ADDED: starts loading the hero photo first, home page only -->
+
+   <!-- ADDED: starts loading the Cooking School top photo first, on that page only -->
+
+   <!-- ADDED: starts loading the Cabins top photo first, on that page only -->
+
   <!-- Vendor CSS -->
   <link rel="stylesheet" href="/css/normalize.css" />
   <link rel="stylesheet" href="/css/owl.carousel.min.css" />
   <link rel="stylesheet" href="/css/owl.theme.default.min.css" />
-  <link rel="stylesheet" href="/css/lightbox.min.css" />
 
   <!-- Google Fonts -->
-  <link
-    href="https://fonts.googleapis.com/css?family=Karma:400,700|Lato:400,700"
-    rel="stylesheet"
-  />
+  <link href="https://fonts.googleapis.com/css2?family=Allison&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=DM+Serif+Display:ital@0;1&family=Inter:wght@600&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet"> <!-- CHANGED: now loads the new site fonts: DM Serif Display (headings), Lora (paragraphs and quotes), DM Sans (lists, buttons, labels). Allison is the logo script, and Inter 600 stays only for the small line under the logo -->
 
   <!-- Font Awesome -->
   <link
@@ -65,167 +73,94 @@
   name="keywords"
   content="bali villa, bali hotel, ubud villa, bali cooking class, ubud cooking class, balinese cooking class, authentic balinese cooking class, luxury cooking class bali, private cooking class bali, ubud food experience, bali culinary experience, bali cooking school"
   />
-  <meta property="og:title" content="Tresna Bali Cooking School" />
-  <meta
-    property="og:site_name"
-    content="Tresna Bali Cooking School & Retreats"
-  />
+  
+  
+  <!-- CHANGED: the share card (Facebook, WhatsApp, LinkedIn, X) now gives each page its own title, description, address and a real photo; before, every page said it was the home page and used old photos, one of which no longer exists -->
+  <meta property="og:title" content="Tresna Bali Cabins &amp; Cooking School Ubud | Official Website" />
+  <meta property="og:site_name" content="Tresna Bali Cabins &amp; Cooking School" />
   <meta property="og:url" content="https://tresnabali.com/" />
-  <meta
-    property="og:description"
-    content="Learn authentic Balinese recipes at our Ubud, Bali Cooking Class!"
-  />
+  <meta property="og:description" content="Stay in the riverside home of a Balinese temple priest and priestess. Three handcrafted teakwood cabins, organic garden, and cooking school in Ubud, Bali." />
   <meta property="og:type" content="website" />
-  <meta
-    property="og:image"
-    content="https://tresnabali.com/images/tresna-kitchen-1.jpg"
-  />
-  <meta
-    property="og:image"
-    content="https://tresnabali.com/images/tresna-garden-1.jpg"
-  />
-  <meta
-    property="og:image"
-    content="https://tresnabali.com/images/feast-2.jpg"
-  />
-  <meta
-    property="og:image"
-    content="https://tresnabali.com/images/tresna-garden-2.jpg"
-  />
-  <!-- Structured Data: LocalBusiness + CookingClass + FAQ -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "LocalBusiness",
-        "@id": "https://tresnabali.com/#localbusiness",
-        "name": "Tresna Bali Cooking School",
-        "url": "https://tresnabali.com/",
-        "image": "https://tresnabali.com/images/tresna-kitchen-1.jpg",
-        "description": "Learn authentic Balinese recipes at our Ubud Bali Cooking Class.",
-        "telephone": "",
-        "priceRange": "$$",
-        "address": {
-          "@type": "PostalAddress",
-          "addressCountry": "ID",
-          "addressRegion": "Bali",
-          "addressLocality": "Ubud"
-        },
-        "sameAs": [
-          "https://www.instagram.com/tresnabali/"
-        ]
-      },
-      {
-        "@type": "Course",
-        "@id": "https://tresnabali.com/#cookingclass",
-        "name": "Balinese Cooking Class at Tresna Bali Cooking School",
-        "description": "A hands-on Balinese cooking class in Ubud featuring organic ingredient picking, traditional spice pastes, and a ceremonial feast. Vegan option available.",
-        "provider": {
-          "@id": "https://tresnabali.com/#localbusiness"
-        },
-        "inLanguage": "en",
-        "offers": {
-          "@type": "Offer",
-          "priceCurrency": "USD",
-          "price": "62",
-          "priceValidUntil": "2026-03-31",
-          "url": "https://tresnabali.as.me/schedule.php",
-          "availability": "https://schema.org/InStock"
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:image" content="https://tresnabali.com/images/social/tresna-bali-cabins-infinity-pool-ubud-share-1200x630.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A hand-built teak cabin beside the infinity pool among coconut palms at Tresna Bali, Ubud" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Tresna Bali Cabins &amp; Cooking School Ubud | Official Website" />
+  <meta name="twitter:description" content="Stay in the riverside home of a Balinese temple priest and priestess. Three handcrafted teakwood cabins, organic garden, and cooking school in Ubud, Bali." />
+  <meta name="twitter:image" content="https://tresnabali.com/images/social/tresna-bali-cabins-infinity-pool-ubud-share-1200x630.jpg" />
+
+  <!-- Structured data (the facts Google and AI search read): the business on every page, then only what each page really shows -->
+  <!-- ADDED: the business facts, on every page. Everything here is taken from your own pages and footer. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LodgingBusiness",
+  "@id": "https://tresnabali.com/#localbusiness",
+  "name": "Tresna Bali Cabins & Cooking School",
+  "url": "https://tresnabali.com/",
+  "logo": "https://tresnabali.com/images/android-chrome-384x384.png",
+  "image": "https://tresnabali.com/images/social/tresna-bali-cabins-infinity-pool-ubud-share-1200x630.jpg",
+  "description": "Three hand-built teak cabins in riverside gardens above the sacred Petanu River, and an organic garden Balinese cooking school, 3.5 km from Ubud, Bali.",
+  "telephone": "+628123963033",
+  "email": "frances@tresnabali.com",
+  "priceRange": "$$",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Jalan Jaksa, Gang Mertasari No. 23, Banjar Lebah, Bedulu",
+    "addressLocality": "Ubud",
+    "addressRegion": "Bali",
+    "addressCountry": "ID"
+  },
+  "sameAs": [
+    "https://www.instagram.com/tresnabalicookingschool/",
+    "https://www.facebook.com/tresnabalicookingschool/",
+    "https://g.page/tresnabalicookingschool?share"
+  ]
 }
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://tresnabali.com/#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Do I need cooking experience?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Our class is designed for all levels. It’s hands-on, step-by-step, and you’ll be guided through everything."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How long is the cooking class?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Plan for approximately 4–5 hours, including picking ingredients, cooking, and enjoying the feast together."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How many people are in each class?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Our classes are intimate — maximum 8 participants per class, and only 3 classes per week."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Do you offer a vegan option?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. We offer a Pure-Plant Vegan Balinese menu. Please select the vegan option when booking."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What is included?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "You’ll pick organic ingredients from our riverside garden, learn traditional Balinese techniques, cook a ceremonial feast of authentic dishes, and enjoy the meal together at the end."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Where are you located?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "We’re located near Ubud, Bali. After booking, you’ll receive full directions and details."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Do I need to book in advance?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes — we strongly recommend booking ahead because classes are small and often fill up."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can you accommodate allergies?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Please message us before booking if you have allergies or dietary needs. We’ll do our best to accommodate."
-            }
-          }
-        ]
-      }
-    ]
+</script>
+
+  
+  <!-- ADDED: the cooking class, only on the pages that sell it. Price is the USD 69 shown on the Cooking School page (was 62, and an expired date has been removed). -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "@id": "https://tresnabali.com/#cookingclass",
+  "name": "Balinese Cooking Class at Tresna Bali Cooking School",
+  "description": "A hands-on Balinese cooking class in Ubud featuring organic ingredient picking, traditional spice pastes, and a ceremonial feast. Vegan option available.",
+  "provider": { "@id": "https://tresnabali.com/#localbusiness" },
+  "inLanguage": "en",
+  "offers": {
+    "@type": "Offer",
+    "category": "Paid",
+    "priceCurrency": "USD",
+    "price": "69",
+    "url": "https://tresnabali.as.me/schedule.php",
+    "availability": "https://schema.org/InStock"
   }
-  </script>
-  <!-- Global site tag (gtag.js) - Google Analytics I don't know what this is..ask Dan -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-147972446-1"></script>
+}
+</script>
+
+  
+
+  <!-- Google tag (gtag.js) - Google Analytics Frances fixed on March 31, 2026 with Chat-->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-
-    gtag('config', 'UA-147972446-1');
-  </script>
-
-  <!-- Google tag (gtag.js) - Google Analytics Frances added this on March 13, 2023-->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-K5EKF0RLR1">
-  </script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
     gtag('config', 'G-K5EKF0RLR1');
+    gtag('config', 'AW-837238640');
+
+    window.addEventListener('load', function () { /* CHANGED: analytics now loads 2 seconds after the page is ready, so it can never slow the page */
+      setTimeout(function () {
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-K5EKF0RLR1';
+        document.head.appendChild(s);
+      }, 2000);
+    });
   </script>
 
 </head>
@@ -235,44 +170,63 @@
     <!-- header-section -->
     <header>
   <!-- desktop logo -->
-  <a href="/" class="logo desktop">
-    <img class="logo desktop" src="/images/logo.svg" alt="Tresna Bali Logo" />
+  <a class="logo" href="/" aria-label="Tresna Bali Cabins &amp; Cooking School, home"> <!-- CHANGED: the logo now links to the home page, and has a text name for screen readers and search engines -->
+  <svg width="300" viewBox="0 0 380 120" xmlns="http://www.w3.org/2000/svg" overflow="visible"> <!-- CHANGED: overflow visible so the outline is never clipped at the edge -->
+    <!-- TITLE -->
+    <text x="0" y="60"
+      font-family="Allison, cursive"
+      font-size="74"
+      fill="#000000"
+      stroke="#000000"
+      stroke-width="1.2"
+      stroke-linejoin="round"> <!-- CHANGED: black (was white) and a thin outline added so the thin script is stronger; x moved from 10 to 0 so the logo lines up with the words -->
+      Tresna Bali
+    </text>
+    <!-- SUBTITLE (bigger but constrained) -->
+    <text x="4" y="90"
+      font-family="Inter, sans-serif"
+      font-size="14"
+      font-weight="600"
+      letter-spacing="0.6"
+      fill="#000000"> <!-- CHANGED: black to match the title, semi-bold for strength; x moved from 14 to 4 (same 4-unit step in from the title as before) -->
+      CABINS &amp; COOKING SCHOOL
+    </text>
+  </svg>
   </a>
-  <!-- mobile logo -->
-  <a href="/" class="logo mobile">
-    <img
-      class="logo mobile"
-      src="/images/logo-icon-only.svg"
-      alt="Tresna Bali Logo"
-    />
-  </a>
-  <nav id="desktop-only">
+  <!-- Desktop Nav -->
+<nav id="desktop-only">
   <ul>
-    <li><a class="navLink" href="/">Home</a></li>
-    <li><a class="navLink center-text" href="/school">Our<br/> school</a></li>
-    <!--<li><a class="navLink center-text" href="/the-experience">The<br/>Experience</a></li>
-    <!-- <li><a class="navLink center-text" href="/stay">Stay<br/>With Us</a></li> -->
+    <li><a class="navLink center-text" href="/cabins/">Stay<br/>With Us</a></li> <!-- CHANGED: now goes to the Cabins page (was the cabins section of the home page) -->
+    <li><a class="navLink center-text" href="/cooking-school/">Cook<br/>With Us</a></li> <!-- CHANGED: now goes to the Cooking School page (was the cooking school section of the home page) -->
+    <li><a class="navLink center-text" href="/#tb-founders">Our<br/>Story</a></li> <!-- CHANGED: was /story (a page that does not exist); now goes to the Who We Are section of the home page -->
     <li>
-      <a href="https://tresnabali.as.me/schedule.php" target="_blank" rel="noopener noreferrer" class="button primary">Book Now</a>
+      <a href="https://tresnabali.as.me/schedule.php"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="button primary">
+        Book Now
+      </a>
     </li>
   </ul>
 </nav>
 
-<!-- Mobile Menu -->
+<!-- Mobile Nav -->
 <nav class="mobile">
   <ul>
     <li>
-      <a href="https://tresnabali.as.me/schedule.php" target="_blank" rel="noopener noreferrer" class="button primary">Book Now</a>
+      <a href="https://tresnabali.as.me/schedule.php"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="button primary">
+        Book Now
+      </a>
     </li>
-
-      <li><a href="#" id="open">☰</a></li>
+    <li><a href="#" id="open">☰</a></li>
   </ul>
   <ul id="dropdown-menu">
-    <li><a href="/">Home</a></li>
-    <!-- <li><a class="navLink" href="/retreats">Retreats</a></li> -->
-    <li><a class="navLink center-text" href="/school">Our<br/> school</a></li>
-    <!--<li><a class="navLink center-text" href="/the-experience">The<br/>Experience</a></li> -->
-    <li><a id="book-now" href="https://tresnabali.as.me/schedule.php">Book Now</a></li>
+    <li><a href="/cabins/">Stay With Us</a></li> <!-- CHANGED: now goes to the Cabins page, same as the desktop menu -->
+    <li><a href="/cooking-school/">Cook With Us</a></li> <!-- CHANGED: now goes to the Cooking School page, same as the desktop menu -->
+    <li><a href="/#tb-founders">Our Story</a></li> <!-- CHANGED: same link as the desktop menu -->
     <li><a href="#" id="close">Close menu</a></li>
   </ul>
 </nav>
@@ -280,1360 +234,531 @@
 </header>
 
     <!-- end header-section -->
-    <!-- Landing Page Banner (Above Fold) -->
+    <!-- HERO -->
 <section id="landing-banner" class="banner">
+
   <div class="banner-intro">
+    <h1>Step into our Bali</h1> <!-- CHANGED: was "Bali from within." -->
 
-    <h2>More Than a Cooking Class —</h2>
-    <h1>A Balinese Culinary Immersion</h1>
-
-    <hr />  <!-- this is a small line break in white -->
-
-    <h3 class="hero-headline">
-      An authentic Bali cooking class in Ubud set within a riverside tropical garden,<br>
-      <span class="hero-headline-line">
-        hosted by Balinese temple priest Adi and priestess Frances Ardika
-      </span>
+    <h3>
+    <span class="tb-hero-line">With us, you won’t just experience the place we love.</span>
+    <span class="tb-hero-line">You’ll barrel into it, into our traditions, our riverside garden, our kitchens,</span>
+    <span class="tb-hero-line">and our Balinese way of life.</span> <!-- CHANGED: your three lines, now kept together on wide screens and flowing normally on smaller ones, so no single word is left alone on a line -->
     </h3>
 
-    <h3> From USD 53 per guest + tax
-    </h3>
+    <div class="hero-cta">
+      <a href="#tb-cooking" class="button primary">Cook With Us</a> <!-- CHANGED: green button, was "View Our Three Cabins"; now jumps to the cooking section -->
+      <a href="https://www.airbnb.com/rooms/1231718145292531574" target="_blank" rel="noopener noreferrer" class="button secondary">Stay With Us</a> <!-- CHANGED: now goes to the River Valley View cabin on Airbnb, opening in a new tab (was a jump to the cabins section) -->
+    </div>
+  </div>
 
-    <div class="column footer center-text">
-    <a class="button primary"
-      href="https://tresnabali.as.me/schedule.php"
-      rel="noopener noreferrer"
-      target="_blank">
-      Book Your Cooking Class
-    </a>
+  <div class="hero-testimonial">
+    <p>
+      “Adi and Frances have crafted a sanctuary where nature sings,
+      time slows, and you can feel the care and love poured into every detail.”
+    </p> <!-- CHANGED: Camilla's Airbnb review, word for word; was Danielle J's quote -->
+    <span>— Camilla R, Italy</span> <!-- CHANGED: was Danielle J, Los Angeles -->
+  </div>
+
+</section>
+
+<!-- MARQUEE -->
+<div class="tb-marquee" aria-hidden="true">
+  <div class="tb-marquee-inner">
+    <span>Antique Garden Cabin</span><span class="dot"> · </span>
+    <span>Riverview Cabin</span><span class="dot"> · </span>
+    <span>River Valley View</span><span class="dot"> · </span>
+    <span>Cooking School</span><span class="dot"> · </span>
+    <span>Organic Garden</span><span class="dot"> · </span>
+    <span>Temple Priest &amp; Priestess</span><span class="dot"> · </span>
+    <span>Sacred River</span><span class="dot"> · </span>
+    <span>Ubud Bali</span><span class="dot"> · </span>
+    <span>Since 2017</span><span class="dot"> · </span>
+    <span>Antique Garden Cabin</span><span class="dot"> · </span>
+    <span>Riverview Cabin</span><span class="dot"> · </span>
+    <span>River Valley View</span><span class="dot"> · </span>
+    <span>Cooking School</span><span class="dot"> · </span>
+    <span>Organic Garden</span><span class="dot"> · </span>
+    <span>Temple Priest &amp; Priestess</span><span class="dot"> · </span>
+    <span>Sacred River</span><span class="dot"> · </span>
+    <span>Ubud Bali</span><span class="dot"> · </span>
+    <span>Since 2017</span><span class="dot"> · </span>
+  </div>
+</div>
+
+<!-- COOKING SCHOOL PHOTO -->
+<section id="tb-cooking">
+
+  <div class="tb-cooking-banner">
+    <img
+      src="/images/school/landing-frances-masterchef-kitchen-tresna-bali-cooking-school.jpeg"
+      alt="Tresna Bali Cooking School Ubud Bali"
+      loading="lazy"
+    >
+    <!-- REMOVED: the dark fade that was laid over the bottom of the photo; the photo now shows in its original, bright colours -->
+    <div class="tb-cooking-banner-text">
+      <h2 class="tb-cooking-banner-headline">
+        Be one of only <em>8 cooks</em> in our purpose-built private kitchen. <!-- CHANGED: your words; "8 cooks" is italic in the soft blush used on the pool heading -->
+      </h2>
+    </div>
+  </div>
+
+</section>
+
+<!-- COOKING SCHOOL -->
+<section id="tb-cooking-details">
+
+  <div class="tb-cooking-body">
+
+    <div class="tb-cooking-text">
+      <div class="tb-eyebrow">The Cooking School</div>
+
+      <h2>
+        <span class="tb-heading-line">Learn <em>Balinese Ceremonial Temple</em> dishes,</span> <!-- CHANGED: "Balinese Ceremonial Temple" is green italic; "dishes," is black, not italic -->
+        not found anywhere else. <!-- CHANGED: now black and not italic -->
+      </h2>
+
+      <p class="tb-cooking-lead"><strong><i class="tb-tresna">Tresna</i></strong> meaning <i>‘love’</i> is what we poured into the 3-year build of our dream cooking school.</p> <!-- CHANGED: your words; Tresna is italic, bold and bigger, and ‘love’ is italic -->
+
+      <p>It would be a mistake to see us as <strong>‘just another cooking class’</strong>. We’re not an afterthought at a hotel or a table set up in someone’s family compound. We’ve turned the concept of a Balinese cooking school on its head, <strong>building it from the ground up!</strong></p> <!-- CHANGED: your words -->
+
+      <p><strong>Adi is a Balinese temple priest. Frances is a priestess.</strong></p> <!-- CHANGED: now a line on its own -->
+
+      <p>We’ve designed a purpose-built space, to share our living culture with you. You’ll pick ingredients from our organic gardens, pound spice pastes by hand, and prepare a <strong>9-course ceremonial feast</strong> — cooking dishes like smoky satay and creamy curries - using techniques handed down through generations in our village.</p> <!-- CHANGED: your words -->
+
+      <p class="tb-cooking-lead"><strong>Here, your hands do the work. And your heart will feel it.</strong></p> <!-- CHANGED: your words, large and bold -->
+
+      <div class="tb-stats">
+        <div class="tb-stat"><h3>8</h3><p>Participants max per class</p></div> <!-- CHANGED: now first, and says "Participants" (was "Guests") -->
+        <div class="tb-stat"><h3>9</h3><p>Course lunch feast</p></div> <!-- CHANGED: now second -->
+        <div class="tb-stat"><h3>16</h3><p>Step-by-step recipes</p></div> <!-- CHANGED: was "3 Classes per week"; now "16 Step-by-step recipes" -->
+      </div> <!-- ADDED: big numbers, same style as the 2017 / 2016 / 200+ numbers in Who We Are; these three replace the matching lines in the list below -->
+
+      <div class="tb-cooking-rule"></div>
+
+      <p class="tb-cooking-mantra">You cook. You taste. You learn.</p>
+
+<!-- REMOVED: the 3 points (Balinese ceremonial menu, 100% Vegan class available, 16 step-by-step recipes) -->
+
+      <p class="tb-cooking-price">From <strong>USD 69</strong> per person + 10% tax</p> <!-- CHANGED: price per person starts at USD 69 + 10% tax (was USD 67 + tax) -->
+
+      <p class="tb-cooking-urgency"><strong>Classes often fill up, so book ahead.</strong></p> <!-- ADDED -->
+
+      <p class="tb-callout tb-callout-large">We are <strong>FULLY air-conditioned and enclosed</strong> – a professional, hygienic kitchen where you cook in comfort.</p> <!-- ADDED: your new line, large and just above the booking button; the wording after the dash is a draft for you to approve or change -->
+
+      <a href="https://tresnabali.as.me/schedule.php" target="_blank" rel="noopener noreferrer" class="button primary">Book Your Cooking Class</a> <!-- booking button, same booking page as the Book Now button -->
+      <a href="/cooking-school" class="button primary">Explore The Cooking School &rarr;</a>
     </div>
 
   </div>
+
 </section>
 
-<!-- Why Tresna Bali? -->
-<section id="why-tresna" class="flex-container">
-  <div class="column description top">
+<!-- INTRO -->
+<section id="tb-about" class="tb-intro">
 
-    <h2 style="margin-bottom:0.2rem;">
-      Step into our Bali
+  <div class="tb-intro-visual">
+    <!-- CHANGED: width and height added so the space for this photo is reserved before it loads; the page no longer jumps, and menu links land in the right place -->
+    <img
+      src="/images/homeClaude/Cabin3-River-Valley-Exterior-Tresna-Bali-Cabins-Ubud.webp"
+      width="1200"
+      height="697"
+      alt="Tresna Bali cabin exterior surrounded by lush Bali jungle garden"
+      loading="lazy"
+    >
+    <div class="tb-pool-caption"> <!-- CHANGED: the cabin words now use the same caption as the pool photo: top left, same heading, same text style, same soft fade behind the words -->
+      <h2 class="tb-cabin-headline"><span>Handcarved. Handbuilt.</span> <span>Designed for <em>modern comfort.</em></span></h2> <!-- CHANGED: your new headline, on two lines -->
+      <blockquote>
+        “The cabins were beautifully crafted, every detail intentional, and waking up to the sounds of nature set the tone for each day. We enjoyed strolling through the garden, greeting the chickens every morning, and ending evenings with a dip in the infinity pool overlooking the river.”
+      </blockquote> <!-- CHANGED: Mary L's review, word for word -->
+      <cite>— Mary L</cite> <!-- CHANGED: was Dominic, New York -->
+    </div>
+  </div>
+
+  <div class="tb-intro-text">
+    <div class="tb-eyebrow">The Cabins</div> <!-- CHANGED: was "Tresna means Love" -->
+
+    <h2>
+      Bali as an <em>Insider,</em><br>
+      not a Tourist.
     </h2>
 
-      <p>With us, you won’t just see the place we love.
-      </p>
+    <p>Most visitors only experience the surface of Bali. Here, you wake beside the river, hear temple bells at sunrise, and live inside the rhythm of village life.</p>
 
-      <p>
-      <strong>You’ll barrel into it – into our traditions, our riverside garden, our kitchens and our Balinese way of life – taking your own special place around our welcoming table.</strong>
-      </p>
+    <p>Three teakwood cabins handbuilt by Adi. An organic garden you are welcome to wander. A kitchen where ceremonies begin.</p>
 
-      <p>
-      Tresna means “love” in Balinese which is what we poured into the building of our dream cooking school. It would be a mistake to see us as “just another cooking class”. We’re not an afterthought at a hotel or a table set up in someone’s family compound. We’ve turned the concept of a Balinese cooking school on its head, building it from the ground up!
-      </p>
-
-      <p>
-      Adi is a Balinese temple priest. Frances is a priestess. We’ve designed a purpose-built space, to share our living culture with you. You’ll pick ingredients from our organic gardens, pound spice pastes by hand, and prepare a 9-course ceremonial feast — cooking dishes like smoky satay and creamy curries - using techniques handed down through generations in our village.
-      </p>
-
-      <p>
-      Here, your hands do the work. And your heart will feel it.
-      </p>
-
-      <p>
-      <strong>You cook. You taste. You learn.</strong>
-      </p>
-
-      <a class="button primary"
-           href="https://tresnabali.as.me/schedule.php"
-           rel="noopener noreferrer"
-           target="_blank">
-           Book Your Cooking Class
-      </a>
-
-  </div>
-
-  <div class="column description top image">
-    <div id="tresna-carousel-1" class="owl-carousel owl-theme">
-      <img
-      src="/images/home/home1-kitchen-tresna-bali-cooking-school.jpg"
-      alt="Masterchef modern kitchen and cooking stations."
-      loading="lazy"
-      />
-      <img
-        src="/images/home/home2-garden-pick-your-own-ingredients-tresna-bali-cooking-school.jpg"
-        alt="Pick your own ingredients from our organic garden."
-        loading="lazy"
-      />
-      <img
-        src="/images/home/home3-balinese-Feast-tresna-bali-cooking-school.jpeg"
-        alt="Enjoy a 9-course Balinese ceremonial feast."
-        loading="lazy"
-      />
-      <img
-        src="/images/home/home4-traditional-outdoor-kitchen-tresna-bali-cooking-school.jpeg"
-        alt="Traditional Balinese outdoor kitchen."
-        loading="lazy"
-      />
+    <div class="tb-stats">
+      <div class="tb-stat">
+        <h3>3</h3>
+        <p>Unique<br>cabins</p>
+      </div>
+      <div class="tb-stat">
+        <h3>3km</h3>
+        <p>From central<br>Ubud</p>
+      </div> <!-- CHANGED: was "20+ Years on the river"; now the second point -->
+      <div class="tb-stat">
+        <h3>300+</h3>
+        <p>5-star<br>reviews</p>
+      </div> <!-- CHANGED: new third point -->
     </div>
   </div>
+
 </section>
 
-<!-- Featured External Blog Posts (Backlinks) -->
-<section id="featured-external-blogs-heading">
-  <div class="column heading center-text">
-    <h2>Foodie Journal</h2>
-  </div>
-</section>
+<!-- POOL PHOTO -->
+<div class="tb-pool">
 
-<section id="featured-external-blogs" class="flex-container">
-  <div class="column thirds image col-spacing">
+  <div class="tb-pool-img">
+    <!-- CHANGED: width and height added so the space for this photo is reserved before it loads; the page no longer jumps, and menu links land in the right place -->
     <img
-      src="/images/external-blogs/tresna-bali-cooking-school-ubud-bali-foodie-flatlay-510x340.jpg"
-      alt="The Best Balinese Cooking Class Ever by Girl and The Word"
+      src="/images/homeClaude/HERO-Infinity-Pool-Jungle-Tresna-Bali-Cabins-Ubud.webp"
+      width="1200"
+      height="800"
+      alt="Shared infinity pool jungle Tresna Bali Ubud"
       loading="lazy"
-      width="510"
-      height="340"
-    />
-    <p>
-      <span class="post-title">The Best Balinese Cooking Class Ever</span><br />
-      <span class="post-subtitle">By Girl and The Word, Anh Luu</span>
-    </p>
-    <p>
-      We were blown away when Anh Luu from the famous blog, Girl and The Word,
-      stepped through the doors of our wooden gate. We’re so grateful for this
-      outpouring of love and support.
-      <br />
-      <a
-        href="https://www.girlandtheword.com/bali/the-best-balinese-cooking-class-ever"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Click here for her amazing photos and story.
-      </a>
-    </p>
-  </div>
-
-  <div class="column thirds image col-spacing">
-    <img
-      src="/images/external-blogs/passwporttowellness-2019_Bali_Ubud_TresnaBaliCookingSchool-01347-510x340.jpg"
-      alt="An Authentic Balinese Feast at Tresna Bali Cooking School by Passport to Wellness"
-      loading="lazy"
-      width="510"
-      height="340"
-    />
-    <p>
-      <span class="post-title">An Authentic Balinese Feast at Tresna Bali Cooking School</span><br />
-      <span class="post-subtitle">By Passport To Wellness, Brittney Ayers</span>
-    </p>
-    <p>
-      Brittney came expecting a “normal” cooking class — and left feeling like
-      Tresna Bali is an amazing value.
-      <br />
-      <a
-        href="https://passporttowellness.co/blog/preparing-an-authentic-balinese-feast-at-tresna-bali-cooking-school"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Read Brittney's blog here.
-      </a>
-    </p>
-  </div>
-
-  <div class="column thirds image col-spacing">
-    <img
-      src="/images/external-blogs/tresna-bali-cooking-school-travel-girls-getaways-13-510x340.jpg"
-      alt="A Unique Cooking School Experience at Tresna Bali by We Are Travel Girls"
-      loading="lazy"
-      width="510"
-      height="340"
-    />
-    <p>
-      <span class="post-title">A Unique Cooking School Experience at Tresna Bali</span><br />
-      <span class="post-subtitle">By We Are Travel Girls, Becky van Dijk</span>
-    </p>
-    <p>
-      Becky chose our cooking class as a highlight for her Luxury Bali Retreats.
-      <br />
-      <a
-        href="https://wearetravelgirls.com/tresna-bali-cooking-school/"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Read about their experience here.
-      </a>
-    </p>
-  </div>
-</section>
-
-<section id="featured-external-blogs-cta">
-  <div class="column footer center-text">
-    <a
-      href="https://tresnabali.as.me/schedule.php"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="button primary"
     >
-      Book Your Cooking Class
-    </a>
-  </div>
-</section>
-
-<!-- Our Cooking Classes (Gallery 1) -->
-<section id="our-cooking-class-gallery-1" class="flex-container">
-  <div class="column image rel">
-    <img
-      src="/images/home/home5-adi-pick-your-own-ingredients-tresna-bali-cooking-school.jpg"
-      alt="Pick your own herbs and ingredients from our organic garden"
-      loading="lazy"
-    />
-    <div class="abb bottom left text-overlay bg-color-active">
-      <p>Pick your own spices and ingredients from our organic garden</p>
+    <div class="tb-pool-caption"> <!-- ADDED: your words, on the pool photo, at the top so the whole pool stays clear -->
+      <h2>
+        A pool in the<br>
+        heart of the <em>jungle.</em>
+      </h2>
+      <p> <!-- CHANGED: your three lines, exactly as you set them out -->
+        <span class="tb-pool-line">Surrounded by tropical trees, birdsong and the sound of the</span>
+        <span class="tb-pool-line">sacred river below. Quiet mornings. Slow afternoons.</span>
+        <span class="tb-pool-line">The feeling of a private jungle estate.</span>
+      </p>
     </div>
   </div>
 
-  <div class="column image rel">
-    <img
-      src="/images/home/home6-grill-balinese-pork-satay-tresna-bali-cooking-school.jpg"
-      alt="Learn techniques passed down from generation to generation!"
-      loading="lazy"
-    />
-    <div class="abb bottom right text-overlay bg-color-active">
-      <p>Learn techniques passed down from generation to generation!</p>
-    </div>
+</div>
+
+<!-- FOUNDERS -->
+<section id="tb-founders" class="tb-founders">
+
+  <div class="tb-founders-text">
+    <div class="tb-eyebrow">Who We Are</div>
+
+    <h2>
+      We are not a hotel<br>
+      owned by foreigners.<br>
+      <em>This is our home.</em>
+    </h2>
+
+    <p>Adi is a Balinese temple priest. Frances is Bali's first and only foreign temple priestess — through a six-year ordination process completed in 2016.</p>
+
+    <p>Together they built Tresna Bali beside the sacred river that has shaped Adi's family for generations.</p>
+
+    <p>When you stay here, you are not checking into a resort. You are welcomed into a living Balinese home.</p>
+    <!-- REMOVED: the 2017 / 2016 / 200+ numbers row, as requested -->
   </div>
-</section>
 
-<!-- Our Cooking Classes (Details) -->
-<section id="our-cooking-class-details" class="flex-container flex-center">
-  <div class="column description">
-    <h2>Our Cooking Classes</h2>
-    <p><strong>Official Website – Best Price Guaranteed</strong></p>
-    <ul>
-      <li>Farm to Table Feast of 9 Authentic Balinese Dishes</li>
-      <li>Balinese Ceremonial Feast Menu or Pure-Plant Balinese Vegan Menu</li>
-      <li>Only 3 Intimate Hands-On Classes per week</li>
-      <li>Maximum 8 Participants per class</li>
-      <li>Organic Ingredients You Pick Yourself</li>
-      <li>Modern Hygienic Cooking Stations in our Purpose Built Kitchen</li>
-      <li>15 Step-by-Step Unique Recipes</li>
-      <li>Riverside Organic Garden</li>
-      <li>Traditional Outdoor Kitchen</li>
-      <li>Prepaid Direct Price of USD 79 plus 10% government sales tax per person
-      <li><strong>LOW SEASON DISCOUNT of USD 53 plus tax per person!</strong></li></li>
-    </ul>
-
-    <a
-      href="https://tresnabali.as.me/schedule.php"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="button primary"
+  <div class="tb-founders-img">
+    <!-- CHANGED: width and height added so the space for this photo is reserved before it loads; the page no longer jumps, and menu links land in the right place -->
+    <img
+      src="/images/homeClaude/HERO-Adi-River-Jungle-Ceremony-Tresna-Bali-Cabins-Ubud.webp"
+      width="1200"
+      height="800"
+      alt="Adi Ardika Balinese temple priest sacred river ceremony Ubud Bali"
+      loading="lazy"
     >
-      Book Your Cooking Class
-    </a>
+    <div class="tb-founders-overlay"></div>
+    <div class="tb-founders-caption">
+      <blockquote>
+        <span class="tb-quote-line">“This is our river. This is our home. This is our life.</span> <!-- CHANGED: added This is our home. in the middle; this whole first line never drops to a second line -->
+        And when you stay here — even for a short time —
+        you live it too.”
+      </blockquote>
+      <cite>— Adi &amp; Frances Ardika</cite>
+    </div>
   </div>
+
 </section>
 
-<!-- Our Cooking Classes (Gallery 2) -->
-<section id="our-cooking-class-gallery-2" class="flex-container">
-  <div class="column image rel">
-    <img
-      src="/images/home/home7-roast-coconut-husk-chicken-tresna-bali-cooking-school.jpeg"
-      alt="Authentic Balinese spiced chicken grilled over coconut husks."
-      loading="lazy"
-    />
-    <div class="abb bottom left text-overlay bg-color-active">
-      <p>Grill Balinese spiced chicken over smoky coconut husks.</p>
-    </div>
+<!-- REMOVED 20 Dec 2026: the old TripAdvisor review block; the reviews now live in the What Guests Say section below -->
+
+<!-- CABINS -->
+<section id="tb-cabins" class="tb-cabins">
+
+  <div class="tb-section-head">
+    <div class="tb-eyebrow center">Where You Wake</div>
+    <h2>
+      Three cabins.<br>
+      <em>One sacred river.</em>
+    </h2>
+    <p>Each cabin is unique — different views, different moods, the same warm welcome.</p>
   </div>
 
-  <div class="column image rel">
-    <img
-      src="/images/home/home8-private-dining-experience-tresna-bali-cooking-school.jpeg"
-      alt="Indulge in a private dining experience around this table."
-      loading="lazy"
-    />
-    <div class="abb bottom right text-overlay bg-color-active">
-      <p>Indulge in a private dining experience around our table.</p>
+  <div class="tb-cabin-grid">
+
+    <div class="tb-cabin-card">
+      <div class="tb-cabin-img">
+        <span class="tb-cabin-num">01</span>
+        <!-- CHANGED: the Antique Garden photo is now the king bed in front of the carved teak screen (was the carved teak entrance and statue); it was the River Valley View bedroom photo. ADDED: a smaller file for phones (srcset), the photo size so the page does not jump while loading, a new description, and a position that keeps the statue and the carved doorway in the frame -->
+        <img
+          src="/images/antique-cabin/balinese-villa-king-bed-teak-tresna-bali-ubud-1600w.webp"
+          srcset="/images/antique-cabin/balinese-villa-king-bed-teak-tresna-bali-ubud-800w.webp 800w, /images/antique-cabin/balinese-villa-king-bed-teak-tresna-bali-ubud-1600w.webp 1600w"
+          sizes="100vw"
+          width="1600" height="1067"
+          alt="Antique Garden cabin bedroom at Tresna Bali, Ubud: white king bed in front of a carved teak screen, under a bamboo ceiling"
+          style="object-position: 50% 55%"
+          loading="lazy"
+        >
+      </div>
+      <div class="tb-cabin-body">
+        <p class="tb-cabin-tag">Cabin One · Garden Retreat</p>
+        <h3>Antique Garden</h3>
+        <p>Surrounded by fruit trees, frangipani and heliconia. Romantic, quiet, deeply Balinese.</p>
+        <div class="tb-cabin-footer">
+          <div class="tb-cabin-price">From USD 128 <span>/ night</span></div> <!-- CHANGED: Antique Garden price is now USD 128 (was USD 118) -->
+        </div>
+        <a href="/cabins/#antique-garden" class="button primary tb-cabin-button">View This Cabin &rarr;</a> <!-- CHANGED: the small "View Cabin" link is now a button under the price, going to this cabin on the Cabins page -->
+      </div>
     </div>
+
+    <div class="tb-cabin-card">
+      <div class="tb-cabin-img">
+        <span class="tb-cabin-num">02</span> <!-- CHANGED 19 Dec 2026: the card photo is now the carved doors bathroom (was the garden path photo, which is now first in the Riverview gallery) -->
+        <img
+          src="/images/riverview-cabin/balinese-villa-riverview-bathroom-freestanding-tub-carved-doors-teak-window-tresna-bali-ubud-1100w.webp"
+          srcset="/images/riverview-cabin/balinese-villa-riverview-bathroom-freestanding-tub-carved-doors-teak-window-tresna-bali-ubud-800w.webp 800w, /images/riverview-cabin/balinese-villa-riverview-bathroom-freestanding-tub-carved-doors-teak-window-tresna-bali-ubud-1100w.webp 1100w"
+          sizes="100vw"
+          width="1100" height="734"
+          alt="Riverview cabin bathroom at Tresna Bali, Ubud: a freestanding tub in front of a carved teak window and antique carved doors"
+          style="object-position: 50% 55%"
+          loading="lazy"
+        >
+      </div>
+      <div class="tb-cabin-body">
+        <p class="tb-cabin-tag">Cabin Two · Petanu River Valley</p> <!-- CHANGED 19 Dec 2026: was "Waterside" -->
+        <h3>Riverview</h3>
+        <p>Drift to sleep above the sacred Petanu River. Warm teak, carved antique doors, freestanding bath and rain shower.</p> <!-- CHANGED 19 Dec 2026: was "beside the sacred river" -->
+        <div class="tb-cabin-footer">
+          <div class="tb-cabin-price">From USD 148 <span>/ night</span></div> <!-- CHANGED: Riverview price is now USD 148 (was USD 138) -->
+        </div>
+        <a href="/cabins/#riverview" class="button primary tb-cabin-button">View This Cabin &rarr;</a> <!-- CHANGED: the small "View Cabin" link is now a button under the price, going to this cabin on the Cabins page -->
+      </div>
+    </div>
+
+    <div class="tb-cabin-card">
+      <div class="tb-cabin-img">
+        <span class="tb-cabin-num">03</span>
+        <img
+          src="/images/homeClaude/Cabin3-River-Valley-View-Bedroom-Cathedral-Ceiling-Tresna-Bali-Ubud.webp"
+          alt="River Valley View cabin bedroom cathedral ceiling Tresna Bali"
+          loading="lazy"
+        >
+      </div>
+      <div class="tb-cabin-body">
+        <p class="tb-cabin-tag">Cabin Three · Valley Panorama</p>
+        <h3>River Valley View</h3>
+        <p>Elevated above the jungle canopy with sweeping valley views, cathedral teak ceilings and antique carved doors.</p>
+        <div class="tb-cabin-footer">
+          <div class="tb-cabin-price">From USD 188 <span>/ night</span></div> <!-- CHANGED: River Valley View price is now USD 188 (was USD 168) -->
+        </div>
+        <a href="/cabins/#river-valley-view" class="button primary tb-cabin-button">View This Cabin &rarr;</a> <!-- CHANGED: the small "View Cabin" link is now a button under the price, going to this cabin on the Cabins page -->
+      </div>
+    </div>
+
   </div>
+
+  <!-- REMOVED: the line "Book direct for best rates · Also on Airbnb and Booking.com" -->
+
+  <div style="text-align:center; margin-top:1.5rem;">
+    <a href="#tb-contact" class="button primary">Check Availability →</a>
+  </div>
+
 </section>
 
-<!-- Trip Advisor Reviews (Manual Input) -->
-<section id="tripadvisor" class="flex-container">
-  <div class="wrapper">
-    <div class="tripadvisor-summary">
-
-      <!-- Acuity - commenting out 29 October 2019 mlc
-      <div class="tripadvisor-logo">
-        <a
-          href="https://www.tripadvisor.co.uk/Attraction_Review-g297701-d12396111-Reviews-Tresna_Bali_Cooking_School-Ubud_Bali.html"
-          target="_blank"
-          rel="noopener noreferrer"
-          ><img
-            src="images/tripadvisor/tripadvisor-logo.svg"
-            alt="TripAdvisor Logo"
-        /></a>
-      </div>
-      <a
-        href="https://www.tripadvisor.co.uk/Attraction_Review-g297701-d12396111-Reviews-Tresna_Bali_Cooking_School-Ubud_Bali.html"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <h3>Tresna Bali Cooking School</h3></a
-      >
-      <div class="rating">
-        <div class="five-stars">
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-</div>
-
-        <p>170 Reviews</p>
-      </div>
-      -->
-
-      <div id="TA_certificateOfExcellence635" class="TA_certificateOfExcellence"><ul id="PJcKKN" class="TA_links aEAYQX9HiMRh"><li id="uph1Thwr" class="tcqxpFyqqtm"><a target="_blank" href="https://www.tripadvisor.com/Attraction_Review-g297701-d12396111-Reviews-Tresna_Bali_Cooking_School-Ubud_Gianyar_Regency_Bali.html"><img src="https://static.tacdn.com/img2/travelers_choice/widgets/tchotel_2023_L.png" alt="TripAdvisor" class="widCOEImg" id="CDSWIDCOELOGO"/></a></li></ul>
-      </div>
-      <script async src="https://www.jscache.com/wejs?wtype=certificateOfExcellence&amp;uniq=635&amp;locationId=12396111&amp;lang=en_US&amp;year=2023&amp;display_version=2" data-loadtrk onload="this.loadtrk=true">
-      </script>
-
-      <div id="TA_selfserveprop127" class="TA_selfserveprop"><ul id="6troBH" class="TA_links ZnDo4EBvn"><li id="EAaNQczsuEmR" class="sEHjcPB"><a target="_blank" href="https://www.tripadvisor.com/Attraction_Review-g297701-d12396111-Reviews-Tresna_Bali_Cooking_School-Ubud_Gianyar_Regency_Bali.html"><img src="https://www.tripadvisor.com/img/cdsi/img2/branding/v2/Tripadvisor_lockup_horizontal_secondary_registered-11900-2.svg" alt="TripAdvisor"/></a></li></ul></div><script async src="https://www.jscache.com/wejs?wtype=selfserveprop&amp;uniq=127&amp;locationId=12396111&amp;lang=en_US&amp;rating=true&amp;nreviews=3&amp;writereviewlink=true&amp;popIdx=true&amp;iswide=false&amp;border=true&amp;display_version=2" data-loadtrk onload="this.loadtrk=true"></script>
-
-      </div>
-    <div id="tripadvisor-reviews" class="owl-carousel owl-theme">
-      
-      <div class="tripadvisor-review">
-        <img
-          class="tripadvisor-user-photo"
-          src="https://media-cdn.tripadvisor.com/media/photo-s/01/2e/70/9f/avatar070.jpg"
-          alt="Photo of ErinLouise9394"
-        />
-        <p><strong>ErinLouise9394</strong> (Darwin, Australia)</p>
-        <h3><em>"Unforgettable and authentic experience!"</em></h3>
-        <div class="five-stars">
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-</div>
- <p>So glad we decided to book a class with Adi and Frances. We had a wonderful morning walking through their expansive garden picking and smelling ingredients and learning about the different uses and stories associated with each one. You can tell how much love goes into Adi and Frances’ cooking by how passionate they are about growing their own foods.</p>
-
-<p>Adi was fantastic stepping us through the process of each dish, explaining ingredients and alternatives we could use back home if we can’t find the exact same. We are looking forward to replicating some of these recipes soon.</p>
-
-<p>Very good balance between involvement in cooking and assistance from staff, perfect for any level of cooking skill, Adi was good at accommodating for skill level of each group member and teaching where he could. Traditional food and cooking methods made even more enjoyable by stories of the importance of food in Balinese culture.</p>
-
-      </div>
-      
-      <div class="tripadvisor-review">
-        <img
-          class="tripadvisor-user-photo"
-          src="https://media-cdn.tripadvisor.com/media/photo-l/06/fe/d8/d6/alexander-r.jpg"
-          alt="Photo of Alexander R"
-        />
-        <p><strong>Alexander R</strong> (Sydney, Australia)</p>
-        <h3><em>"Cooking Traditional in Ubud"</em></h3>
-        <div class="five-stars">
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-</div>
- <p>Adi and Frances are not just great chefs, they are good people. It is a real blessing when someone lets you into their kitchen with open arms and teach you culture, topped off with good quality cooking.</p>
-
-<p>I highly recommend this class for enthusiasts or even seasoned chefs. So much knowledge to tap into in a short course that I’ll be going back for round 2!!</p>
-
-      </div>
-      
-      <div class="tripadvisor-review">
-        <img
-          class="tripadvisor-user-photo"
-          src="https://media-cdn.tripadvisor.com/media/photo-s/01/2e/70/93/avatar019.jpg"
-          alt="Photo of AshleyW3485"
-        />
-        <p><strong>AshleyW3485</strong> (Bristol, United Kingdom)</p>
-        <h3><em>"Balinese Cooking at its Finest!!"</em></h3>
-        <div class="five-stars">
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-</div>
- <p>I have to say I thoroughly enjoyed the day spent with Adi, Frances and the team at Tresna Cooking School. Smiles, laughs and the best food of the holiday all wrapped into one!</p>
-
-<p>Firstly we were met by Adi as he picked us up to take us to the school, which is beautifully located with well stocked gardens. On arrival, we met Frances and the team who were all so friendly and smiling.  A chance then to roam the well stocked herb and spice garden to pick some fresh produce to cook with. Adi &amp; Frances really know what they are going! </p>
-
-<p>We were then took through a number of recipes with Adi to create a banquet for lunch! And when they say feast I mean it’s a feast! </p>
-
-<p>I would advise anyone looking to learn Balinese cuisine to book with these guys, they are superb!! </p>
-
-<p>May have to come back when next in Bali!!  Until next time.</p>
-
-      </div>
-      
-      <div class="tripadvisor-review">
-        <img
-          class="tripadvisor-user-photo"
-          src="https://media-cdn.tripadvisor.com/media/photo-f/02/4d/25/6a/cindy-a.jpg"
-          alt="Photo of cxxxy"
-        />
-        <p><strong>cxxxy</strong> (Toronto, Canada)</p>
-        <h3><em>"WOW WOW WOW"</em></h3>
-        <div class="five-stars">
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-</div>
- <p>WOW! I can’t imagine something like this exists in Bali!</p>
-
-<p>Once we arrived at Tresna, we were floored by the amazing design of the kitchen and their beautiful garden. Frances and Adi started off the day by showing us around their garden where we picked some herbs and vegetable.</p>
-
-<p>We were lucky enough to be in a small group of 4 guests so we were able to chat away and try out so many different cooking and mixing techniques. I’ve been to Bali many times and I’ve never had food as fresh as what they offered. We had a feast!</p>
-
-<p>My best friend also had an amazing experience learning about Balinese cuisine from Adi and Frances who was very passionate about design and cooking. Would love to do this again when I’m back in town!</p>
-
-      </div>
-      
-      <div class="tripadvisor-review">
-        <img
-          class="tripadvisor-user-photo"
-          src="https://media-cdn.tripadvisor.com/media/photo-s/01/2a/fd/8c/avatar.jpg"
-          alt="Photo of Danielle J"
-        />
-        <p><strong>Danielle J</strong> (Los Angeles, USA)</p>
-        <h3><em>"Must Do!"</em></h3>
-        <div class="five-stars">
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-</div>
- <p>I couldn’t be happier that my boyfriend and I decided to come to Tresna for our cooking class in Bali. This was one of the biggest highlights of our trip. Frances and Adi couldn’t have been more enjoyable and knowledgeable. They have a great team, a stunning kitchen and delicious recipes. My only regret is that we didn’t stay at their guesthouse during our stay in Ubud, it looked like an absolute dream.</p>
-
-      </div>
-      
-      <div class="tripadvisor-review">
-        <img
-          class="tripadvisor-user-photo"
-          src="https://media-cdn.tripadvisor.com/media/photo-l/08/66/64/b9/gary-o.jpg"
-          alt="Photo of GaryOhhhh"
-        />
-        <p><strong>GaryOhhhh</strong> (Toronto, Canada)</p>
-        <h3><em>"Amazing culinary experience!"</em></h3>
-        <div class="five-stars">
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-</div>
- <p>While staying at the cooking school’s beautiful Little Wooden Cottage, we partook in a cooking school class of traditional Balinese cuisine.</p>
-
-<p>To start, Adi and Frances walked us through their charming garden (trees and plants are named with friends and family) to pick the fresh ingredients, while always explaining the spices and the roles they serve in our upcoming dishes.</p>
-
-<p>Together, they took us through the preparations of each dish with expertise and gusto! From the techniques of chopping and cooking, to the insight of the ingredients, the course had it all. Afterwards you sit down and enjoy the extraordinary dishes!</p>
-
-<p>Whether you’re a chef or a novice cook, you’re sure to learn something here about Balinese culture and cooking, and more importantly - have a lot of fun while at it.</p>
-
-<p>Thanks to Adi and Frances for the amazing culinarily experience!</p>
-
-      </div>
-      
-      <div class="tripadvisor-review">
-        <img
-          class="tripadvisor-user-photo"
-          src="https://media-cdn.tripadvisor.com/media/photo-s/01/2e/70/9d/avatar068.jpg"
-          alt="Photo of Meghan B"
-        />
-        <p><strong>Meghan B</strong> (Sydney, Australia)</p>
-        <h3><em>"Look no further! Amazing Cooking School in Ubud!"</em></h3>
-        <div class="five-stars">
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-</div>
- <p>Wow – what a cooking school!</p>
-
-<p>Frances and Adi have created a GEM of a cooking school in Ubud. From their amazing garden and surrounds where you pick fresh vegetables and herbs, the well-organised and clean kitchen, the small class size of no more than 10 people – you really do have a great experience at Tresna cooking School.</p>
-
-<p>My husband and I learnt so much during the class, for the rest of our Bali trip we knew exactly what the traditional foods, flavours and quality were – particularly the banana green crepes – the best we had was at Tresna!</p>
-
-<p>There is a real sense of pride and passion for traditional Indonesian cooking. Most of all, Frances and Adi love what they do – and you can see this at Tresna Bali Cooking School. A must do while in Ubud/Bali</p>
-
-      </div>
-      
-      <div class="tripadvisor-review">
-        <img
-          class="tripadvisor-user-photo"
-          src="https://media-cdn.tripadvisor.com/media/photo-l/03/2a/12/26/facebook-avatar.jpg"
-          alt="Photo of mish2506"
-        />
-        <p><strong>mish2506</strong> (Perth, Australia)</p>
-        <h3><em>"Fun, educational, and delicious!"</em></h3>
-        <div class="five-stars">
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-</div>
- <p>My husband and I loved the Tresna Bali Cooking School. We were staying in Ubud so received the free transfers - Frances picked us up on time. The classes are kept small with a maximum of 10 which means you can always see what is going on.</p>
-
-<p>The class started with a refreshing welcome drink and garden tour to see and pick some of the ingredients we would be using. We were able to be involved in the process which was great - rather than just watching someone else cook the whole time. There was also a bit of tasting as we went along and then we all sat down to enjoy the dishes cooked - there was plenty of food and it was all delicious!</p>
-
-<p>Adi and Frances were very generous in answering questions and talking about Balinese life and culture. All the recipes were emailed to us after the class. It would be suitable for couples, families with teens, friends or solos. I would definitely do it again.</p>
-
-      </div>
-      
-      <div class="tripadvisor-review">
-        <img
-          class="tripadvisor-user-photo"
-          src="https://media-cdn.tripadvisor.com/media/photo-l/14/9f/65/d0/ryan-c.jpg"
-          alt="Photo of Ryan C"
-        />
-        <p><strong>Ryan C</strong> (Philadelphia, USA)</p>
-        <h3><em>"MUST DO!"</em></h3>
-        <div class="five-stars">
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-</div>
- <p>A gift from my wife on our honeymoon, this turned into the most memorable experience of our entire Bali adventure! We found no better food on the entire island. Using garden fresh ingredients hand picked from their garden, the food wasn’t even the best part. Adi and Frances were incredible hosts, the most caring and generous people we met while in Indonesia. Truly wonderful and a must do on the island.</p>
-
-      </div>
-      
-      <div class="tripadvisor-review">
-        <img
-          class="tripadvisor-user-photo"
-          src="https://media-cdn.tripadvisor.com/media/photo-s/01/2e/70/93/avatar019.jpg"
-          alt="Photo of DayTrip61247"
-        />
-        <p><strong>DayTrip61247</strong> (Atlanta, USA)</p>
-        <h3><em>"The highlight of our honeymoon in Bali!"</em></h3>
-        <div class="five-stars">
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-</div>
- <p>My new husband and I had the BEST time at Tresna Bali Cooking School during our honeymoon. From the very beginning, Frances was super responsive and helpful and booking our class via e-mail exchange was a breeze. The morning of, we met Adi right where he told us he would be (and on time!) and off we went to their compound. This was a truly comprehensive experience, one in which we were able to navigate their on-property gardens as Adi and Frances explained in detail what each plant (herbs, vegetables) was, what it’s typically used for, and how we would be utilizing it in class. The cooking experience itself was very hands-on, and we were able to fully participate, taste and cook each dish in some capacity. It was truly amazing and whenever anyone asks us how our honeymoon was, this is the first activity that we love to share! Thanks Adi &amp; Frances for an AMAZING time!</p>
-
-      </div>
-      
-    </div>
+<!-- TESTIMONIALS -->
+<!-- CHANGED 20 Dec 2026: the three quote cards are replaced by the TripAdvisor reviews, one at a time, with the reviewers' names (the "Verified Guest" labels are gone) -->
+<!-- GUEST REVIEWS (added 20 Dec 2026): the TripAdvisor reviews, one at a time, on the dark "What Guests Say" background. Used on the home page and the Cooking School page. Reviews come from the _reviews folder. -->
+<section class="tb-testimonials tb-guest-reviews">
+  <div class="tb-section-head">
+    <div class="tb-eyebrow center">What Guests Say</div>
+    <h2>
+      TripAdvisor Travellers' Choice.<br>
+      <em>Every year.</em>
+    </h2>
   </div>
+  <div class="tb-guest-slides">
+    
+    <div class="tb-guest-stage"> <!-- ADDED: all reviews sit in the same spot, so the dots and the buttons never jump when the review changes -->
+    
+    <div class="tb-guest-slide is-on">
+      <div class="tb-stars">★★★★★</div>
+      <p class="tb-guest-title">“Unforgettable and authentic experience!”</p>
+      <p class="tb-guest-text">So glad we decided to book a class with Adi and Frances. We had a wonderful morning walking through their expansive garden picking and smelling ingredients and learning about the different uses and stories associated with each one. You can...</p>
+      <p class="tb-testi-name">ErinLouise9394</p>
+      <p class="tb-testi-role">Darwin, Australia</p>
+      <a class="tb-guest-more" href="https://www.tripadvisor.co.uk/ShowUserReviews-g297701-d12396111-r634565147-Tresna_Bali_Cooking_School-Ubud_Gianyar_Bali.html" target="_blank" rel="noopener noreferrer">Read on TripAdvisor</a>
+    </div>
+    
+    <div class="tb-guest-slide">
+      <div class="tb-stars">★★★★★</div>
+      <p class="tb-guest-title">“Cooking Traditional in Ubud”</p>
+      <p class="tb-guest-text">Adi and Frances are not just great chefs, they are good people. It is a real blessing when someone lets you into their kitchen with open arms and teach you culture, topped off with good quality cooking.I highly recommend this...</p>
+      <p class="tb-testi-name">Alexander R</p>
+      <p class="tb-testi-role">Sydney, Australia</p>
+      <a class="tb-guest-more" href="https://www.tripadvisor.co.uk/ShowUserReviews-g297701-d12396111-r634291018-Tresna_Bali_Cooking_School-Ubud_Gianyar_Bali.html" target="_blank" rel="noopener noreferrer">Read on TripAdvisor</a>
+    </div>
+    
+    <div class="tb-guest-slide">
+      <div class="tb-stars">★★★★★</div>
+      <p class="tb-guest-title">“Balinese Cooking at its Finest!!”</p>
+      <p class="tb-guest-text">I have to say I thoroughly enjoyed the day spent with Adi, Frances and the team at Tresna Cooking School. Smiles, laughs and the best food of the holiday all wrapped into one!Firstly we were met by Adi as he...</p>
+      <p class="tb-testi-name">AshleyW3485</p>
+      <p class="tb-testi-role">Bristol, United Kingdom</p>
+      <a class="tb-guest-more" href="https://www.tripadvisor.co.uk/ShowUserReviews-g297701-d12396111-r634086878-Tresna_Bali_Cooking_School-Ubud_Gianyar_Bali.html" target="_blank" rel="noopener noreferrer">Read on TripAdvisor</a>
+    </div>
+    
+    <div class="tb-guest-slide">
+      <div class="tb-stars">★★★★★</div>
+      <p class="tb-guest-title">“WOW WOW WOW”</p>
+      <p class="tb-guest-text">WOW! I can’t imagine something like this exists in Bali!Once we arrived at Tresna, we were floored by the amazing design of the kitchen and their beautiful garden. Frances and Adi started off the day by showing us around their...</p>
+      <p class="tb-testi-name">cxxxy</p>
+      <p class="tb-testi-role">Toronto, Canada</p>
+      <a class="tb-guest-more" href="https://www.tripadvisor.co.uk/ShowUserReviews-g297701-d12396111-r633329394-Tresna_Bali_Cooking_School-Ubud_Gianyar_Bali.html" target="_blank" rel="noopener noreferrer">Read on TripAdvisor</a>
+    </div>
+    
+    <div class="tb-guest-slide">
+      <div class="tb-stars">★★★★★</div>
+      <p class="tb-guest-title">“Must Do!”</p>
+      <p class="tb-guest-text">I couldn’t be happier that my boyfriend and I decided to come to Tresna for our cooking class in Bali. This was one of the biggest highlights of our trip. Frances and Adi couldn’t have been more enjoyable and knowledgeable....</p>
+      <p class="tb-testi-name">Danielle J</p>
+      <p class="tb-testi-role">Los Angeles, USA</p>
+      <a class="tb-guest-more" href="https://www.tripadvisor.co.uk/ShowUserReviews-g297701-d12396111-r633316942-Tresna_Bali_Cooking_School-Ubud_Gianyar_Bali.html" target="_blank" rel="noopener noreferrer">Read on TripAdvisor</a>
+    </div>
+    
+    <div class="tb-guest-slide">
+      <div class="tb-stars">★★★★★</div>
+      <p class="tb-guest-title">“Amazing culinary experience!”</p>
+      <p class="tb-guest-text">While staying at the cooking school’s beautiful Little Wooden Cottage, we partook in a cooking school class of traditional Balinese cuisine.To start, Adi and Frances walked us through their charming garden (trees and plants are named with friends and family)...</p>
+      <p class="tb-testi-name">GaryOhhhh</p>
+      <p class="tb-testi-role">Toronto, Canada</p>
+      <a class="tb-guest-more" href="https://www.tripadvisor.co.uk/ShowUserReviews-g297701-d12396111-r632524094-Tresna_Bali_Cooking_School-Ubud_Gianyar_Bali.html" target="_blank" rel="noopener noreferrer">Read on TripAdvisor</a>
+    </div>
+    
+    <div class="tb-guest-slide">
+      <div class="tb-stars">★★★★★</div>
+      <p class="tb-guest-title">“Look no further! Amazing Cooking School in Ubud!”</p>
+      <p class="tb-guest-text">Wow – what a cooking school!Frances and Adi have created a GEM of a cooking school in Ubud. From their amazing garden and surrounds where you pick fresh vegetables and herbs, the well-organised and clean kitchen, the small class size...</p>
+      <p class="tb-testi-name">Meghan B</p>
+      <p class="tb-testi-role">Sydney, Australia</p>
+      <a class="tb-guest-more" href="https://www.tripadvisor.co.uk/ShowUserReviews-g297701-d12396111-r620103566-Tresna_Bali_Cooking_School-Ubud_Gianyar_Bali.html" target="_blank" rel="noopener noreferrer">Read on TripAdvisor</a>
+    </div>
+    
+    <div class="tb-guest-slide">
+      <div class="tb-stars">★★★★★</div>
+      <p class="tb-guest-title">“Fun, educational, and delicious!”</p>
+      <p class="tb-guest-text">My husband and I loved the Tresna Bali Cooking School. We were staying in Ubud so received the free transfers - Frances picked us up on time. The classes are kept small with a maximum of 10 which means you...</p>
+      <p class="tb-testi-name">mish2506</p>
+      <p class="tb-testi-role">Perth, Australia</p>
+      <a class="tb-guest-more" href="https://www.tripadvisor.co.uk/ShowUserReviews-g297701-d12396111-r613334201-Tresna_Bali_Cooking_School-Ubud_Gianyar_Bali.html" target="_blank" rel="noopener noreferrer">Read on TripAdvisor</a>
+    </div>
+    
+    <div class="tb-guest-slide">
+      <div class="tb-stars">★★★★★</div>
+      <p class="tb-guest-title">“MUST DO!”</p>
+      <p class="tb-guest-text">A gift from my wife on our honeymoon, this turned into the most memorable experience of our entire Bali adventure! We found no better food on the entire island. Using garden fresh ingredients hand picked from their garden, the food...</p>
+      <p class="tb-testi-name">Ryan C</p>
+      <p class="tb-testi-role">Philadelphia, USA</p>
+      <a class="tb-guest-more" href="https://www.tripadvisor.co.uk/ShowUserReviews-g297701-d12396111-r616297858-Tresna_Bali_Cooking_School-Ubud_Gianyar_Bali.html" target="_blank" rel="noopener noreferrer">Read on TripAdvisor</a>
+    </div>
+    
+    <div class="tb-guest-slide">
+      <div class="tb-stars">★★★★★</div>
+      <p class="tb-guest-title">“The highlight of our honeymoon in Bali!”</p>
+      <p class="tb-guest-text">My new husband and I had the BEST time at Tresna Bali Cooking School during our honeymoon. From the very beginning, Frances was super responsive and helpful and booking our class via e-mail exchange was a breeze. The morning of,...</p>
+      <p class="tb-testi-name">DayTrip61247</p>
+      <p class="tb-testi-role">Atlanta, USA</p>
+      <a class="tb-guest-more" href="https://www.tripadvisor.co.uk/ShowUserReviews-g297701-d12396111-r616061054-Tresna_Bali_Cooking_School-Ubud_Gianyar_Bali.html" target="_blank" rel="noopener noreferrer">Read on TripAdvisor</a>
+    </div>
+    
+    </div> <!-- ADDED: end of the stage -->
+    <div class="tb-guest-dots"><button type="button" aria-label="Review 1" class="is-on"></button><button type="button" aria-label="Review 2"></button><button type="button" aria-label="Review 3"></button><button type="button" aria-label="Review 4"></button><button type="button" aria-label="Review 5"></button><button type="button" aria-label="Review 6"></button><button type="button" aria-label="Review 7"></button><button type="button" aria-label="Review 8"></button><button type="button" aria-label="Review 9"></button><button type="button" aria-label="Review 10"></button></div>
+    <div class="tb-guest-nav"><button type="button" data-dir="-1">Previous</button><button type="button" data-dir="1">Next</button></div>
+  </div>
+  <script>
+  (function(){
+    var box=document.currentScript.parentNode,
+        s=box.querySelectorAll('.tb-guest-slide'), d=box.querySelectorAll('.tb-guest-dots button'), i=0;
+    function go(n){ i=(n+s.length)%s.length; s.forEach(function(x,k){x.classList.toggle('is-on',k===i)}); d.forEach(function(x,k){x.classList.toggle('is-on',k===i)}); }
+    d.forEach(function(b,k){b.addEventListener('click',function(){go(k)})});
+    box.querySelectorAll('.tb-guest-nav button').forEach(function(b){b.addEventListener('click',function(){go(i+parseInt(b.dataset.dir,10))})});
+  })();
+  </script>
 </section>
 
 
-<!-- FAQ -->
-<section id="faq" class="flex-container flex-center">
-  <div class="column description">
-    <h2>Frequently Asked Questions</h2>
+<!-- COOKING SCHOOL QUOTE PHOTO -->
+<div class="tb-cooking-quote-photo"> <!-- CHANGED: was tb-cooking-body, whose side padding kept this photo box from running edge to edge -->
 
-    <div class="faq-item">
-      <h3>Do I need cooking experience?</h3>
-      <p>
-        No. Our class is designed for all levels. It’s hands-on, step-by-step, and you’ll be guided through everything.
-      </p>
+    <div class="tb-cooking-visual">
+      <img
+        src="/images/homeClaude/balinese-cooking-class-feast-table-satay-tempeh-curry-tresna-bali-ubud-1920w.webp"
+        srcset="/images/homeClaude/balinese-cooking-class-feast-table-satay-tempeh-curry-tresna-bali-ubud-800w.webp 800w, /images/homeClaude/balinese-cooking-class-feast-table-satay-tempeh-curry-tresna-bali-ubud-1280w.webp 1280w, /images/homeClaude/balinese-cooking-class-feast-table-satay-tempeh-curry-tresna-bali-ubud-1920w.webp 1920w"
+        sizes="100vw"
+        width="1920" height="1247"
+        alt="A Balinese feast laid out on the table at Tresna Bali Cooking School: satay, grilled fish parcels, tempeh, curry and salads"
+        loading="lazy"
+        onerror="this.parentElement.style.background='#1e2e12'; this.style.display='none';"
+      > <!-- CHANGED 26 Dec 2026: the missing placeholder photo is replaced by your feast photo, in 3 sizes so phones download a small one -->
+      <div class="tb-cooking-visual-overlay"></div>
+      <div class="tb-cooking-visual-quote">
+        <blockquote>“We found no better food on the entire island.”</blockquote>
+        <cite>— Ryan C, Philadelphia</cite>
+      </div>
     </div>
 
-    <div class="faq-item">
-      <h3>How long is the cooking class?</h3>
-      <p>
-        We start at 8:30 am sharp and finish with a lunch feast around 1:30 - 1:45 pm. Plan for approximately 5 hours, including picking ingredients, cooking, and enjoying the feast together.
-      </p>
+</div>
+
+<!-- CONTACT -->
+<section id="tb-contact" class="tb-contact">
+
+  <div class="tb-contact-left">
+    <div class="tb-eyebrow">Get in Touch</div>
+
+    <h2>
+      Ready to stay<br>
+      with us in <em>Ubud?</em>
+    </h2>
+
+    <p>Contact Frances directly — every inquiry is answered personally.</p>
+
+    <div class="tb-contact-items">
+      <span>frances@tresnabali.com</span>
+      <span>WhatsApp: +62-81-2396-3033</span>
+      <span>Banjar Lebah, Bedulu, Ubud, Bali</span>
     </div>
 
-    <div class="faq-item">
-      <h3>How many people are in each class?</h3>
-      <p>
-        Our classes are intimate with a maximum 8 participants per class, and only 3 classes per week.
-      </p>
+    <a href="mailto:frances@tresnabali.com" class="button primary" style="align-self:flex-start;">Email Frances Directly</a>
+  </div>
+
+  <div class="tb-contact-right">
+    <div class="tb-eyebrow">Stay in the Loop</div>
+
+    <h3>
+      Get <em>early access</em><br>
+      to cabin availability
+    </h3>
+
+    <p>Cabin openings, low season offers, cooking class dates and Ubud tips — direct from Frances.</p>
+
+    <div class="tb-ml-form">
+      <input type="text" placeholder="Your name">
+      <input type="email" placeholder="Your email address">
+      <button type="button" class="button primary">Get Early Access</button>
     </div>
 
-    <div class="faq-item">
-      <h3>Do you offer a vegan option?</h3>
-      <p>
-        Yes. We offer a Pure-Plant Vegan Balinese menu. Please select the vegan
-        option when booking.
-      </p>
-    </div>
-
-    <div class="faq-item">
-      <h3>What is included?</h3>
-      <p>
-        You’ll pick organic ingredients from our riverside garden, learn
-        traditional Balinese techniques, cook a ceremonial feast of authentic
-        dishes, and enjoy the meal together at the end.
-      </p>
-    </div>
-
-    <div class="faq-item">
-      <h3>Where are you located?</h3>
-      <p>
-        We’re located just 3.5 km south east of Ubud, Bali. After booking, you’ll receive full
-        directions and details.
-      </p>
-    </div>
-
-    <div class="faq-item">
-      <h3>Do I need to book in advance?</h3>
-      <p>
-        Yes — we strongly recommend booking ahead because classes are small and
-        often fill up.
-      </p>
-    </div>
-
-    <div class="faq-item">
-      <h3>Can you accommodate allergies?</h3>
-      <p>
-        Please message us before booking if you have allergies or dietary needs.
-        We’ll do our best to accommodate.
-      </p>
-    </div>
-
-    <div class="center-text" style="margin-top: 2rem;">
-      <a
-        href="https://tresnabali.as.me/schedule.php"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="button primary"
-      >
-        Book Your Cooking Class
-      </a>
+    <div class="tb-perks">
+      <span>Cabin availability</span>
+      <span>Low season deals</span>
+      <span>Class dates</span>
+      <span>Ubud tips</span>
     </div>
   </div>
+
 </section>
-
-<!-- Trip Advisor Reviews (Manual Input) -->
-<section id="tripadvisor" class="flex-container">
-  <div class="wrapper">
-    <div class="tripadvisor-summary">
-
-      <!-- Acuity - commenting out 29 October 2019 mlc
-      <div class="tripadvisor-logo">
-        <a
-          href="https://www.tripadvisor.co.uk/Attraction_Review-g297701-d12396111-Reviews-Tresna_Bali_Cooking_School-Ubud_Bali.html"
-          target="_blank"
-          rel="noopener noreferrer"
-          ><img
-            src="images/tripadvisor/tripadvisor-logo.svg"
-            alt="TripAdvisor Logo"
-        /></a>
-      </div>
-      <a
-        href="https://www.tripadvisor.co.uk/Attraction_Review-g297701-d12396111-Reviews-Tresna_Bali_Cooking_School-Ubud_Bali.html"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <h3>Tresna Bali Cooking School</h3></a
-      >
-      <div class="rating">
-        <div class="five-stars">
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-</div>
-
-        <p>170 Reviews</p>
-      </div>
-      -->
-
-      <div id="TA_certificateOfExcellence635" class="TA_certificateOfExcellence"><ul id="PJcKKN" class="TA_links aEAYQX9HiMRh"><li id="uph1Thwr" class="tcqxpFyqqtm"><a target="_blank" href="https://www.tripadvisor.com/Attraction_Review-g297701-d12396111-Reviews-Tresna_Bali_Cooking_School-Ubud_Gianyar_Regency_Bali.html"><img src="https://static.tacdn.com/img2/travelers_choice/widgets/tchotel_2023_L.png" alt="TripAdvisor" class="widCOEImg" id="CDSWIDCOELOGO"/></a></li></ul>
-      </div>
-      <script async src="https://www.jscache.com/wejs?wtype=certificateOfExcellence&amp;uniq=635&amp;locationId=12396111&amp;lang=en_US&amp;year=2023&amp;display_version=2" data-loadtrk onload="this.loadtrk=true">
-      </script>
-
-      <div id="TA_selfserveprop127" class="TA_selfserveprop"><ul id="6troBH" class="TA_links ZnDo4EBvn"><li id="EAaNQczsuEmR" class="sEHjcPB"><a target="_blank" href="https://www.tripadvisor.com/Attraction_Review-g297701-d12396111-Reviews-Tresna_Bali_Cooking_School-Ubud_Gianyar_Regency_Bali.html"><img src="https://www.tripadvisor.com/img/cdsi/img2/branding/v2/Tripadvisor_lockup_horizontal_secondary_registered-11900-2.svg" alt="TripAdvisor"/></a></li></ul></div><script async src="https://www.jscache.com/wejs?wtype=selfserveprop&amp;uniq=127&amp;locationId=12396111&amp;lang=en_US&amp;rating=true&amp;nreviews=3&amp;writereviewlink=true&amp;popIdx=true&amp;iswide=false&amp;border=true&amp;display_version=2" data-loadtrk onload="this.loadtrk=true"></script>
-
-      </div>
-    <div id="tripadvisor-reviews" class="owl-carousel owl-theme">
-      
-      <div class="tripadvisor-review">
-        <img
-          class="tripadvisor-user-photo"
-          src="https://media-cdn.tripadvisor.com/media/photo-s/01/2e/70/9f/avatar070.jpg"
-          alt="Photo of ErinLouise9394"
-        />
-        <p><strong>ErinLouise9394</strong> (Darwin, Australia)</p>
-        <h3><em>"Unforgettable and authentic experience!"</em></h3>
-        <div class="five-stars">
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-</div>
- <p>So glad we decided to book a class with Adi and Frances. We had a wonderful morning walking through their expansive garden picking and smelling ingredients and learning about the different uses and stories associated with each one. You can tell how much love goes into Adi and Frances’ cooking by how passionate they are about growing their own foods.</p>
-
-<p>Adi was fantastic stepping us through the process of each dish, explaining ingredients and alternatives we could use back home if we can’t find the exact same. We are looking forward to replicating some of these recipes soon.</p>
-
-<p>Very good balance between involvement in cooking and assistance from staff, perfect for any level of cooking skill, Adi was good at accommodating for skill level of each group member and teaching where he could. Traditional food and cooking methods made even more enjoyable by stories of the importance of food in Balinese culture.</p>
-
-      </div>
-      
-      <div class="tripadvisor-review">
-        <img
-          class="tripadvisor-user-photo"
-          src="https://media-cdn.tripadvisor.com/media/photo-l/06/fe/d8/d6/alexander-r.jpg"
-          alt="Photo of Alexander R"
-        />
-        <p><strong>Alexander R</strong> (Sydney, Australia)</p>
-        <h3><em>"Cooking Traditional in Ubud"</em></h3>
-        <div class="five-stars">
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-</div>
- <p>Adi and Frances are not just great chefs, they are good people. It is a real blessing when someone lets you into their kitchen with open arms and teach you culture, topped off with good quality cooking.</p>
-
-<p>I highly recommend this class for enthusiasts or even seasoned chefs. So much knowledge to tap into in a short course that I’ll be going back for round 2!!</p>
-
-      </div>
-      
-      <div class="tripadvisor-review">
-        <img
-          class="tripadvisor-user-photo"
-          src="https://media-cdn.tripadvisor.com/media/photo-s/01/2e/70/93/avatar019.jpg"
-          alt="Photo of AshleyW3485"
-        />
-        <p><strong>AshleyW3485</strong> (Bristol, United Kingdom)</p>
-        <h3><em>"Balinese Cooking at its Finest!!"</em></h3>
-        <div class="five-stars">
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-</div>
- <p>I have to say I thoroughly enjoyed the day spent with Adi, Frances and the team at Tresna Cooking School. Smiles, laughs and the best food of the holiday all wrapped into one!</p>
-
-<p>Firstly we were met by Adi as he picked us up to take us to the school, which is beautifully located with well stocked gardens. On arrival, we met Frances and the team who were all so friendly and smiling.  A chance then to roam the well stocked herb and spice garden to pick some fresh produce to cook with. Adi &amp; Frances really know what they are going! </p>
-
-<p>We were then took through a number of recipes with Adi to create a banquet for lunch! And when they say feast I mean it’s a feast! </p>
-
-<p>I would advise anyone looking to learn Balinese cuisine to book with these guys, they are superb!! </p>
-
-<p>May have to come back when next in Bali!!  Until next time.</p>
-
-      </div>
-      
-      <div class="tripadvisor-review">
-        <img
-          class="tripadvisor-user-photo"
-          src="https://media-cdn.tripadvisor.com/media/photo-f/02/4d/25/6a/cindy-a.jpg"
-          alt="Photo of cxxxy"
-        />
-        <p><strong>cxxxy</strong> (Toronto, Canada)</p>
-        <h3><em>"WOW WOW WOW"</em></h3>
-        <div class="five-stars">
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-</div>
- <p>WOW! I can’t imagine something like this exists in Bali!</p>
-
-<p>Once we arrived at Tresna, we were floored by the amazing design of the kitchen and their beautiful garden. Frances and Adi started off the day by showing us around their garden where we picked some herbs and vegetable.</p>
-
-<p>We were lucky enough to be in a small group of 4 guests so we were able to chat away and try out so many different cooking and mixing techniques. I’ve been to Bali many times and I’ve never had food as fresh as what they offered. We had a feast!</p>
-
-<p>My best friend also had an amazing experience learning about Balinese cuisine from Adi and Frances who was very passionate about design and cooking. Would love to do this again when I’m back in town!</p>
-
-      </div>
-      
-      <div class="tripadvisor-review">
-        <img
-          class="tripadvisor-user-photo"
-          src="https://media-cdn.tripadvisor.com/media/photo-s/01/2a/fd/8c/avatar.jpg"
-          alt="Photo of Danielle J"
-        />
-        <p><strong>Danielle J</strong> (Los Angeles, USA)</p>
-        <h3><em>"Must Do!"</em></h3>
-        <div class="five-stars">
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-</div>
- <p>I couldn’t be happier that my boyfriend and I decided to come to Tresna for our cooking class in Bali. This was one of the biggest highlights of our trip. Frances and Adi couldn’t have been more enjoyable and knowledgeable. They have a great team, a stunning kitchen and delicious recipes. My only regret is that we didn’t stay at their guesthouse during our stay in Ubud, it looked like an absolute dream.</p>
-
-      </div>
-      
-      <div class="tripadvisor-review">
-        <img
-          class="tripadvisor-user-photo"
-          src="https://media-cdn.tripadvisor.com/media/photo-l/08/66/64/b9/gary-o.jpg"
-          alt="Photo of GaryOhhhh"
-        />
-        <p><strong>GaryOhhhh</strong> (Toronto, Canada)</p>
-        <h3><em>"Amazing culinary experience!"</em></h3>
-        <div class="five-stars">
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-</div>
- <p>While staying at the cooking school’s beautiful Little Wooden Cottage, we partook in a cooking school class of traditional Balinese cuisine.</p>
-
-<p>To start, Adi and Frances walked us through their charming garden (trees and plants are named with friends and family) to pick the fresh ingredients, while always explaining the spices and the roles they serve in our upcoming dishes.</p>
-
-<p>Together, they took us through the preparations of each dish with expertise and gusto! From the techniques of chopping and cooking, to the insight of the ingredients, the course had it all. Afterwards you sit down and enjoy the extraordinary dishes!</p>
-
-<p>Whether you’re a chef or a novice cook, you’re sure to learn something here about Balinese culture and cooking, and more importantly - have a lot of fun while at it.</p>
-
-<p>Thanks to Adi and Frances for the amazing culinarily experience!</p>
-
-      </div>
-      
-      <div class="tripadvisor-review">
-        <img
-          class="tripadvisor-user-photo"
-          src="https://media-cdn.tripadvisor.com/media/photo-s/01/2e/70/9d/avatar068.jpg"
-          alt="Photo of Meghan B"
-        />
-        <p><strong>Meghan B</strong> (Sydney, Australia)</p>
-        <h3><em>"Look no further! Amazing Cooking School in Ubud!"</em></h3>
-        <div class="five-stars">
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-</div>
- <p>Wow – what a cooking school!</p>
-
-<p>Frances and Adi have created a GEM of a cooking school in Ubud. From their amazing garden and surrounds where you pick fresh vegetables and herbs, the well-organised and clean kitchen, the small class size of no more than 10 people – you really do have a great experience at Tresna cooking School.</p>
-
-<p>My husband and I learnt so much during the class, for the rest of our Bali trip we knew exactly what the traditional foods, flavours and quality were – particularly the banana green crepes – the best we had was at Tresna!</p>
-
-<p>There is a real sense of pride and passion for traditional Indonesian cooking. Most of all, Frances and Adi love what they do – and you can see this at Tresna Bali Cooking School. A must do while in Ubud/Bali</p>
-
-      </div>
-      
-      <div class="tripadvisor-review">
-        <img
-          class="tripadvisor-user-photo"
-          src="https://media-cdn.tripadvisor.com/media/photo-l/03/2a/12/26/facebook-avatar.jpg"
-          alt="Photo of mish2506"
-        />
-        <p><strong>mish2506</strong> (Perth, Australia)</p>
-        <h3><em>"Fun, educational, and delicious!"</em></h3>
-        <div class="five-stars">
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-</div>
- <p>My husband and I loved the Tresna Bali Cooking School. We were staying in Ubud so received the free transfers - Frances picked us up on time. The classes are kept small with a maximum of 10 which means you can always see what is going on.</p>
-
-<p>The class started with a refreshing welcome drink and garden tour to see and pick some of the ingredients we would be using. We were able to be involved in the process which was great - rather than just watching someone else cook the whole time. There was also a bit of tasting as we went along and then we all sat down to enjoy the dishes cooked - there was plenty of food and it was all delicious!</p>
-
-<p>Adi and Frances were very generous in answering questions and talking about Balinese life and culture. All the recipes were emailed to us after the class. It would be suitable for couples, families with teens, friends or solos. I would definitely do it again.</p>
-
-      </div>
-      
-      <div class="tripadvisor-review">
-        <img
-          class="tripadvisor-user-photo"
-          src="https://media-cdn.tripadvisor.com/media/photo-l/14/9f/65/d0/ryan-c.jpg"
-          alt="Photo of Ryan C"
-        />
-        <p><strong>Ryan C</strong> (Philadelphia, USA)</p>
-        <h3><em>"MUST DO!"</em></h3>
-        <div class="five-stars">
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-</div>
- <p>A gift from my wife on our honeymoon, this turned into the most memorable experience of our entire Bali adventure! We found no better food on the entire island. Using garden fresh ingredients hand picked from their garden, the food wasn’t even the best part. Adi and Frances were incredible hosts, the most caring and generous people we met while in Indonesia. Truly wonderful and a must do on the island.</p>
-
-      </div>
-      
-      <div class="tripadvisor-review">
-        <img
-          class="tripadvisor-user-photo"
-          src="https://media-cdn.tripadvisor.com/media/photo-s/01/2e/70/93/avatar019.jpg"
-          alt="Photo of DayTrip61247"
-        />
-        <p><strong>DayTrip61247</strong> (Atlanta, USA)</p>
-        <h3><em>"The highlight of our honeymoon in Bali!"</em></h3>
-        <div class="five-stars">
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-  <img
-    class="star"
-    src="/images/tripadvisor/tripadvisor-rating-icon.svg"
-    alt="Trip Advisor Star Rating"
-  />
-</div>
- <p>My new husband and I had the BEST time at Tresna Bali Cooking School during our honeymoon. From the very beginning, Frances was super responsive and helpful and booking our class via e-mail exchange was a breeze. The morning of, we met Adi right where he told us he would be (and on time!) and off we went to their compound. This was a truly comprehensive experience, one in which we were able to navigate their on-property gardens as Adi and Frances explained in detail what each plant (herbs, vegetables) was, what it’s typically used for, and how we would be utilizing it in class. The cooking experience itself was very hands-on, and we were able to fully participate, taste and cook each dish in some capacity. It was truly amazing and whenever anyone asks us how our honeymoon was, this is the first activity that we love to share! Thanks Adi &amp; Frances for an AMAZING time!</p>
-
-      </div>
-      
-    </div>
-  </div>
-</section>
-
 
 
      <!-- Footer Section (needs to parallax up) -->
@@ -1670,15 +795,7 @@
 
     <div id="social" class="column description">
       <ul>
-        <li>
-          <a
-            class="facebook"
-            href="/more-info"
-            target="_blank"
-            rel="noopener noreferrer"
-            ><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" ><!--! Font Awesome Pro 6.2.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2022 Fonticons, Inc. --><path d="M256 512c141.4 0 256-114.6 256-256S397.4 0 256 0S0 114.6 0 256S114.6 512 256 512zM169.8 165.3c7.9-22.3 29.1-37.3 52.8-37.3h58.3c34.9 0 63.1 28.3 63.1 63.1c0 22.6-12.1 43.5-31.7 54.8L280 264.4c-.2 13-10.9 23.6-24 23.6c-13.3 0-24-10.7-24-24V250.5c0-8.6 4.6-16.5 12.1-20.8l44.3-25.4c4.7-2.7 7.6-7.7 7.6-13.1c0-8.4-6.8-15.1-15.1-15.1H222.6c-3.4 0-6.4 2.1-7.5 5.3l-.4 1.2c-4.4 12.5-18.2 19-30.6 14.6s-19-18.2-14.6-30.6l.4-1.2zM288 352c0 17.7-14.3 32-32 32s-32-14.3-32-32s14.3-32 32-32s32 14.3 32 32z"/></svg> For more information</a
-          >
-        </li>
+        <!-- REMOVED 19 Dec 2026: the "For more information" link, because the /more-info page was removed -->
         <li>
           <a
             class="facebook"
@@ -1699,7 +816,7 @@
             Instagram</a
           >
         </li>
-        <li>&copy; 2026 Tresna Bali</li>
+        <li>&copy; 2026 Tresna Bali Cabins &amp; Cooking School</li> <!-- CHANGED: was "Tresna Bali"; now the full business name -->
       </ul>
     </div>
   </section>

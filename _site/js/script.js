@@ -1,16 +1,6 @@
 $(document).ready(function() {
-  $(window).on("scroll", function() {
-    if ($(window).scrollTop() > 50) {
-      $("header").addClass("active");
-    } else {
-      //remove the background property so it comes transparent again (defined in your css)
-      $("header").removeClass("active");
-    }
-  });
-});
 
-// Owl Carousel Settings
-$(document).ready(function() {
+  // Owl Carousel: every carousel on the site, including the TripAdvisor reviews
   $(".owl-carousel").owlCarousel({
     items: 1,
     loop: true,
@@ -20,29 +10,24 @@ $(document).ready(function() {
     autoplayTimeout: 3000,
     autoplayHoverPause: true
   });
-});
 
-$(document).ready(function() {
-  $("#tripadvisor-reviews").owlCarousel({
-    items: 1,
-    loop: true,
-    margin: 10,
-    nav: true,
-    autoplay: true,
-    autoplayTimeout: 3000,
-    autoplayHoverPause: true
+  // Header: becomes a solid bar with a smaller logo once the page is scrolled (it stays fixed at the top of every page)
+  var $header = $("header");
+  function updateHeader() {
+    $header.toggleClass("scrolled", $(window).scrollTop() > 40 || $("body").hasClass("solid-header")); // CHANGED: pages with the solid-header setting always show the solid bar
+  }
+  $(window).on("scroll", updateHeader);
+  updateHeader();
+
+  // Phone menu: close it when a section link is chosen, so the page is visible again
+  $("#dropdown-menu a").not("#close").click(function() {
+    $("#dropdown-menu").removeClass("show");
   });
-});
 
-// Mobile Menu toggle
-
-$(document).ready(function() {
-  $("#open").click(function() {
+  // Mobile menu toggle (open and close buttons)
+  $("#open, #close").click(function() {
     $("#dropdown-menu").toggleClass("show");
     return false;
   });
-  $("#close").click(function() {
-    $("#dropdown-menu").toggleClass("show");
-    return false;
-  });
+
 });
